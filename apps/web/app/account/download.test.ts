@@ -28,15 +28,29 @@ test('the file has everything on the phone in it', async () => {
   })
 })
 
-function pretendIphone(share: () => Promise<void>) {
+/** It says it can share the file. What happens when it tries is up to you. */
+function pretendPhone(share: () => Promise<void>) {
   vi.stubGlobal('navigator', { maxTouchPoints: 5, canShare: () => true, share })
 }
 
-test('closing the share sheet isn’t a problem, but anything else is', async () => {
-  const file = new File(['{}'], 'my-training.json')
-  pretendIphone(() => Promise.reject(new DOMException('Closed', 'AbortError')))
-  await expect(giveFile(file)).resolves.toBeUndefined()
-
-  pretendIphone(() => Promise.reject(new DOMException('No', 'NotAllowedError')))
-  await expect(giveFile(file)).rejects.toThrow('No')
+test('closing the share sheet doesn’t download it', async () => {
+  const clicked = pretendPage()
+  pretendPhone(() => Promise.reject(new DOMException('Closed', 'AbortError')))
+  await giveFile(new File(['{}'], 'my-training.json'))
+  expect(clicked).toEqual([])
 })
+
+test('downloads it if the phone won’t share it, like Chrome on Android', async () => {
+  const clicked = pretendPage()
+  pretendPhone(() => Promise.reject(new DOMException('Not that kind of file', 'NotAllowedError')))
+  await giveFile(new File(['{}'], 'my-training.json'))
+  expect(clicked).toEqual(['my-training.json'])
+})
+
+/** Just enough of a page to see what gets downloaded. */
+function pretendPage(): string[] {
+  const clicked: string[] = []
+  const link = { href: '', download: '', click: () => void clicked.push(link.download) }
+  vi.stubGlobal('document', { createElement: () => link })
+  return clicked
+}

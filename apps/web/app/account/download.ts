@@ -16,7 +16,8 @@ export async function giveFile(file: File): Promise<void> {
 
   await navigator.share({ files: [file] }).catch((error: unknown) => {
     const closedIt = error instanceof DOMException && error.name === 'AbortError'
-    if (!closedIt) throw error
+    // Chrome on Android says it can share any file, then only shares some kinds. This isn't one of them.
+    if (!closedIt) download(file)
   })
 }
 
