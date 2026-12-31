@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   afterEverySave,
   changeSession,
+  readAccount,
   readSession,
   readUnsent,
   readWorkout,
@@ -12,8 +13,9 @@ import {
   saveWorkouts,
   type Training,
 } from '../phone/storage'
-import { isWaiting, sendWhatsNew } from './keepSending'
-import { getTraining, sendTraining } from './sync'
+import { sendWhatsNew } from './keepSending'
+import { accountState } from './state'
+import { getTraining, sendTraining, startUsing } from './sync'
 
 const monday = '2027-01-04T18:00:00.000Z'
 const tuesday = '2027-01-05T18:00:00.000Z'
@@ -105,7 +107,7 @@ test('stops if you’ve been signed out, and still has everything to send', asyn
   await saveWorkouts([workout])
   await saveSession(session)
   const sent = pretendAccount(undefined, { legs: 401 })
-  await expect(sendTraining()).rejects.toThrow('401')
+  await expect(sendTraining()).rejects.toThrow('signed out')
   expect(sent).toEqual(['legs'])
   expect(await readUnsent()).toHaveLength(2)
 })
@@ -160,9 +162,21 @@ test('knows when something’s only on the phone', async () => {
   await saveSession(session)
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('No signal')))
   await sendWhatsNew()
-  expect(isWaiting()).toBe(true)
+  expect(accountState()).toBe('waiting')
+
+  pretendAccount(undefined, { monday: 401 })
+  await sendWhatsNew()
+  expect(accountState()).toBe('signed out')
 
   pretendAccount()
   await sendWhatsNew()
-  expect(isWaiting()).toBe(false)
+  expect(accountState()).toBe('fine')
+})
+
+test('someone else can’t sign in on a phone with your training on it', async () => {
+  await saveSession(session)
+  pretendAccount()
+  await startUsing({ id: 'me', email: 'me@example.com' })
+  await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('me@example.com')
+  expect((await readAccount())?.id).toBe('me')
 })

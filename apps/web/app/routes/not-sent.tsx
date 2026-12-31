@@ -4,7 +4,8 @@ import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { readUnsent, type Unsent } from '../phone/storage'
 import { Problem, useSave } from '../phone/useSave'
-import { isWaiting, sendWhatsNew } from '../sync/keepSending'
+import { sendWhatsNew } from '../sync/keepSending'
+import { accountState } from '../sync/state'
 import { shortDay } from '../words'
 import type { Route } from './+types/not-sent'
 
@@ -23,7 +24,8 @@ export default function NotSent({ loaderData: { unsent } }: Route.ComponentProps
     save(async () => {
       await sendWhatsNew()
       await revalidate()
-      if (isWaiting()) throw new Problem('It’s not going through. Try again when you’ve got more signal.')
+      if (accountState() === 'signed out') throw new Problem('You’ve been signed out. Go back, and sign in again.')
+      if (accountState() === 'waiting') throw new Problem('It’s not going through. Try again when you’ve got more signal.')
     })
 
   if (unsent.length === 0) {

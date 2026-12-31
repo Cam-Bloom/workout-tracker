@@ -1,4 +1,5 @@
 import { afterEverySave, readAccount, readUnsent } from '../phone/storage'
+import { setAccountState, SignedOut } from './state'
 import { sendTraining } from './sync'
 
 /** Sends what's new after every save, when the signal comes back, and when you open the app or come back to it. */
@@ -32,26 +33,10 @@ async function sendUntilDone() {
       if (!(await readAccount())) return
       await sendTraining()
     }
-    setWaiting((await readUnsent()).length > 0)
+    setAccountState((await readUnsent()).length > 0 ? 'waiting' : 'fine')
   } catch (error) {
     // It's still on the phone, and the next save or the signal coming back tries again.
     console.error(error)
-    setWaiting(true)
+    setAccountState(error instanceof SignedOut ? 'signed out' : 'waiting')
   }
-}
-
-let waiting = false
-const listeners = new Set<() => void>()
-
-/** Whether anything's only on your phone, because it couldn't be sent. */
-export const isWaiting = () => waiting
-
-function setWaiting(now: boolean) {
-  waiting = now
-  listeners.forEach((tell) => tell())
-}
-
-export function whenWaitingChanges(tell: () => void): () => void {
-  listeners.add(tell)
-  return () => listeners.delete(tell)
 }
