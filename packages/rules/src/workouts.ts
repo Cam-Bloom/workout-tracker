@@ -35,3 +35,11 @@ function startingSets(exerciseId: string, sessions: Session[]): SetPlan {
   const { sets, min, max, restSeconds } = last
   return { sets, min, max, restSeconds }
 }
+
+type Range = Pick<WorkoutExercise, 'min' | 'max'>
+
+/** The fewest can't be more than the most, so changing one can push the other. */
+export function changeRange(range: Range, changed: { min: number } | { max: number }): Range {
+  if ('min' in changed) return { min: changed.min, max: Math.max(range.max, changed.min) }
+  return { min: Math.min(range.min, changed.max), max: changed.max }
+}
