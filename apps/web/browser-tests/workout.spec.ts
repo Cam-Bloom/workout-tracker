@@ -146,7 +146,8 @@ async function signIn(page: Page, email: string) {
 
 /** Asks the API. This doesn't go through the page, so it works while the page has no signal. */
 async function setsOnline(page: Page): Promise<number> {
-  const response = await page.request.get('/api/training')
+  const { user } = await (await page.request.get('/api/auth/get-session')).json()
+  const response = await page.request.get('/api/training', { headers: { 'x-account': user.id } })
   const { sessions }: Training = await response.json()
   return sessions.flatMap(({ exercises }) => exercises).flatMap(({ logged }) => logged).length
 }
