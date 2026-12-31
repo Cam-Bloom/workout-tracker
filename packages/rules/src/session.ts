@@ -6,6 +6,7 @@ import {
   type Workout,
   type WorkoutExercise,
 } from '@workout/shared'
+import { amountOf } from './history.ts'
 
 // Every function here takes a session and gives back a changed copy. None of them save it.
 // The time and the IDs are passed in, so the tests can choose them.
@@ -147,13 +148,14 @@ export function nextPlace(session: Session, exercise: SessionExercise): number {
   return place
 }
 
-/** Changes what you did in a set, and leaves its target and time alone. */
-export function fixSet(session: Session, setId: string, done: SetNumbers, now: string): Session {
+/** Changes what you did in a set. Anything you don't give it stays as it is, and so do its target and time. */
+export function fixSet(session: Session, setId: string, changed: Partial<SetNumbers>, now: string): Session {
   const exercise = exerciseWithSet(session, setId)
   return changeExercise(session, exercise.id, now, () => ({
     ...exercise,
     logged: exercise.logged.map((set) => {
       if (set.id !== setId) return set
+      const done = { kg: set.kg, amount: amountOf(set), ...changed }
       const inSeconds = set.seconds !== null
       return { ...set, kg: done.kg, reps: inSeconds ? null : done.amount, seconds: inSeconds ? done.amount : null }
     }),

@@ -11,7 +11,8 @@ type FixSetsProps = {
   /** The last set in a workout can't be removed. You'd delete the workout instead. */
   canRemove: boolean
   problem: string | undefined
-  onFix: (setId: string, numbers: SetNumbers) => void
+  /** Only has the number that changed. The other one might still be saving. */
+  onFix: (setId: string, changed: Partial<SetNumbers>) => void
   onRemove: (setId: string) => void
   onClose: () => void
 }
@@ -28,14 +29,14 @@ export function FixSets({ line, canRemove, problem, onFix, onRemove, onClose }: 
   function finishTyping(typed: number) {
     if (!typing) return
     const { set, what } = typing
-    onFix(set.id, what === 'weight' ? { kg: typed, amount: amountOf(set) } : { kg: set.kg, amount: typed })
+    onFix(set.id, what === 'weight' ? { kg: typed } : { amount: typed })
     setTyping(undefined)
   }
 
   return (
     <Sheet open onClose={onClose} title={exercise.name}>
       {sets.map((set) =>
-        set.id === removing ? (
+        canRemove && set.id === removing ? (
           <div key={set.id} className="flex flex-wrap items-center gap-2">
             <span className="flex-1 font-bold">Remove set {set.position + 1}?</span>
             <TextButton onClick={() => setRemoving(undefined)}>Keep it</TextButton>

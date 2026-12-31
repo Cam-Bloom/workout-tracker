@@ -1,4 +1,4 @@
-import { fixSet, loggedSets, removeSet } from '@workout/rules'
+import { fixSet, loggedSets, removeFinishedSet } from '@workout/rules'
 import { getExercise, type Session } from '@workout/shared'
 import { useState } from 'react'
 import { Row } from '../parts/Row'
@@ -28,8 +28,8 @@ export function WhatYouDid({ session, change, problem }: WhatYouDidProps) {
           line={line}
           canRemove={loggedSets(session).length > 1}
           problem={problem}
-          onFix={(setId, numbers) => change((latest, { now }) => fixSet(latest, setId, numbers, now))}
-          onRemove={(setId) => change((latest, { now }) => removeSet(latest, setId, now))}
+          onFix={(setId, changed) => change((latest, { now }) => fixSet(latest, setId, changed, now))}
+          onRemove={(setId) => change((latest, { now }) => removeFinishedSet(latest, setId, now))}
           onClose={() => setFixing(undefined)}
         />
       )}
