@@ -9,3 +9,6 @@ playwright-report
 # Keys stay on your computer and in Vercel, never in the repo
 .env*
 !.env.example
+
+# The database on your own computer
+.pglite
