@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { finishSession, logSet, startSession } from './session.ts'
 import { swapExercise } from './swap.ts'
 import { moment, upperBody } from './testData.ts'
-import { changeRange, newLines, newWorkout } from './workouts.ts'
+import { changeRange, moveLine, newLines, newWorkout } from './workouts.ts'
 
 const now = moment('18:00')
 
@@ -45,4 +45,13 @@ test('changing the fewest or the most pushes the other one if they’d cross', (
   expect(changeRange(range, { min: 6 })).toEqual({ min: 6, max: 8 })
   expect(changeRange(range, { min: 9 })).toEqual({ min: 9, max: 9 })
   expect(changeRange(range, { max: 4 })).toEqual({ min: 4, max: 4 })
+})
+
+test('moving a line shuffles the rest along, and can’t go off either end', () => {
+  const lines = newLines(['back-squat', 'bench-press', 'plank'], [], now)
+  const moved = (from: number, to: number) => moveLine(lines, from, to).map((line) => line.exerciseId)
+  expect(moved(0, 2)).toEqual(['bench-press', 'plank', 'back-squat'])
+  expect(moved(2, 0)).toEqual(['plank', 'back-squat', 'bench-press'])
+  expect(moved(0, -1)).toEqual(['back-squat', 'bench-press', 'plank'])
+  expect(moved(2, 3)).toEqual(['back-squat', 'bench-press', 'plank'])
 })

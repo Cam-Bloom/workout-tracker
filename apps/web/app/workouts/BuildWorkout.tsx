@@ -1,17 +1,16 @@
 import { newLines, throwAway } from '@workout/rules'
-import { getExercise, type Session, type Workout } from '@workout/shared'
+import type { Session, Workout } from '@workout/shared'
 import { useRef, useState } from 'react'
 import { useBlocker, useNavigate } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
 import { Button, MainButton, TextLink } from '../parts/buttons'
 import { Field } from '../parts/Field'
-import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { Sheet } from '../parts/Sheet'
 import { rightNow } from '../phone/moment'
 import { changeWorkout, saveWorkouts } from '../phone/storage'
 import { useSave } from '../phone/useSave'
-import { setsAndReps } from '../words'
+import { Lines } from './Lines'
 import { LineSheet } from './LineSheet'
 
 type BuildWorkoutProps = {
@@ -68,17 +67,7 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
     >
       <h1 className="mb-4 font-display text-title font-extrabold">{isNew ? 'New workout' : 'Change this workout'}</h1>
       <Field label="Name, like Upper body" value={name} onChange={setName} maxLength={40} />
-      <ul className="mt-6 mb-4 border-t-3">
-        {exercises.map((line) => (
-          <Row
-            key={line.id}
-            title={getExercise(line.exerciseId).name}
-            detail={setsAndReps(line)}
-            right="Change"
-            onClick={() => setChanging(line.id)}
-          />
-        ))}
-      </ul>
+      <Lines lines={exercises} onChange={setExercises} onOpen={(opened) => setChanging(opened.id)} />
       <div className="flex flex-col gap-2">
         <Button onClick={() => setOpen('pick')}>Add exercises</Button>
         {!isNew && <Button onClick={() => setOpen('delete')}>Delete this workout</Button>}
