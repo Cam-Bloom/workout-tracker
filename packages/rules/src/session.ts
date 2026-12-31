@@ -63,9 +63,17 @@ export function isOver(session: Session): boolean {
   return session.finishedAt !== null || session.deletedAt !== null
 }
 
-/** The first exercise with sets left to do. There isn't one when the workout's done. */
-export function currentExercise(session: Session): SessionExercise | undefined {
-  return session.exercises.find(hasSetsLeft)
+/**
+ * One more set of an exercise you've finished. It isn't saved until you've done it, so changing your mind doesn't leave
+ * a set you skipped. It counts while you still have `after` sets logged, so it's over once you log it, and back if you
+ * take it back.
+ */
+export type ExtraSet = { sessionExerciseId: string; after: number }
+
+/** The one you asked to do an extra set of, or the first with sets left to do. There isn't one when the workout's done. */
+export function currentExercise(session: Session, extra?: ExtraSet): SessionExercise | undefined {
+  const isExtra = ({ id, logged }: SessionExercise) => id === extra?.sessionExerciseId && logged.length === extra.after
+  return session.exercises.find(isExtra) ?? session.exercises.find(hasSetsLeft)
 }
 
 export function hasSetsLeft(exercise: SessionExercise): boolean {
@@ -159,15 +167,6 @@ export function doNow(session: Session, sessionExerciseId: string, now: string):
   const place = next === -1 ? others.length : next
   const exercises = others.toSpliced(place, 0, { ...chosen, skipped: false })
   return { ...session, exercises, updatedAt: now }
-}
-
-/** For one you've finished. You do it now, the same as when you jump to one. */
-export function oneMoreSet(session: Session, sessionExerciseId: string, now: string): Session {
-  const longer = changeExercise(session, sessionExerciseId, now, (exercise) => ({
-    ...exercise,
-    sets: exercise.logged.length + 1,
-  }))
-  return doNow(longer, sessionExerciseId, now)
 }
 
 /** Ends at your last set, not now. Otherwise a workout you forgot to finish would last three days. */

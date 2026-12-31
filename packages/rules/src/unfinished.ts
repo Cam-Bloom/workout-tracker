@@ -15,9 +15,11 @@ export function stillTraining(session: Session, now: string): boolean {
   return last !== undefined && Date.parse(now) - Date.parse(last.set.loggedAt) < LONGEST_BREAK
 }
 
-/** How many sets it had when you started, leaving out exercises you skipped. */
+/** How many sets there are, with any extra ones you've done. Leaves out what you skipped. */
 export function plannedSets(session: Session): number {
-  return session.exercises.reduce((total, { sets, skipped, logged }) => total + (skipped ? logged.length : sets), 0)
+  return session.exercises
+    .map(({ sets, skipped, logged }) => (skipped ? logged.length : Math.max(sets, logged.length)))
+    .reduce((total, sets) => total + sets, 0)
 }
 
 /** Nothing's really deleted, so a mistake can be put right, and other phones can be told about it later. */

@@ -1,12 +1,14 @@
 import type { Session, SessionExercise } from '@workout/shared'
 import { lastTimeFor, targetFor } from './history.ts'
 import type { LastTime, Target } from './nextTarget.ts'
-import { currentExercise, nextPlace, type SetNumbers } from './session.ts'
+import { currentExercise, nextPlace, type ExtraSet, type SetNumbers } from './session.ts'
 
 export type NextSet = {
   exercise: SessionExercise
   /** 0 for the first set. */
   place: number
+  /** How many there are to do, with an extra one if that's what this is. */
+  outOf: number
   lastTime: LastTime
   /** What to aim for in the whole exercise. */
   target: Target
@@ -17,8 +19,8 @@ export type NextSet = {
 }
 
 /** The set to do now. There isn't one when the workout's done. */
-export function nextSet(session: Session, sessions: Session[]): NextSet | undefined {
-  const exercise = currentExercise(session)
+export function nextSet(session: Session, sessions: Session[], extra?: ExtraSet): NextSet | undefined {
+  const exercise = currentExercise(session, extra)
   if (!exercise) return undefined
 
   const place = nextPlace(exercise)
@@ -27,5 +29,6 @@ export function nextSet(session: Session, sessions: Session[]): NextSet | undefi
   // If you changed the weight for the last set, you'll want the same again.
   const previous = exercise.logged.at(-1)
   const start = previous ? { ...aim, kg: previous.kg } : aim
-  return { exercise, place, lastTime: lastTimeFor(exercise.exerciseId, sessions), target, aim, start }
+  const outOf = Math.max(exercise.sets, place + 1)
+  return { exercise, place, outOf, lastTime: lastTimeFor(exercise.exerciseId, sessions), target, aim, start }
 }

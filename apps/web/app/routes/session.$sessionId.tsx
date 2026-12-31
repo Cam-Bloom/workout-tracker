@@ -11,12 +11,12 @@ import {
   newLines,
   nextPlace,
   nextSet,
-  oneMoreSet,
   removeSet,
   restEnds,
   skipExercise,
   swapEveryTime,
   swapExercise,
+  type ExtraSet,
   type Moment,
   type NextSet,
   type SetNumbers,
@@ -54,7 +54,8 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
   const { session, change, problem } = useSession(saved)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
   const [open, setOpen] = useState<'see all' | 'change' | 'add'>()
-  const next = nextSet(session, sessions)
+  const [extra, setExtra] = useState<ExtraSet>()
+  const next = nextSet(session, sessions, extra)
   const last = fixable(lastLogged(session))
 
   function fixable(logged: ReturnType<typeof lastLogged>): FixableSet | undefined {
@@ -82,7 +83,14 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
   }
 
   const finish = () => closeAndChange((latest, { now }) => finishSession(latest, now))
-  const oneMore = (id: string) => closeAndChange((latest, { now }) => oneMoreSet(latest, id, now))
+  const jump = (id: string) => {
+    setExtra(undefined)
+    closeAndChange((latest, { now }) => doNow(latest, id, now))
+  }
+  const oneMore = ({ id, logged }: SessionExercise) => {
+    setOpen(undefined)
+    setExtra({ sessionExerciseId: id, after: logged.length })
+  }
   const add = (ids: string[]) =>
     closeAndChange((latest, moment) => addExercises(latest, newLines(ids, sessions, moment), moment.now))
 
@@ -92,7 +100,7 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
         open={open === 'see all'}
         session={session}
         current={next?.exercise}
-        onJump={(id) => closeAndChange((latest, { now }) => doNow(latest, id, now))}
+        onJump={jump}
         onOneMore={oneMore}
         onAdd={() => setOpen('add')}
         onFinish={finish}
@@ -138,6 +146,7 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
   // Your changes are for one set, so they go once it's logged.
   const set = setKey(next.exercise, next.place)
   const numbers = changed?.set === set ? changed.numbers : next.start
+  const isExtra = next.place >= next.exercise.sets
 
   return (
     <>
@@ -148,7 +157,11 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
             <TextButton onClick={() => setOpen('see all')}>
               {session.exercises.indexOf(next.exercise) + 1} of {session.exercises.length}, see all
             </TextButton>
-            <TextButton onClick={() => setOpen('change')}>Change this</TextButton>
+            {isExtra ? (
+              <TextButton onClick={() => setExtra(undefined)}>Not now</TextButton>
+            ) : (
+              <TextButton onClick={() => setOpen('change')}>Change this</TextButton>
+            )}
           </>
         }
         next={next}
@@ -156,7 +169,7 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
         last={last}
         restEndsAt={restEnds(session)}
         onChange={(numbers) => setChanged({ set, numbers })}
-        onLog={() => change((latest, moment) => log(latest, next, numbers, moment))}
+        onLog={() => change((latest, moment) => log(latest, next, extra, numbers, moment))}
         problem={problem}
       />
       {sheets}
@@ -177,8 +190,14 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
 const setKey = ({ id, exerciseId }: SessionExercise, place: number) => `${id} ${exerciseId} ${place}`
 
 /** If you've logged that set in another tab, or swapped it, this changes nothing and the screen catches up. */
-function log(session: Session, { exercise, place, aim }: NextSet, done: SetNumbers, moment: Moment): Session {
-  const current = currentExercise(session)
+function log(
+  session: Session,
+  { exercise, place, aim }: NextSet,
+  extra: ExtraSet | undefined,
+  done: SetNumbers,
+  moment: Moment,
+): Session {
+  const current = currentExercise(session, extra)
   if (!current || setKey(current, nextPlace(current)) !== setKey(exercise, place)) return session
   return logSet(session, exercise.id, { target: aim, done }, moment)
 }

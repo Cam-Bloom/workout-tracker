@@ -32,7 +32,7 @@ export function Resting({ last, secondsLeft, onMoveOn, ...props }: RestingProps)
     >
       <h1 className="font-display text-title font-extrabold">{exercise.name}</h1>
       <p className="mt-1 font-bold">
-        {sameExercise ? 'Rest, then set' : 'Next. Rest, then set'} {next.place + 1} of {next.exercise.sets}
+        {sameExercise ? 'Rest, then set' : 'Next. Rest, then set'} {next.place + 1} of {next.outOf}
       </p>
       <p role="timer" className="big-number mt-6 text-clock tabular-nums">
         {clock(secondsLeft)}

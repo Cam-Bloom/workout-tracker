@@ -23,7 +23,7 @@ type LogSetProps = SetScreenProps & { last: FixableSet | undefined; rested: bool
 /** One set of one exercise. If you did what it says, you only tap once. */
 export function LogSet({ last, rested, ...props }: LogSetProps) {
   const { top, next, numbers, onType, onChange, onLog, problem } = props
-  const { exercise: line, place, target, lastTime } = next
+  const { exercise: line, place, outOf, target, lastTime } = next
   const exercise = getExercise(line.exerciseId)
   const needsWeight = exercise.load === 'weight' && numbers.kg === null
   const step = exercise.measure === 'seconds' ? 5 : 1
@@ -40,7 +40,7 @@ export function LogSet({ last, rested, ...props }: LogSetProps) {
     >
       <h1 className="font-display text-title font-extrabold">{exercise.name}</h1>
       <p className="mt-1 font-bold">
-        {rested && 'Rest’s over. '}Set {place + 1} of {line.sets}
+        {rested && 'Rest’s over. '}Set {place + 1} of {outOf}
       </p>
       <p>{targetInWords(exercise, line, target)}</p>
       <p className="text-dim">{lastTimeInWords(exercise, lastTime, target.kg)}</p>
