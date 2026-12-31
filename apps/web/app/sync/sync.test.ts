@@ -12,7 +12,7 @@ import {
   saveWorkouts,
   type Training,
 } from '../phone/storage'
-import { sendWhatsNew } from './keepSending'
+import { isWaiting, sendWhatsNew } from './keepSending'
 import { getTraining, sendTraining } from './sync'
 
 const monday = '2027-01-04T18:00:00.000Z'
@@ -153,4 +153,16 @@ test('something saved while it’s sending goes straight after', async () => {
   finishFirst()
   await vi.waitFor(() => expect(sent).toEqual([monday, tuesday]))
   await vi.waitFor(async () => expect(await readUnsent()).toEqual([]))
+})
+
+test('knows when something’s only on the phone', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  await saveSession(session)
+  vi.stubGlobal('fetch', () => Promise.reject(new TypeError('No signal')))
+  await sendWhatsNew()
+  expect(isWaiting()).toBe(true)
+
+  pretendAccount()
+  await sendWhatsNew()
+  expect(isWaiting()).toBe(false)
 })

@@ -10,7 +10,7 @@ export async function startUsing(account: Account): Promise<void> {
   await saveAccount(account)
   // You're signed in either way. If the signal's gone, your training's still safe on the phone.
   await getTraining().catch(console.error)
-  sendWhatsNew()
+  void sendWhatsNew()
 }
 
 // With one bar of signal it can wait for ever, so it gives up and tries again later.

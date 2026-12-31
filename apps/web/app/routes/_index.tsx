@@ -11,6 +11,7 @@ import { switchToNewVersion } from '../phone/serviceWorker'
 import { readAccount, readSessions, readWorkouts } from '../phone/storage'
 import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
+import { OnlineLine } from '../sync/OnlineLine'
 import { useNewestTraining } from '../sync/useNewestTraining'
 import { count, lastDoneInWords } from '../words'
 import type { Route } from './+types/_index'
@@ -42,7 +43,7 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
 
   if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
 
-  const top = !signedIn && <TextLink to="/sign-in">Sign in</TextLink>
+  const top = <OnlineLine signedIn={signedIn} />
 
   if (!next) {
     return (
