@@ -50,7 +50,7 @@ function List({ title, taken, many, onPick }: Omit<PickExerciseProps, 'open' | '
       <Dialog.Close render={<TextButton />}>Cancel</Dialog.Close>
       <Dialog.Title className="mt-2 mb-4 font-display text-title font-extrabold">{title}</Dialog.Title>
       <Field type="search" label="Name, muscle or kit" value={typed} onChange={setTyped} />
-      <div className="mt-2 mb-4 flex gap-2 self-stretch">
+      <div className="mt-2 mb-4 flex flex-wrap gap-2 self-stretch">
         {(Object.keys(groups) as Group[]).map((id) => (
           <Chip key={id} on={id === group} onClick={() => setGroup(id === group ? undefined : id)}>
             {groups[id]}

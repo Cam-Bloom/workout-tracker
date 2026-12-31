@@ -36,13 +36,13 @@ export function FixSets({ line, canRemove, problem, onFix, onRemove, onClose }: 
     <Sheet open onClose={onClose} title={exercise.name}>
       {sets.map((set) =>
         set.id === removing ? (
-          <div key={set.id} className="flex items-center gap-2">
+          <div key={set.id} className="flex flex-wrap items-center gap-2">
             <span className="flex-1 font-bold">Remove set {set.position + 1}?</span>
             <TextButton onClick={() => setRemoving(undefined)}>Keep it</TextButton>
             <TextButton onClick={() => onRemove(set.id)}>Remove</TextButton>
           </div>
         ) : (
-          <div key={set.id} role="group" aria-label={`Set ${set.position + 1}`} className="flex items-center gap-2">
+          <div key={set.id} role="group" aria-label={`Set ${set.position + 1}`} className="flex flex-wrap items-center gap-2">
             <span className="shrink-0 font-bold">Set {set.position + 1}</span>
             {hasWeight && (
               <Button onClick={() => setTyping({ set, what: 'weight' })}>{weightInWords(exercise, set.kg)}</Button>

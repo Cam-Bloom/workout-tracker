@@ -21,7 +21,7 @@ export function NumberPad({ open, onClose, ...pad }: NumberPadProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(nowOpen) => !nowOpen && onClose()}>
       <Dialog.Portal>
-        <Dialog.Popup className="fixed inset-0 flex flex-col bg-ground px-screen pt-top pb-bottom outline-none">
+        <Dialog.Popup className="fixed inset-0 flex flex-col overflow-y-auto bg-ground px-screen pt-top pb-bottom outline-none">
           <Pad {...pad} />
         </Dialog.Popup>
       </Dialog.Portal>
