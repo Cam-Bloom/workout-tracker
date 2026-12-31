@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react'
+import { useEffect, useRef, type ComponentProps, type MouseEvent, type ReactNode } from 'react'
 import { Link } from 'react-router'
 
 type ButtonProps = Omit<ComponentProps<'button'>, 'className'>
@@ -10,13 +10,33 @@ const pressed =
 const main = `flex min-h-main w-full items-center justify-center rounded-main bg-ink px-4 text-center font-display text-action font-extrabold text-ground ${pressed}`
 
 /** The one big button on a screen. Put it in Screen's `action`. */
-export function MainButton(props: ButtonProps) {
-  return <button type="button" className={main} {...props} />
+export function MainButton({ onClick, ...props }: ButtonProps) {
+  return <button type="button" className={main} {...props} onClick={useOneTap(props.children, onClick)} />
 }
 
 /** Looks the same as MainButton, but goes to another screen. */
-export function MainLink(props: LinkProps) {
-  return <Link className={main} {...props} />
+export function MainLink({ onClick, ...props }: LinkProps) {
+  return <Link className={main} {...props} onClick={useOneTap(props.children, onClick)} />
+}
+
+const DOUBLE_TAP = 700
+
+/**
+ * The main button is in the same place on every screen, so the second half of a double tap could press the next one,
+ * and log a set you haven't done. This ignores taps for a moment after the button shows up or says something new.
+ */
+function useOneTap<T extends HTMLElement>(label: ReactNode, onClick: ((event: MouseEvent<T>) => void) | undefined) {
+  const changedAt = useRef(0)
+  // As words, because a label with a number in it is a new list each time React draws it.
+  const words = String(label)
+  useEffect(() => {
+    changedAt.current = performance.now()
+  }, [words])
+
+  return (event: MouseEvent<T>) => {
+    if (performance.now() - changedAt.current < DOUBLE_TAP) event.preventDefault()
+    else onClick?.(event)
+  }
 }
 
 /** Any other button. */
