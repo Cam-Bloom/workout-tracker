@@ -10,8 +10,10 @@ You need [Node 24](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
 
 ```bash
 pnpm install
-pnpm check
+pnpm dev
 ```
+
+Then open the address it prints. To see it on your phone, run `pnpm dev --host` and open the "Network" address while you're on the same Wi-Fi.
 
 `pnpm check` runs the types, the linter, the tests and the build. GitHub runs the same command on every pull request.
 
@@ -19,7 +21,9 @@ pnpm check
 
 | Part | What it does | Open this first |
 | --- | --- | --- |
+| Web app | The screens. Each file in `app/routes` is a page | `apps/web/app/root.tsx` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
+| Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
 | Data | The exercises and ready-made plans | `data/plans.json` |
 
 ## Read more
