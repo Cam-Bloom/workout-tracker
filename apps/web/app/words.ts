@@ -49,6 +49,12 @@ export function amountLabel({ measure, eachSide }: Exercise): string {
   return `${measure}${eachSide ? ' each side' : ''}`
 }
 
+/** Like "Dumbbells, bench", or "Bench or box" if either will do. */
+export function kitInWords({ kit }: Exercise): string {
+  const options = kit.map((option) => option.join(', ')).join(' or ')
+  return options ? options.charAt(0).toUpperCase() + options.slice(1) : 'No kit'
+}
+
 /** Two dumbbells or kettlebells. The weight we save is for one of them. */
 function usesPair(exercise: Exercise): boolean {
   return exercise.kit.some((option) => option.includes('dumbbells') || option.includes('kettlebells'))

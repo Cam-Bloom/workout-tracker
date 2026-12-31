@@ -1,0 +1,79 @@
+import type { Session } from '@workout/shared'
+import { expect, test } from 'vitest'
+import { nextSet } from './nextSet.ts'
+import { currentExercise, finishSession, logSet, startSession } from './session.ts'
+import { swapExercise, swapsFor } from './swap.ts'
+import { moment, upperBody } from './testData.ts'
+
+const start = () => startSession(upperBody, moment('18:00'))
+
+function logNext(session: Session, time: string, amount: number): Session {
+  const next = nextSet(session, [])
+  if (!next) throw new Error('Nothing left to do')
+  return logSet(session, next.exercise.id, { target: next.aim, done: { kg: 60, amount } }, moment(time))
+}
+
+function swap(session: Session, from: string, to: string): Session {
+  const exercise = session.exercises.find((item) => item.exerciseId === from && !item.skipped)
+  if (!exercise) throw new Error(`No ${from}`)
+  return swapExercise(session, exercise.id, to, moment('18:10'))
+}
+
+const summary = (session: Session) =>
+  session.exercises.map(({ exerciseId, sets, skipped, swappedFrom, logged }) => ({
+    exerciseId,
+    sets,
+    skipped,
+    swappedFrom,
+    logged: logged.length,
+  }))
+
+test('swapping before you’ve done any keeps the sets and reps, and remembers what was planned', () => {
+  const session = swap(start(), 'bench-press', 'dumbbell-bench-press')
+  expect(currentExercise(session)).toMatchObject({
+    exerciseId: 'dumbbell-bench-press',
+    swappedFrom: 'bench-press',
+    sets: 2,
+    min: 5,
+    max: 8,
+    restSeconds: 150,
+  })
+  expect(session.exercises).toHaveLength(2)
+})
+
+test('swapping twice still remembers the first one, and swapping back forgets it', () => {
+  const twice = swap(swap(start(), 'bench-press', 'dumbbell-bench-press'), 'dumbbell-bench-press', 'press-up')
+  expect(currentExercise(twice)?.swappedFrom).toBe('bench-press')
+  expect(currentExercise(swap(twice, 'press-up', 'bench-press'))?.swappedFrom).toBeNull()
+})
+
+test('swapping halfway keeps the sets you did, and does what’s left with the new one', () => {
+  const session = swap(logNext(start(), '18:05', 8), 'bench-press', 'dumbbell-bench-press')
+  expect(summary(session)).toEqual([
+    { exerciseId: 'bench-press', sets: 2, skipped: true, swappedFrom: null, logged: 1 },
+    { exerciseId: 'dumbbell-bench-press', sets: 1, skipped: false, swappedFrom: 'bench-press', logged: 0 },
+    { exerciseId: 'plank', sets: 1, skipped: false, swappedFrom: null, logged: 0 },
+  ])
+  expect(currentExercise(session)?.exerciseId).toBe('dumbbell-bench-press')
+})
+
+test('the one you swapped away from counts the sets you missed next time', () => {
+  const halfway = swap(logNext(start(), '18:05', 8), 'bench-press', 'dumbbell-bench-press')
+  const last = finishSession(logNext(halfway, '18:15', 8), moment('18:20').now)
+  expect(nextSet(startSession(upperBody, moment('18:00', '2027-01-06')), [last])?.target).toEqual({ kg: 60, amounts: [8, 6] })
+})
+
+test('going from seconds to reps doesn’t ask for 30 to 45 reps', () => {
+  const plank = start().exercises[1]
+  const session = swap(start(), plank?.exerciseId ?? '', 'dead-bug')
+  expect(session.exercises[1]).toMatchObject({ exerciseId: 'dead-bug', sets: 1, min: 10, max: 15, restSeconds: 45 })
+})
+
+test('doesn’t offer one that’s already in today’s workout', () => {
+  const session = swap(start(), 'plank', 'dumbbell-bench-press')
+  const bench = session.exercises[0]
+  if (!bench) throw new Error('No bench press')
+  const offered = swapsFor(session, bench).map((exercise) => exercise.id)
+  expect(offered.length).toBeGreaterThan(0)
+  expect(offered).not.toContain('dumbbell-bench-press')
+})

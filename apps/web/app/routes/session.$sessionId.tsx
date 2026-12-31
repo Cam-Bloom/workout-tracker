@@ -12,20 +12,21 @@ import {
   removeSet,
   restEnds,
   skipExercise,
+  swapExercise,
   type Moment,
   type NextSet,
   type SetNumbers,
 } from '@workout/rules'
-import { getExercise, type Session } from '@workout/shared'
+import type { Session, SessionExercise } from '@workout/shared'
 import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { MainButton, TextButton } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
 import { readSession, readSessions } from '../phone/storage'
+import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import { FixLastSet, type FixableSet } from '../session/LastSet'
 import { SeeAll } from '../session/SeeAll'
-import { SkipSheet } from '../session/SkipSheet'
 import { useSession } from '../session/useSession'
 import type { Route } from './+types/session.$sessionId'
 
@@ -46,7 +47,7 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
 function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
-  const [open, setOpen] = useState<'see all' | 'skip'>()
+  const [open, setOpen] = useState<'see all' | 'change'>()
   const next = nextSet(session, sessions)
   const last = fixable(lastLogged(session))
 
@@ -59,7 +60,7 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
       onFix: (amount) => change((latest, { now }) => fixSet(latest, set.id, { kg: set.kg, amount }, now)),
       onUndo: () => {
         // You'll probably want the same numbers, with one of them changed.
-        setChanged({ set: setKey(exercise.id, set.position), numbers: { kg: set.kg, amount: amountOf(set) } })
+        setChanged({ set: setKey(exercise, set.position), numbers: { kg: set.kg, amount: amountOf(set) } })
         void change((latest, { now }) => doNow(removeSet(latest, set.id, now), exercise.id, now))
       },
     }
@@ -101,7 +102,7 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
   }
 
   // Your changes are for one set, so they go once it's logged.
-  const set = setKey(next.exercise.id, next.place)
+  const set = setKey(next.exercise, next.place)
   const numbers = changed?.set === set ? changed.numbers : next.start
 
   return (
@@ -113,7 +114,7 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
             <TextButton onClick={() => setOpen('see all')}>
               {session.exercises.indexOf(next.exercise) + 1} of {session.exercises.length}, see all
             </TextButton>
-            <TextButton onClick={() => setOpen('skip')}>Skip this</TextButton>
+            <TextButton onClick={() => setOpen('change')}>Change this</TextButton>
           </>
         }
         next={next}
@@ -125,9 +126,11 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
         problem={problem}
       />
       {seeAll}
-      <SkipSheet
-        open={open === 'skip'}
-        name={getExercise(next.exercise.exerciseId).name}
+      <ChangeSheet
+        open={open === 'change'}
+        session={session}
+        exercise={next.exercise}
+        onSwap={(id) => closeAndChange((latest, moment) => swapExercise(latest, next.exercise.id, id, moment))}
         onSkip={() => closeAndChange((latest, { now }) => skipExercise(latest, next.exercise.id, now))}
         onClose={() => setOpen(undefined)}
       />
@@ -135,11 +138,12 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
   )
 }
 
-const setKey = (exerciseId: string, place: number) => `${exerciseId} ${place}`
+/** Swapping an exercise keeps its ID, so this has the exercise too. Or the new one would start on the old one's weight. */
+const setKey = ({ id, exerciseId }: SessionExercise, place: number) => `${id} ${exerciseId} ${place}`
 
-/** If that set's already logged, in another tab, this changes nothing and the screen catches up. */
+/** If you've logged that set in another tab, or swapped it, this changes nothing and the screen catches up. */
 function log(session: Session, { exercise, place, aim }: NextSet, done: SetNumbers, moment: Moment): Session {
   const current = currentExercise(session)
-  if (current?.id !== exercise.id || nextPlace(current) !== place) return session
+  if (!current || setKey(current, nextPlace(current)) !== setKey(exercise, place)) return session
   return logSet(session, exercise.id, { target: aim, done }, moment)
 }
