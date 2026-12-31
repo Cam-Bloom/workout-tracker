@@ -26,6 +26,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | The time now, and new IDs | `rightNow` | `apps/web/app/phone/moment.ts` |
 | What to aim for next | `nextTarget` in `packages/rules` | `packages/rules/src/nextTarget.ts` |
 | Saving or reading anything you made or logged | `saveSession`, `readSessions` and the rest. They use the phone, not the API. To change a workout you're doing, use `useSession` | `apps/web/app/phone/storage.ts` |
+| Sending your training to your account, or getting it | `sendTraining` and `getTraining` | `apps/web/app/sync/sync.ts` |
 
 Every pull request says one of these:
 

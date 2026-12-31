@@ -1,6 +1,6 @@
 import type { Moment } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
-import { createStore, get, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
+import { createStore, get, getMany, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
 import type { Account } from '../account/signIn'
 import { momentAfter } from './moment'
 
@@ -100,6 +100,52 @@ export function readSessions(): Promise<Session[]> {
 
 export function readWorkouts(): Promise<Workout[]> {
   return withStore((store) => readAll<Workout>('workout:', store))
+}
+
+export type Training = { workouts: Workout[]; sessions: Session[] }
+
+/** Something your account hasn't got, and the API address it goes to. */
+export type Unsent = { address: '/api/workouts' | '/api/sessions'; record: Workout | Session }
+
+// `sent:<id>` is the `updatedAt` your account has. If the one on the phone is different, it needs sending.
+
+/** Everything that's new or changed since it was last sent. */
+export async function readUnsent(): Promise<Unsent[]> {
+  const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
+  const all: Unsent[] = [
+    ...workouts.map((record) => ({ address: '/api/workouts' as const, record })),
+    ...sessions.map((record) => ({ address: '/api/sessions' as const, record })),
+  ]
+  const sent = await withStore((store) => getMany<string>(all.map(({ record }) => `sent:${record.id}`), store))
+  return all.filter(({ record }, index) => (sent[index] ? sent[index] !== record.updatedAt : isWorthSending(record)))
+}
+
+/** Your account doesn't need one you deleted before it was ever sent, or started without logging a set. */
+function isWorthSending(record: Workout | Session): boolean {
+  const isEmpty = 'startedAt' in record && record.exercises.every(({ logged }) => logged.length === 0)
+  return record.deletedAt === null && !isEmpty
+}
+
+export function markSent({ id, updatedAt }: Workout | Session): Promise<void> {
+  return withStore((store) => set(`sent:${id}`, updatedAt, store))
+}
+
+/** Puts what's in your account on the phone, unless the phone has something newer. */
+export function saveFromAccount({ workouts, sessions }: Training): Promise<void> {
+  const inAccount = [
+    ...workouts.map((record) => ({ key: `workout:${record.id}`, record })),
+    ...sessions.map((record) => ({ key: `session:${record.id}`, record })),
+  ]
+  return withStore((store) =>
+    store('readwrite', async (records) => {
+      for (const { key, record } of inAccount) {
+        const mine = await promisifyRequest<Workout | Session | undefined>(records.get(key))
+        if (!mine || mine.updatedAt < record.updatedAt) records.put(record, key)
+        records.put(record.updatedAt, `sent:${record.id}`)
+      }
+      await promisifyRequest(records.transaction)
+    }),
+  )
 }
 
 export function saveAccount(account: Account): Promise<void> {
