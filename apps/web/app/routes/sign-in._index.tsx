@@ -13,12 +13,14 @@ export const meta = () => [{ title: 'Sign in' }]
 
 const googleProblems: Record<string, string | undefined> = {
   google: 'Google didn’t sign you in. Try again, or use your email.',
-  other: 'That Google account isn’t the one this phone’s been using.',
+  other: 'That Google account isn’t the one this phone’s been using. To swap, sign out on the account page first.',
 }
 
-export async function clientLoader() {
+export async function clientLoader({ request }: Route.ClientLoaderArgs) {
   const before = await readAccount()
-  if (before && !accountState().signedOut) throw redirect('/')
+  // Coming back from Google starts the app again, so it might not know you're signed out yet.
+  const googleProblem = new URL(request.url).searchParams.has('error')
+  if (before && !accountState().signedOut && !googleProblem) throw redirect('/')
   return { before: before?.email }
 }
 
