@@ -20,6 +20,24 @@ export function positionAfter(workouts: Workout[]): number {
   return Math.max(-1, ...workouts.map((workout) => workout.position)) + 1
 }
 
+/**
+ * Puts what you changed on top of the newest copy, and leaves the rest of it alone.
+ * It might have changed on another phone since you opened it.
+ */
+export function saveEdits(
+  latest: Workout,
+  opened: Workout,
+  { name, exercises }: Pick<Workout, 'name' | 'exercises'>,
+  now: string,
+): Workout {
+  return {
+    ...latest,
+    name: name === opened.name ? latest.name : name,
+    exercises: exercises === opened.exercises ? latest.exercises : exercises,
+    updatedAt: now,
+  }
+}
+
 /** A line for a workout, for each exercise you picked. */
 export function newLines(exerciseIds: string[], sessions: Session[], { newId }: Moment): WorkoutExercise[] {
   return exerciseIds.map((exerciseId) => ({ id: newId(), exerciseId, ...startingSets(exerciseId, sessions) }))

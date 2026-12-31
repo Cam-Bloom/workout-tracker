@@ -1,4 +1,4 @@
-import { newLines, throwAway } from '@workout/rules'
+import { newLines, saveEdits, throwAway } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
 import { useRef, useState } from 'react'
 import { useBeforeUnload, useNavigate } from 'react-router'
@@ -22,7 +22,9 @@ type BuildWorkoutProps = {
 }
 
 /** Building a workout, or changing one. Nothing's saved until you press Save. */
-export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
+export function BuildWorkout({ workout: saved, isNew, sessions }: BuildWorkoutProps) {
+  // Stays as it was when you opened it, even if a newer one comes from your account. That's how it knows what you changed.
+  const [workout] = useState(saved)
   const [name, setName] = useState(workout.name)
   const [exercises, setExercises] = useState(workout.exercises)
   const [open, setOpen] = useState<'pick' | 'delete'>()
@@ -32,11 +34,11 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
   const navigate = useNavigate()
 
   const changed = name !== workout.name || exercises !== workout.exercises
-  const saved = useRef(false)
+  const isSaved = useRef(false)
   const { asking, stay, leave } = useLeaving({
     listOpen: open === 'pick',
     closeList: () => setOpen(undefined),
-    unsaved: () => changed && !saved.current,
+    unsaved: () => changed && !isSaved.current,
   })
   // For a reload. The browser asks in its own words.
   useBeforeUnload((event) => {
@@ -47,15 +49,15 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
   const saveAndGo = (work: () => Promise<unknown>, to: string) =>
     save(async () => {
       await work()
-      saved.current = true
+      isSaved.current = true
       await navigate(to, { replace: true })
     })
 
   function saveWorkout() {
-    const words = { name: name.trim(), exercises }
+    const edited = { name: name.trim(), exercises }
     const work = isNew
-      ? () => saveWorkouts([{ ...workout, ...words, updatedAt: rightNow().now }])
-      : () => changeWorkout(workout.id, (latest, { now }) => ({ ...latest, ...words, updatedAt: now }))
+      ? () => saveWorkouts([saveEdits(workout, workout, edited, rightNow().now)])
+      : () => changeWorkout(workout.id, (latest, { now }) => saveEdits(latest, workout, edited, now))
     void saveAndGo(work, `/workouts/${workout.id}`)
   }
 

@@ -3,7 +3,7 @@ import { expect, test } from 'vitest'
 import { finishSession, logSet, startSession } from './session.ts'
 import { swapExercise } from './swap.ts'
 import { moment, upperBody } from './testData.ts'
-import { changeRange, moveLine, newLines, newWorkout } from './workouts.ts'
+import { changeRange, moveLine, newLines, newWorkout, saveEdits } from './workouts.ts'
 
 const now = moment('18:00')
 
@@ -17,6 +17,21 @@ function finished(session: Session): Session {
 test('a new workout goes after the ones you have', () => {
   expect(newWorkout([], now).position).toBe(0)
   expect(newWorkout([{ ...upperBody, position: 4 }, upperBody], now).position).toBe(5)
+})
+
+test('changing a workout only saves what you changed', () => {
+  const { name, exercises } = upperBody
+  const without = exercises.slice(1)
+  const onAnotherPhone = { ...upperBody, exercises: without }
+  expect(saveEdits(onAnotherPhone, upperBody, { name: 'Push day', exercises }, now.now)).toEqual({
+    ...upperBody,
+    name: 'Push day',
+    exercises: without,
+    updatedAt: now.now,
+  })
+
+  const renamed = { ...upperBody, name: 'Push day' }
+  expect(saveEdits(renamed, upperBody, { name, exercises: without }, now.now)).toMatchObject({ name: 'Push day', exercises: without })
 })
 
 test('an exercise you’ve never done starts on something sensible', () => {
