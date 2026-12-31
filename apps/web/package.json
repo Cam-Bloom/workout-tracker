@@ -9,6 +9,7 @@
     "build": "react-router build"
   },
   "dependencies": {
+    "@base-ui/react": "^1.10.0",
     "@fontsource-variable/sofia-sans-condensed": "^6.0.0",
     "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
     "@react-router/node": "^8.5.5",

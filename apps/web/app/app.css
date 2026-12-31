@@ -31,6 +31,7 @@
   --spacing-screen: 22px; /* the space at the sides */
   --spacing-main: min(112px, 13.8dvh); /* how tall the main button is */
   --spacing-touch: 48px; /* the smallest thing you can tap */
+  --spacing-key: 88px; /* how wide the + and - keys are */
   --spacing-top: calc(env(safe-area-inset-top) + 8px); /* clear of the clock and the camera */
   --spacing-bottom: max(env(safe-area-inset-bottom), 20px); /* clear of the home bar */
 
@@ -59,6 +60,14 @@
   --text-clock--line-height: 0.8;
 }
 
+/* For the big numbers. It closes up the gaps, and lines the first digit up with the text above it. */
+@utility big-number {
+  margin-left: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
 @layer base {
   html {
     color-scheme: light dark;
@@ -71,6 +80,11 @@
     font: 500 var(--text-body) / var(--text-body--line-height) var(--font-sans);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a {
+    touch-action: manipulation; /* so tapping + quickly doesn't zoom in */
   }
 
   h1,

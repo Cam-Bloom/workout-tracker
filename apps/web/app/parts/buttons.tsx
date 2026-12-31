@@ -2,7 +2,8 @@ import type { ComponentProps } from 'react'
 
 type ButtonProps = Omit<ComponentProps<'button'>, 'className'>
 
-const pressed = 'transition-transform duration-100 active:scale-98 motion-reduce:transition-none'
+const pressed =
+  'transition-transform duration-100 active:scale-98 disabled:opacity-40 motion-reduce:transition-none'
 
 /** The one big button on a screen. Put it in Screen's `action`. */
 export function MainButton(props: ButtonProps) {
