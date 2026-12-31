@@ -6,19 +6,24 @@ type RowProps = {
   detail?: ReactNode
   /** A few words on the right, like a weight or a date. */
   right?: ReactNode
-  /** Where tapping it goes. Without this it's only for reading. */
+  /** Where tapping it goes. Without this or `onClick`, it's only for reading. */
   to?: string
+  onClick?: (() => void) | undefined
 }
 
 /** Goes inside a <ul>. */
-export function Row({ to, ...words }: RowProps) {
-  const layout = 'flex min-h-touch items-center justify-between gap-4 py-3'
+export function Row({ to, onClick, ...words }: RowProps) {
+  const layout = 'flex w-full min-h-touch items-center justify-between gap-4 py-3 text-left'
   return (
     <li className="border-b border-line">
       {to ? (
         <Link to={to} className={layout}>
           <Words {...words} />
         </Link>
+      ) : onClick ? (
+        <button type="button" onClick={onClick} className={layout}>
+          <Words {...words} />
+        </button>
       ) : (
         <div className={layout}>
           <Words {...words} />
@@ -28,7 +33,7 @@ export function Row({ to, ...words }: RowProps) {
   )
 }
 
-function Words({ title, detail, right }: Omit<RowProps, 'to'>) {
+function Words({ title, detail, right }: Omit<RowProps, 'to' | 'onClick'>) {
   return (
     <>
       <span className="min-w-0">
