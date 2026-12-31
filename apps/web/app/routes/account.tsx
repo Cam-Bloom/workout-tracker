@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
+import { giveFile, trainingFile } from '../account/download'
 import { signOut } from '../account/signIn'
 import { Button, MainLink, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { Sheet } from '../parts/Sheet'
 import { clearPhone, readAccount, readUnsent } from '../phone/storage'
-import { useSave } from '../phone/useSave'
+import { Problem, useSave } from '../phone/useSave'
 import { sendWhatsNew } from '../sync/keepSending'
 import { useAccountState } from '../sync/state'
 import type { Route } from './+types/account'
@@ -28,6 +29,7 @@ export default function AccountPage({ loaderData: { account } }: Route.Component
         <Row title={account?.email ?? 'Not signed in'} detail={<WhereItIs signedIn={account !== undefined} />} />
         <Row title="Weights" right="kg" />
       </ul>
+      <Download />
       {account && <SignOut />}
     </Screen>
   )
@@ -37,6 +39,27 @@ function WhereItIs({ signedIn }: { signedIn: boolean }) {
   const state = useAccountState()
   if (!signedIn) return 'Your training’s only on this phone'
   return state === 'fine' ? 'Your training’s saved online' : 'Some of your training’s only on this phone'
+}
+
+function Download() {
+  const { save, problem } = useSave()
+
+  const give = () =>
+    save(async () => {
+      const file = await trainingFile(new Date())
+      await giveFile(file).catch(() => {
+        throw new Problem('That didn’t download. Try again.')
+      })
+    })
+
+  return (
+    <div className="mb-4">
+      <Button onClick={give}>Download my training</Button>
+      <p role="alert" className="mt-2 font-bold text-error">
+        {problem}
+      </p>
+    </div>
+  )
 }
 
 /** It clears the phone too, because the next person to use it might not be you. */
