@@ -52,6 +52,7 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
 
 function Doing({ session: saved, sessions, workout: savedWorkout }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
+  // Swapping every time changes this one, and savedWorkout stays as it was when you opened the page.
   const [workout, setWorkout] = useState(savedWorkout)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
   const [open, setOpen] = useState<'see all' | 'change' | 'add'>()
@@ -137,12 +138,12 @@ function Doing({ session: saved, sessions, workout: savedWorkout }: Route.Compon
 
   const swap = (id: string, everyTime: boolean) => {
     const { exercise } = next
-    const inToday = (latest: Session, moment: Moment) => swapExercise(latest, exercise.id, id, moment)
+    const inToday = (latest: Session, moment: Moment) => swapExercise(latest, exercise.id, id, moment, savedWorkout)
     if (!everyTime || !workout) return closeAndChange(inToday)
 
     closeAndChange(inToday, {
       id: workout.id,
-      change: (latest, { now }) => swapEveryTime(latest, exercise, id, now),
+      change: (latest, { now }) => swapEveryTime(latest, exercise, id, now, savedWorkout),
       onSaved: setWorkout,
     })
   }

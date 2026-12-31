@@ -152,3 +152,15 @@ test('every time changes the line it came from, even if the new one is somewhere
   const workout = swapEveryTime(upperBody, plank, 'press-up', moment('18:10').now)
   expect(workout.exercises.map((line) => line.exerciseId)).toEqual(['press-up', 'plank'])
 })
+
+test('swapping a plank for reps and back still asks for 30 to 45 seconds', () => {
+  const swapped = swap(start(), 'plank', 'dead-bug')
+  const deadBug = swapped.exercises[1]
+  if (!deadBug) throw new Error('No dead bug')
+  const back = swapExercise(swapped, deadBug.id, 'plank', moment('18:12'), upperBody)
+  expect(back.exercises[1]).toMatchObject({ exerciseId: 'plank', sets: 1, min: 30, max: 45 })
+
+  const everyTime = swapEveryTime(upperBody, deadBug, 'dead-bug', moment('18:11').now, upperBody)
+  const backEveryTime = swapEveryTime(everyTime, deadBug, 'plank', moment('18:12').now, upperBody)
+  expect(backEveryTime.exercises).toEqual(upperBody.exercises)
+})
