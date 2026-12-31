@@ -175,6 +175,7 @@ export function saveFromAccount(accountId: string, { workouts, sessions, setting
         }
         records.put(record.updatedAt, `sent:${id}`)
       }
+      records.put(true, 'hasSeenAccount')
       await promisifyRequest(records.transaction)
       return changed
     }),
@@ -205,6 +206,11 @@ export function saveAccount(account: Account): Promise<void> {
 /** Who's signed in, if anyone. */
 export function readAccount(): Promise<Account | undefined> {
   return withStore((store) => get<Account>('account', store))
+}
+
+/** Whether this phone's ever had what's in your account, even if that was nothing. */
+export async function hasSeenAccount(): Promise<boolean> {
+  return (await withStore((store) => get<boolean>('hasSeenAccount', store))) ?? false
 }
 
 /** Everything goes. For signing out, once it's all in your account. */

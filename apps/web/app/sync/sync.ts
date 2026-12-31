@@ -1,5 +1,5 @@
 import { signOut, type Account } from '../account/signIn'
-import { markSent, readAccount, readUnsent, saveAccount, saveFromAccount, type Training } from '../phone/storage'
+import { hasSeenAccount, markSent, readAccount, readUnsent, saveAccount, saveFromAccount, type Training } from '../phone/storage'
 import { Problem } from '../phone/useSave'
 import { sendWhatsNew } from './keepSending'
 import { setAccountState } from './state'
@@ -42,10 +42,17 @@ async function askApi(address: string, account: Account | undefined, options?: R
 export async function getTraining(): Promise<boolean> {
   const account = await readAccount()
   if (!account) return false
-  const response = await askApi('/api/training', account)
-  if (!response.ok) throw new Error(`Couldn't get your training: ${response.status}`)
-  const training: Training = await response.json()
-  return saveFromAccount(account.id, training)
+  try {
+    const response = await askApi('/api/training', account)
+    if (!response.ok) throw new Error(`Couldn't get your training: ${response.status}`)
+    const training: Training = await response.json()
+    const isNew = await saveFromAccount(account.id, training)
+    setAccountState({ couldntGet: false })
+    return isNew
+  } catch (error) {
+    setAccountState({ couldntGet: !(await hasSeenAccount()) })
+    throw error
+  }
 }
 
 /** Sends everything that's new or changed since it was last sent. */

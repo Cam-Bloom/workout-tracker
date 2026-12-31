@@ -11,7 +11,9 @@ import { switchToNewVersion } from '../phone/serviceWorker'
 import { readAccount, readSessions, readWorkouts } from '../phone/storage'
 import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
+import { CouldntGet } from '../sync/CouldntGet'
 import { OnlineLine } from '../sync/OnlineLine'
+import { useAccountState } from '../sync/state'
 import { count, lastDoneInWords } from '../words'
 import type { Route } from './+types/_index'
 
@@ -34,6 +36,7 @@ export async function clientLoader() {
 
 export default function Workouts({ loaderData: { unfinished, workouts, firstTime, signedIn } }: Route.ComponentProps) {
   const { start, problem } = useStart()
+  const { couldntGet } = useAccountState()
   const [next, ...others] = workouts
 
   // You're not halfway through anything here, so it's a good time for a new version.
@@ -48,6 +51,10 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
       <div className="ml-auto">{!firstTime && <TextLink to="/account">Account</TextLink>}</div>
     </>
   )
+
+  if (firstTime && signedIn && couldntGet) {
+    return <CouldntGet top={top} problem={problem} onStart={() => start(emptyWorkout)} />
+  }
 
   if (!next) {
     return (

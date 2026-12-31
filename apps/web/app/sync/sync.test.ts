@@ -278,6 +278,22 @@ test('still knows you’re signed out when the API breaks', async () => {
   expect(accountState().signedOut).toBe(true)
 })
 
+test('knows when it couldn’t see what’s in your account', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  vi.stubGlobal('fetch', async () => Response.json({}, { status: 500 }))
+  await expect(getTraining()).rejects.toThrow('500')
+  expect(accountState().couldntGet).toBe(true)
+
+  pretendAccount()
+  await getTraining()
+  expect(accountState().couldntGet).toBe(false)
+
+  // Now it knows what's in there, even if that's nothing. So no signal at the gym is fine.
+  vi.stubGlobal('fetch', async () => Promise.reject(new TypeError('No signal')))
+  await expect(getTraining()).rejects.toThrow('No signal')
+  expect(accountState().couldntGet).toBe(false)
+})
+
 test('something saved just as a send finishes still goes', async () => {
   await saveAccount({ id: 'me', email: 'me@example.com' })
   afterEverySave(sendWhatsNew)
