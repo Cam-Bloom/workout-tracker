@@ -35,7 +35,11 @@ export function isOver(session: Session): boolean {
 
 /** The first exercise with sets left to do. There isn't one when the workout's done. */
 export function currentExercise(session: Session): SessionExercise | undefined {
-  return session.exercises.find((exercise) => !exercise.skipped && exercise.logged.length < exercise.sets)
+  return session.exercises.find(hasSetsLeft)
+}
+
+export function hasSetsLeft(exercise: SessionExercise): boolean {
+  return !exercise.skipped && exercise.logged.length < exercise.sets
 }
 
 /** The set you did most recently, and the exercise it was for. */
@@ -110,6 +114,21 @@ export function removeSet(session: Session, setId: string, now: string): Session
 
 export function skipExercise(session: Session, sessionExerciseId: string, now: string): Session {
   return changeExercise(session, sessionExerciseId, now, (exercise) => ({ ...exercise, skipped: true }))
+}
+
+/**
+ * Moves an exercise so it's the next one to do, and brings it back if you'd skipped it.
+ * The order is saved with the workout, so if you close the app you're still on the one you picked.
+ */
+export function doNow(session: Session, sessionExerciseId: string, now: string): Session {
+  const chosen = session.exercises.find((exercise) => exercise.id === sessionExerciseId)
+  if (!chosen) throw new Error(`There's no exercise "${sessionExerciseId}" in this workout`)
+
+  const others = session.exercises.filter((exercise) => exercise !== chosen)
+  const next = others.findIndex(hasSetsLeft)
+  const place = next === -1 ? others.length : next
+  const exercises = others.toSpliced(place, 0, { ...chosen, skipped: false })
+  return { ...session, exercises, updatedAt: now }
 }
 
 /** Ends at your last set, not now. Otherwise a workout you forgot to finish would last three days. */

@@ -1,12 +1,23 @@
 import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
-import { currentExercise, finishSession, fixSet, lastLogged, logSet, removeSet, skipExercise, startSession } from './session.ts'
+import {
+  currentExercise,
+  doNow,
+  finishSession,
+  fixSet,
+  lastLogged,
+  logSet,
+  removeSet,
+  skipExercise,
+  startSession,
+  type SetNumbers,
+} from './session.ts'
 import { moment, upperBody } from './testData.ts'
 
 const sixtyForEight = { kg: 60, amount: 8 }
 const start = () => startSession(upperBody, moment('18:00'))
 
-function logCurrent(session: Session, time: string, done = sixtyForEight): Session {
+function logCurrent(session: Session, time: string, done: SetNumbers = sixtyForEight): Session {
   const exercise = currentExercise(session)
   if (!exercise) throw new Error('Nothing left to log')
   return logSet(session, exercise.id, { target: sixtyForEight, done }, moment(time))
@@ -92,4 +103,32 @@ test('nothing changes the session it was given', () => {
   logCurrent(session, '18:05')
   skipExercise(session, session.exercises[0]?.id ?? '', moment('18:05').now)
   expect(session).toEqual(before)
+})
+
+const namesOf = (session: Session) => session.exercises.map((exercise) => exercise.exerciseId)
+const idOf = (session: Session, exerciseId: string) => session.exercises.find((item) => item.exerciseId === exerciseId)?.id ?? ''
+
+test('jumping to an exercise does it now, and then goes back to the one you left', () => {
+  const halfway = logCurrent(start(), '18:05')
+  let session = doNow(halfway, idOf(halfway, 'plank'), moment('18:06').now)
+  expect(namesOf(session)).toEqual(['plank', 'bench-press'])
+  expect(currentExercise(session)?.exerciseId).toBe('plank')
+
+  session = logCurrent(session, '18:08', { kg: null, amount: 30 })
+  expect(currentExercise(session)?.exerciseId).toBe('bench-press')
+  expect(currentExercise(session)?.logged).toHaveLength(1)
+})
+
+test('exercises you’ve finished stay in front of the one you jump to', () => {
+  let session = logCurrent(logCurrent(start(), '18:05'), '18:08')
+  session = doNow(session, idOf(session, 'plank'), moment('18:09').now)
+  expect(namesOf(session)).toEqual(['bench-press', 'plank'])
+})
+
+test('jumping to an exercise you skipped brings it back', () => {
+  const session = start()
+  const skipped = skipExercise(session, idOf(session, 'bench-press'), moment('18:05').now)
+  const back = doNow(skipped, idOf(session, 'bench-press'), moment('18:06').now)
+  expect(currentExercise(back)?.exerciseId).toBe('bench-press')
+  expect(back.exercises[0]?.skipped).toBe(false)
 })
