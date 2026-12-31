@@ -43,3 +43,10 @@ export function changeRange(range: Range, changed: { min: number } | { max: numb
   if ('min' in changed) return { min: changed.min, max: Math.max(range.max, changed.min) }
   return { min: Math.min(range.min, changed.max), max: changed.max }
 }
+
+/** Moves one line to another place, and shuffles the rest along. A place that isn't there changes nothing. */
+export function moveLine(lines: WorkoutExercise[], from: number, to: number): WorkoutExercise[] {
+  const line = lines[from]
+  if (!line || to < 0 || to >= lines.length) return lines
+  return lines.toSpliced(from, 1).toSpliced(to, 0, line)
+}

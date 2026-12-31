@@ -9,13 +9,17 @@ type RowProps = {
   /** Where tapping it goes. Without this or `onClick`, it's only for reading. */
   to?: string
   onClick?: (() => void) | undefined
+  /** Something on the left to drag it by. `lifted` is while you're dragging it. */
+  handle?: ReactNode
+  lifted?: boolean
 }
 
 /** Goes inside a <ul>. */
-export function Row({ to, onClick, ...words }: RowProps) {
+export function Row({ to, onClick, handle, lifted, ...words }: RowProps) {
   const layout = 'flex w-full min-h-touch items-center justify-between gap-4 py-3 text-left'
   return (
-    <li className="border-b border-line">
+    <li className={`flex border-b border-line ${lifted ? 'bg-key' : ''}`}>
+      {handle}
       {to ? (
         <Link to={to} className={layout}>
           <Words {...words} />
@@ -33,7 +37,7 @@ export function Row({ to, onClick, ...words }: RowProps) {
   )
 }
 
-function Words({ title, detail, right }: Omit<RowProps, 'to' | 'onClick'>) {
+function Words({ title, detail, right }: Pick<RowProps, 'title' | 'detail' | 'right'>) {
   return (
     <>
       <span className="min-w-0">
