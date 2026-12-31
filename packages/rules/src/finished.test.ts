@@ -1,0 +1,33 @@
+import type { Session } from '@workout/shared'
+import { expect, test } from 'vitest'
+import { goingUp, loggedSets, sessionMinutes } from './finished.ts'
+import { nextSet } from './nextSet.ts'
+import { finishSession, logSet, startSession } from './session.ts'
+import { moment, upperBody } from './testData.ts'
+
+/** Bench press for these reps from 18:05, then a plank. */
+function finished(reps: number[]): Session {
+  let session = startSession(upperBody, moment('18:00'))
+  reps.concat(30).forEach((amount, index) => {
+    const next = nextSet(session, [])
+    if (!next) throw new Error('Nothing left to do')
+    const kg = index < reps.length ? 60 : null
+    session = logSet(session, next.exercise.id, { target: next.aim, done: { kg, amount } }, moment(`18:0${index + 5}`))
+  })
+  return finishSession(session, moment('21:00').now)
+}
+
+test('counts the sets, and the minutes to your last one', () => {
+  const session = finished([8, 8])
+  expect(loggedSets(session)).toHaveLength(3)
+  expect(sessionMinutes(session)).toBe(7)
+})
+
+test('says what goes up next time', () => {
+  expect(goingUp(finished([8, 8]))).toEqual([{ exerciseId: 'bench-press', kg: 62.5 }])
+  expect(goingUp(finished([8, 7]))).toEqual([])
+})
+
+test('says nothing about an exercise you skipped', () => {
+  expect(goingUp(finishSession(startSession(upperBody, moment('18:00')), moment('18:30').now))).toEqual([])
+})

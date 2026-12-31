@@ -1,4 +1,4 @@
-import { getExercise, plans } from '@workout/shared'
+import { getExercise, plans, type LoggedSet } from '@workout/shared'
 import { expect, test } from 'vitest'
 import {
   clock,
@@ -6,6 +6,7 @@ import {
   lastTimeInWords,
   planLength,
   setInWords,
+  setsInWords,
   setsAndReps,
   targetInWords,
   weightInWords,
@@ -96,4 +97,23 @@ test('says what you did in a set', () => {
   expect(setInWords(getExercise('pull-up'), { kg: 0, amount: 1 })).toBe('1 rep')
   expect(setInWords(getExercise('suitcase-carry'), { kg: 20, amount: 30 })).toMatch(/ × 30 seconds$/)
   expect(setInWords(getExercise('plank'), { kg: null, amount: 30 })).toBe('30 seconds')
+})
+
+test('says everything you did in an exercise, in order', () => {
+  const logged = (position: number, kg: number | null, amount: number): LoggedSet => ({
+    id: `${position}`,
+    position,
+    targetKg: null,
+    targetReps: null,
+    targetSeconds: null,
+    kg,
+    reps: amount,
+    seconds: null,
+    loggedAt: '2027-01-04T18:00:00.000Z',
+  })
+  const bench = getExercise('bench-press')
+  expect(setsInWords(bench, [logged(1, 60, 7), logged(0, 60, 8)])).toBe('60 kg: 8, 7')
+  expect(setsInWords(bench, [logged(0, 60, 8), logged(1, 60, 8), logged(2, 55, 8)])).toBe('60 kg: 8, 8. 55 kg: 8')
+  expect(setsInWords(getExercise('pull-up'), [logged(0, 0, 8), logged(1, 5, 6)])).toBe('8. +5 kg: 6')
+  expect(setsInWords(getExercise('plank'), [logged(0, null, 30)])).toBe('30 seconds')
 })

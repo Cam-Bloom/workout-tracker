@@ -31,7 +31,7 @@ export const meta = ({ loaderData }: Route.MetaArgs) => [{ title: loaderData?.se
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   const [session, sessions] = await Promise.all([readSession(params.sessionId), readSessions()])
   if (!session) throw data(null, { status: 404 })
-  if (isOver(session)) throw redirect('/')
+  if (isOver(session)) throw redirect(`/session/${session.id}/done`)
   return { session, sessions }
 }
 
@@ -61,7 +61,8 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
     }
   }
 
-  if (isOver(session)) return <Navigate to="/" replace />
+  // `replace` takes this screen out of the way, so going back from the next one doesn't bring you here.
+  if (isOver(session)) return <Navigate to={`/session/${session.id}/done`} replace />
 
   if (!next) {
     const finish = () => change((latest, { now }) => finishSession(latest, now))
