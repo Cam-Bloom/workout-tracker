@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { MainButton, TextButton } from '../parts/buttons'
 import { Chip } from '../parts/Chip'
 import { Field } from '../parts/Field'
+import { useKeepFocusAfter } from '../parts/keepFocus'
 import { Row } from '../parts/Row'
 import { count, kitInWords } from '../words'
 import { findExercises, type Group } from './find'
@@ -35,6 +36,7 @@ const groups: Record<Group, string> = { legs: 'Legs', push: 'Push', pull: 'Pull'
 
 /** Separate from PickExercise, so your search is gone the next time you open it. */
 function List({ title, taken, many, onPick }: Omit<PickExerciseProps, 'open' | 'onClose'>) {
+  useKeepFocusAfter()
   const [typed, setTyped] = useState('')
   const [group, setGroup] = useState<Group>()
   const [picked, setPicked] = useState<string[]>([])
