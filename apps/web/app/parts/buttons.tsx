@@ -30,7 +30,14 @@ export function Button(props: ButtonProps) {
   )
 }
 
+const words = 'flex min-h-touch min-w-touch items-center font-bold underline'
+
 /** A quiet one that's only words, like Undo. It's still big enough to tap. */
 export function TextButton(props: ButtonProps) {
-  return <button type="button" className="min-h-touch min-w-touch text-left font-bold underline" {...props} />
+  return <button type="button" className={words} {...props} />
+}
+
+/** Looks the same as TextButton, but goes to another screen. */
+export function TextLink(props: LinkProps) {
+  return <Link className={words} {...props} />
 }

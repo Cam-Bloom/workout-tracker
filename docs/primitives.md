@@ -7,7 +7,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | A colour, a size, a space or a corner | The tokens | `apps/web/app/app.css` |
 | The layout of a screen | `Screen` | `apps/web/app/parts/Screen.tsx` |
 | The big button at the bottom | `MainButton`, or `MainLink` if it goes to another screen | `apps/web/app/parts/buttons.tsx` |
-| Any other button | `Button`, or `TextButton` if it's only words | `apps/web/app/parts/buttons.tsx` |
+| Any other button | `Button`, or `TextButton` and `TextLink` if it's only words | `apps/web/app/parts/buttons.tsx` |
 | A row in a list | `Row` | `apps/web/app/parts/Row.tsx` |
 | A filter | `Chip` | |
 | A number you can change | `NumberControl` | `apps/web/app/parts/NumberControl.tsx` |
@@ -16,6 +16,9 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | Something that slides up from the bottom | `Sheet` | |
 | Workouts and History | `Tabs` | |
 | Loading, empty or gone wrong | `ScreenState` | `apps/web/app/parts/ScreenState.tsx` |
+| Writing something on screen, like "3 sets of 5 to 8" | The functions in `words.ts` | `apps/web/app/words.ts` |
+| A button that saves something | `useSave`. It stops a double tap, and says if it didn't save | `apps/web/app/phone/useSave.ts` |
+| The time now, and new IDs | `rightNow` | `apps/web/app/phone/moment.ts` |
 | What to aim for next | `nextTarget` in `packages/rules` | `packages/rules/src/nextTarget.ts` |
 | Saving or reading anything you made or logged | `saveSession`, `readSessions` and the rest. They use the phone, not the API | `apps/web/app/phone/storage.ts` |
 
