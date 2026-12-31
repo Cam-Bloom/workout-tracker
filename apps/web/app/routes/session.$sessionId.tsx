@@ -12,6 +12,7 @@ import {
   removeSet,
   restEnds,
   skipExercise,
+  swapEveryTime,
   swapExercise,
   type Moment,
   type NextSet,
@@ -22,7 +23,7 @@ import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { MainButton, TextButton } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
-import { readSession, readSessions } from '../phone/storage'
+import { changeWorkout, readSession, readSessions, readWorkout } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import { FixLastSet, type FixableSet } from '../session/LastSet'
@@ -36,7 +37,8 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   const [session, sessions] = await Promise.all([readSession(params.sessionId), readSessions()])
   if (!session) throw data(null, { status: 404 })
   if (isOver(session)) throw redirect(`/session/${session.id}/done`)
-  return { session, sessions }
+  const workout = session.workoutId === null ? undefined : await readWorkout(session.workoutId)
+  return { session, sessions, workout: workout?.deletedAt === null ? workout : undefined }
 }
 
 // The key means going from one workout to another starts fresh, or it'd keep showing the first one.
@@ -44,7 +46,7 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
   return <Doing key={loaderData.session.id} {...loaderData} />
 }
 
-function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData']) {
+function Doing({ session: saved, sessions, workout }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
   const [open, setOpen] = useState<'see all' | 'change'>()
@@ -70,9 +72,9 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
   if (isOver(session)) return <Navigate to={`/session/${session.id}/done`} replace />
 
   /** Closes what's open first, so if it doesn't save you can see the message. */
-  function closeAndChange(make: Parameters<typeof change>[0]) {
+  function closeAndChange(...changes: Parameters<typeof change>) {
     setOpen(undefined)
-    void change(make)
+    void change(...changes)
   }
 
   const finish = () => closeAndChange((latest, { now }) => finishSession(latest, now))
@@ -99,6 +101,15 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
         {seeAll}
       </Screen>
     )
+  }
+
+  const swap = (id: string, everyTime: boolean) => {
+    const { exercise } = next
+    const alsoInWorkout =
+      everyTime && workout
+        ? () => changeWorkout(workout.id, (saved, { now }) => swapEveryTime(saved, exercise, id, now))
+        : undefined
+    closeAndChange((latest, moment) => swapExercise(latest, exercise.id, id, moment), alsoInWorkout)
   }
 
   // Your changes are for one set, so they go once it's logged.
@@ -130,7 +141,8 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
         open={open === 'change'}
         session={session}
         exercise={next.exercise}
-        onSwap={(id) => closeAndChange((latest, moment) => swapExercise(latest, next.exercise.id, id, moment))}
+        workout={workout}
+        onSwap={swap}
         onSkip={() => closeAndChange((latest, { now }) => skipExercise(latest, next.exercise.id, now))}
         onClose={() => setOpen(undefined)}
       />

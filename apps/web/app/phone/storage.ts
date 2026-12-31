@@ -14,20 +14,29 @@ export function saveSession(session: Session): Promise<void> {
   return withStore((store) => set(`session:${session.id}`, session, store))
 }
 
+type Change<T> = (saved: T, moment: Moment) => T
+
+/** Changes a workout you're doing, or did, and gives back the new one. */
+export function changeSession(id: string, change: Change<Session>): Promise<Session> {
+  return changeSaved(`session:${id}`, change)
+}
+
+/** Changes a workout you can start, and gives back the new one. */
+export function changeWorkout(id: string, change: Change<Workout>): Promise<Workout> {
+  return changeSaved(`workout:${id}`, change)
+}
+
 /**
- * Changes a workout, starting from the copy on your phone, and gives back the new one.
- * Reading and saving happen together, so an old copy in another tab can't replace a newer one.
+ * Starts from the copy on your phone. Reading and saving happen together, so an old copy in another tab can't replace a
+ * newer one.
  */
-export async function changeSession(
-  id: string,
-  change: (session: Session, moment: Moment) => Session,
-): Promise<Session> {
-  let changed: Session | undefined
+async function changeSaved<T extends { updatedAt: string }>(key: string, change: Change<T>): Promise<T> {
+  let changed: T | undefined
   await withStore((store) =>
-    update<Session>(
-      `session:${id}`,
+    update<T>(
+      key,
       (saved) => {
-        if (!saved) throw new Error(`There's no workout "${id}" on this phone`)
+        if (!saved) throw new Error(`There's no "${key}" on this phone`)
         changed = change(saved, momentAfter(saved.updatedAt))
         return changed
       },

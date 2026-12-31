@@ -3,6 +3,7 @@ import type { Session, Workout } from '@workout/shared'
 import { afterEach, expect, test, vi } from 'vitest'
 import {
   changeSession,
+  changeWorkout,
   readSession,
   readSessions,
   readWorkout,
@@ -133,3 +134,11 @@ async function keepDatabaseBusy() {
     busy = false
   }
 }
+
+test('changing a saved workout keeps the rest of it, and gives it a new time', async () => {
+  await saveWorkouts([workout])
+  await changeWorkout('workout-1', (saved, { now }) => ({ ...saved, name: 'Upper body', updatedAt: now }))
+  const changed = await readWorkout('workout-1')
+  expect(changed).toMatchObject({ id: 'workout-1', name: 'Upper body', position: 0 })
+  expect(changed && changed.updatedAt > workout.updatedAt).toBe(true)
+})
