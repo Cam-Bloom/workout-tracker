@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { BarColour } from './BarColour'
+import { keepFocus } from './keepFocus'
 
 type ScreenProps = {
   /** Up to two small links or buttons along the top. */
@@ -18,11 +19,7 @@ export function Screen({ top, action, problem, rest, children }: ScreenProps) {
   // Resting uses the light colours, even when your phone's in dark mode.
   const colours = resting ? 'scheme-light bg-rest' : 'bg-ground'
 
-  const main = useRef<HTMLElement>(null)
-  // The button you pressed goes when the screen changes. Without this, a keyboard or screen reader starts again at the top.
-  useEffect(() => {
-    if (document.activeElement === document.body) main.current?.focus({ preventScroll: true })
-  }, [])
+  useEffect(keepFocus, [])
 
   return (
     <div className={`flex min-h-dvh flex-col text-ink ${colours}`}>
@@ -30,7 +27,7 @@ export function Screen({ top, action, problem, rest, children }: ScreenProps) {
       <div className="relative isolate flex flex-1 flex-col px-screen pt-top">
         {resting && <RestSpent left={rest} />}
         <header className="flex min-h-touch items-center justify-between">{top}</header>
-        <main ref={main} tabIndex={-1} className="flex flex-1 flex-col pb-1 outline-none">{children}</main>
+        <main tabIndex={-1} className="flex flex-1 flex-col pb-1 outline-none">{children}</main>
       </div>
       {action && (
         <footer className="sticky bottom-0 bg-inherit px-screen pt-3 pb-bottom">

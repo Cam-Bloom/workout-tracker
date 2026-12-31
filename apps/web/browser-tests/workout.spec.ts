@@ -108,6 +108,15 @@ test('going back closes the exercise list, and keeps what you’ve built', async
   await expect(page.getByRole('dialog', { name: 'Leave without saving?' })).toBeVisible()
 })
 
+test('a keyboard keeps its place when the exercise changes', async ({ page }) => {
+  await start(page)
+  await tap(page.getByRole('button', { name: 'Change this' }))
+  await page.getByRole('button', { name: 'Skip it today' }).press('Enter')
+  await tap(page.getByRole('dialog').getByRole('button', { name: 'Cancel' }))
+  await expect(page.getByRole('heading', { name: 'Barbell row', exact: true })).toBeVisible()
+  await expect(page.getByRole('main')).toBeFocused()
+})
+
 /** Starts the first workout, with 60 kg for the first exercise. */
 async function start(page: Page) {
   await tap(page.getByRole('button', { name: 'Start Upper body 1' }))

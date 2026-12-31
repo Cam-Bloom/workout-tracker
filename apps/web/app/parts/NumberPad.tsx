@@ -1,6 +1,7 @@
 import { Dialog } from '@base-ui/react/dialog'
 import { useState } from 'react'
 import { MainButton, TextButton } from './buttons'
+import { useKeepFocusAfter } from './keepFocus'
 import { pressKey, type Key } from './numbers'
 
 type NumberPadProps = {
@@ -32,6 +33,7 @@ export function NumberPad({ open, onClose, ...pad }: NumberPadProps) {
 const keys: Key[] = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'delete']
 
 function Pad({ title, value, min, decimals, onDone }: Omit<NumberPadProps, 'open' | 'onClose'>) {
+  useKeepFocusAfter()
   const [typed, setTyped] = useState('')
   const number = typed === '' ? value : Number(typed)
 
