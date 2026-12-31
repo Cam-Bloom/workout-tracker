@@ -1,11 +1,12 @@
 import { lastDone, nextUpFirst, workoutMinutes } from '@workout/rules'
 import type { Workout } from '@workout/shared'
 import { Link } from 'react-router'
-import { MainLink, TextLink } from '../parts/buttons'
+import { MainButton, MainLink, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { ScreenState } from '../parts/ScreenState'
 import { readSessions, readWorkouts } from '../phone/storage'
+import { useStart } from '../session/useStart'
 import { count, lastDoneInWords } from '../words'
 import type { Route } from './+types/_index'
 
@@ -17,6 +18,8 @@ export async function clientLoader() {
 }
 
 export default function Workouts({ loaderData: [next, ...others] }: Route.ComponentProps) {
+  const { start, problem } = useStart()
+
   if (!next) {
     return (
       <ScreenState title="No workouts yet" action={<MainLink to="/plans">See the plans</MainLink>}>
@@ -26,7 +29,10 @@ export default function Workouts({ loaderData: [next, ...others] }: Route.Compon
   }
 
   return (
-    <Screen>
+    <Screen
+      problem={problem}
+      action={<MainButton onClick={() => start(next.workout)}>{startWords(next.workout.name)}</MainButton>}
+    >
       <h1 className="font-display text-title font-extrabold">Workouts</h1>
       <NextUp {...next} />
       <ul className="border-t-3">
@@ -37,6 +43,11 @@ export default function Workouts({ loaderData: [next, ...others] }: Route.Compon
       <TextLink to="/plans">See the plans</TextLink>
     </Screen>
   )
+}
+
+/** The name's left out if it's too long to fit on the button. */
+function startWords(name: string): string {
+  return name.length > 18 ? 'Start' : `Start ${name}`
 }
 
 /** The workout you've gone longest without. */

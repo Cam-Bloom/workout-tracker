@@ -1,10 +1,11 @@
 import { targetFor, workoutMinutes } from '@workout/rules'
 import { getExercise } from '@workout/shared'
 import { data } from 'react-router'
-import { TextLink } from '../parts/buttons'
+import { MainButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { readSessions, readWorkout } from '../phone/storage'
+import { useStart } from '../session/useStart'
 import { setsAndReps, weightInWords } from '../words'
 import type { Route } from './+types/workouts.$workoutId'
 
@@ -17,8 +18,14 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 }
 
 export default function WorkoutPage({ loaderData: { workout, sessions } }: Route.ComponentProps) {
+  const { start, problem } = useStart()
+
   return (
-    <Screen top={<TextLink to="/">Back</TextLink>}>
+    <Screen
+      top={<TextLink to="/">Back</TextLink>}
+      problem={problem}
+      action={<MainButton onClick={() => start(workout)}>Start</MainButton>}
+    >
       <h1 className="font-display text-title font-extrabold">{workout.name}</h1>
       <p className="text-dim">About {workoutMinutes(workout.exercises)} minutes</p>
       <ul className="mt-4 border-t-3">

@@ -14,7 +14,7 @@ export function Screen({ top, action, problem, children }: ScreenProps) {
   return (
     <div className="flex min-h-dvh flex-col px-screen pt-top">
       <header className="flex min-h-touch items-center justify-between">{top}</header>
-      <main className="flex-1 pb-6">{children}</main>
+      <main className="flex flex-1 flex-col pb-3">{children}</main>
       {action && (
         <footer className="sticky bottom-0 bg-ground pt-3 pb-bottom">
           <p role="alert" className="font-bold text-error">

@@ -35,12 +35,22 @@ export function weightInWords(exercise: Exercise, kg: number | null): string {
   if (exercise.load === 'band') return 'Band'
   if (exercise.load === 'bodyweight' || (exercise.load === 'added' && !kg)) return 'Bodyweight'
   if (kg === null) return ''
-  if (exercise.load === 'added') return `+${kg} kg`
-  return usesPair(exercise) ? `${kg} kg each` : `${kg} kg`
+  return exercise.load === 'added' ? `+${kg} kg` : `${kg} ${weightLabel(exercise)}`
+}
+
+/** What goes with a weight you can change, like "kg each". */
+export function weightLabel(exercise: Exercise): string {
+  if (exercise.load === 'added') return 'kg added'
+  return usesPair(exercise) ? 'kg each' : 'kg'
+}
+
+/** Like "reps", or "seconds each side". */
+export function amountLabel({ measure, eachSide }: Exercise): string {
+  return `${measure}${eachSide ? ' each side' : ''}`
 }
 
 /** Two dumbbells or kettlebells. The weight we save is for one of them. */
-export function usesPair(exercise: Exercise): boolean {
+function usesPair(exercise: Exercise): boolean {
   return exercise.kit.some((option) => option.includes('dumbbells') || option.includes('kettlebells'))
 }
 
