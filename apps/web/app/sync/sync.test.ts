@@ -1,0 +1,113 @@
+import 'fake-indexeddb/auto'
+import type { Session, Workout } from '@workout/shared'
+import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { changeSession, readSession, readUnsent, readWorkout, saveSession, saveWorkouts, type Training } from '../phone/storage'
+import { getTraining, sendTraining } from './sync'
+
+const monday = '2027-01-04T18:00:00.000Z'
+const tuesday = '2027-01-05T18:00:00.000Z'
+
+const workout: Workout = {
+  id: 'legs',
+  name: 'Legs',
+  position: 0,
+  fromPlan: null,
+  updatedAt: monday,
+  deletedAt: null,
+  exercises: [],
+}
+
+const set = { id: 'set-1', position: 0, targetKg: 60, targetReps: 5, targetSeconds: null, kg: 60, reps: 5, seconds: null, loggedAt: monday }
+const line = { id: 'line-1', exerciseId: 'back-squat', sets: 3, min: 5, max: 8, restSeconds: 180, skipped: false, swappedFrom: null }
+
+const session: Session = {
+  id: 'monday',
+  workoutId: 'legs',
+  name: 'Legs',
+  plannedFor: null,
+  startedAt: monday,
+  finishedAt: monday,
+  updatedAt: monday,
+  deletedAt: null,
+  exercises: [{ ...line, logged: [set] }],
+}
+
+/** An account that keeps the newest of everything it's sent, like the API. `refuse` makes it say no. */
+function pretendAccount(training: Training = { workouts: [], sessions: [] }, refuse: Record<string, number> = {}) {
+  const sent: string[] = []
+  vi.stubGlobal('fetch', async (_address: string, options?: RequestInit) => {
+    if (!options) return Response.json(training)
+    const { id } = JSON.parse(String(options.body))
+    sent.push(id)
+    return Response.json({}, { status: refuse[id] ?? 200 })
+  })
+  return sent
+}
+
+beforeEach(async () => {
+  // Every test starts with nothing on the phone.
+  const { clear, createStore } = await import('idb-keyval')
+  await clear(createStore('workout-tracker', 'records'))
+  vi.spyOn(console, 'error').mockImplementation(() => {})
+})
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.restoreAllMocks()
+})
+
+test('sends everything once, and then only what’s changed', async () => {
+  await saveWorkouts([workout])
+  await saveSession(session)
+  const sent = pretendAccount()
+  await sendTraining()
+  await sendTraining()
+  expect(sent).toEqual(['legs', 'monday'])
+
+  await changeSession('monday', (saved) => ({ ...saved, updatedAt: tuesday }))
+  await sendTraining()
+  expect(sent).toEqual(['legs', 'monday', 'monday'])
+})
+
+test('doesn’t send what was never worth keeping, but does send something you delete later', async () => {
+  await saveSession({ ...session, id: 'nothing-logged', exercises: [{ ...line, logged: [] }] })
+  await saveWorkouts([workout, { ...workout, id: 'deleted', deletedAt: monday }])
+  const sent = pretendAccount()
+  await sendTraining()
+  expect(sent).toEqual(['legs'])
+
+  await saveWorkouts([{ ...workout, deletedAt: tuesday, updatedAt: tuesday }])
+  await sendTraining()
+  expect(sent).toEqual(['legs', 'legs'])
+})
+
+test('one that’s refused doesn’t hold up the rest', async () => {
+  await saveWorkouts([workout])
+  await saveSession(session)
+  expect(pretendAccount(undefined, { legs: 409 })).toEqual([])
+  await sendTraining()
+  expect((await readUnsent()).map(({ record }) => record.id)).toEqual(['legs'])
+})
+
+test('stops if you’ve been signed out, and still has everything to send', async () => {
+  await saveWorkouts([workout])
+  await saveSession(session)
+  const sent = pretendAccount(undefined, { legs: 401 })
+  await expect(sendTraining()).rejects.toThrow('401')
+  expect(sent).toEqual(['legs'])
+  expect(await readUnsent()).toHaveLength(2)
+})
+
+test('keeps the newest of each, wherever it was', async () => {
+  const newerHere = { ...workout, name: 'Changed on the phone', updatedAt: tuesday }
+  await saveWorkouts([newerHere])
+  await saveSession(session)
+  const newerThere = { ...session, name: 'Changed on another phone', updatedAt: tuesday }
+  pretendAccount({ workouts: [workout], sessions: [newerThere, { ...session, id: 'only-in-account' }] })
+
+  await getTraining()
+  expect(await readWorkout('legs')).toEqual(newerHere)
+  expect(await readSession('monday')).toEqual(newerThere)
+  expect(await readSession('only-in-account')).toBeDefined()
+  expect((await readUnsent()).map(({ record }) => record.id)).toEqual(['legs'])
+})
