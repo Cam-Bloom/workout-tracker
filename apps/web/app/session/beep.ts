@@ -7,8 +7,12 @@ export function getReadyToBeep() {
   if (audioSession) audioSession.type = 'ambient'
 
   audio ??= new AudioContext()
-  // It stops by itself when the app's in the background.
-  void audio.resume().catch(console.error)
+  turnOn()
+}
+
+/** Phones stop a page's sound when you leave it, so it needs turning on again. */
+function turnOn() {
+  if (document.visibilityState === 'visible') void audio?.resume().catch(console.error)
 }
 
 /** Beeps twice at that time. Gives you a way to cancel it. */
@@ -20,7 +24,11 @@ export function beepAt(time: number): () => void {
     playNote(audio, audio.currentTime)
     playNote(audio, audio.currentTime + 0.25)
   }, time - Date.now())
-  return () => clearTimeout(timer)
+  document.addEventListener('visibilitychange', turnOn)
+  return () => {
+    clearTimeout(timer)
+    document.removeEventListener('visibilitychange', turnOn)
+  }
 }
 
 function playNote(audio: AudioContext, start: number) {
