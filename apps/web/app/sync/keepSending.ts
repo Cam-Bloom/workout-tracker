@@ -32,8 +32,9 @@ async function sendUntilDone() {
       moreToSend = false
       if (!(await readAccount())) return
       await sendTraining()
+      // Inside the loop, so if you save something during this, it goes round again.
+      setAccountState({ waiting: (await readUnsent()).length > 0 })
     }
-    setAccountState({ waiting: (await readUnsent()).length > 0 })
   } catch (error) {
     // It's still on the phone, and the next save or the signal coming back tries again.
     console.error(error)
