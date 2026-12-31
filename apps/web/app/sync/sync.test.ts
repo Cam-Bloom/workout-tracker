@@ -119,6 +119,7 @@ test('stops if you’ve been signed out, and still has everything to send', asyn
 })
 
 test('keeps the newest of each, wherever it was', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
   const newerHere = { ...workout, name: 'Changed on the phone', updatedAt: tuesday }
   await saveWorkouts([newerHere])
   await saveSession(session)
@@ -200,6 +201,7 @@ test('says you’re signed out until you sign in again, even if there’s nothin
 })
 
 test('settings go to your account once you’ve changed them, and come back on another phone', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
   const sent = pretendAccount()
   await sendTraining()
   expect(sent).toEqual([])
@@ -240,4 +242,18 @@ test('stops sending if someone else signs in halfway, so they don’t get the re
   })
   await sendTraining()
   expect(sentTo).toEqual(['me'])
+})
+
+test('training that arrives after you’ve signed out isn’t put back on the phone', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  let answer: (response: Response) => void = () => {}
+  vi.stubGlobal('fetch', () => new Promise<Response>((resolve) => (answer = resolve)))
+  const getting = getTraining()
+  await new Promise((resolve) => setTimeout(resolve, 20))
+
+  await clearPhone()
+  answer(Response.json({ workouts: [workout], sessions: [session], settings: null }))
+  expect(await getting).toBe(false)
+  expect(await readWorkout('legs')).toBeUndefined()
+  expect(await readSession('monday')).toBeUndefined()
 })

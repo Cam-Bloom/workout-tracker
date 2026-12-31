@@ -38,10 +38,12 @@ async function askApi(address: string, account: Account | undefined, options?: R
 
 /** Puts what's in your account on the phone. If the phone has something newer, it keeps that. Says if anything's new. */
 export async function getTraining(): Promise<boolean> {
-  const response = await askApi('/api/training', await readAccount())
+  const account = await readAccount()
+  if (!account) return false
+  const response = await askApi('/api/training', account)
   if (!response.ok) throw new Error(`Couldn't get your training: ${response.status}`)
   const training: Training = await response.json()
-  return saveFromAccount(training)
+  return saveFromAccount(account.id, training)
 }
 
 /** Sends everything that's new or changed since it was last sent. */

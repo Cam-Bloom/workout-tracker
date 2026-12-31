@@ -150,8 +150,11 @@ export function markSent({ id, record }: Unsent): Promise<void> {
   return withStore((store) => set(`sent:${id}`, record.updatedAt, store))
 }
 
-/** Puts what's in your account on the phone, unless the phone has something newer. Says if it changed anything. */
-export function saveFromAccount({ workouts, sessions, settings }: Training): Promise<boolean> {
+/**
+ * Puts what's in your account on the phone, unless the phone has something newer. Says if it changed anything.
+ * If you've signed out since asking for it, it isn't kept.
+ */
+export function saveFromAccount(accountId: string, { workouts, sessions, settings }: Training): Promise<boolean> {
   const inAccount = [
     ...workouts.map((record) => ({ key: `workout:${record.id}`, id: record.id, record })),
     ...sessions.map((record) => ({ key: `session:${record.id}`, id: record.id, record })),
@@ -159,6 +162,10 @@ export function saveFromAccount({ workouts, sessions, settings }: Training): Pro
   ]
   return withStore((store) =>
     store('readwrite', async (records) => {
+      // In the same go as saving it, so signing out can't clear the phone in between.
+      const account = await promisifyRequest<Account | undefined>(records.get('account'))
+      if (account?.id !== accountId) return false
+
       let changed = false
       for (const { key, id, record } of inAccount) {
         const mine = await promisifyRequest<Unsent['record'] | undefined>(records.get(key))
