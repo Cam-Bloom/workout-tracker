@@ -17,8 +17,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | Workouts and History | `Tabs` | |
 | Loading, empty or gone wrong | `ScreenState` | |
 | What to aim for next | `nextTarget` in `packages/rules` | `packages/rules/src/nextTarget.ts` |
-| Reading from the API | One query hook for each thing, in one folder | |
-| Saving something you logged | One save function, which writes to the phone first | |
+| Saving or reading anything you made or logged | `saveSession`, `readSessions` and the rest. They use the phone, not the API | `apps/web/app/phone/storage.ts` |
 
 Every pull request says one of these:
 

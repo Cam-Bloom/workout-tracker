@@ -1,0 +1,79 @@
+import type { Session, Workout } from '@workout/shared'
+import { createStore, get, promisifyRequest, set, setMany, type UseStore } from 'idb-keyval'
+
+// Everything you make or log is saved in the browser's database on your phone (IndexedDB).
+// Each function finishes once it's really saved. So wait for it before you show a set as logged.
+
+const LONGEST_WAIT = 4000
+
+let store = openStore()
+
+export function saveSession(session: Session): Promise<void> {
+  return withStore((store) => set(`session:${session.id}`, session, store))
+}
+
+/** Saves all of them, or none if something goes wrong. */
+export function saveWorkouts(workouts: Workout[]): Promise<void> {
+  return withStore((store) => setMany(workouts.map((workout) => [`workout:${workout.id}`, workout]), store))
+}
+
+export function readSession(id: string): Promise<Session | undefined> {
+  return withStore((store) => get<Session>(`session:${id}`, store))
+}
+
+export function readWorkout(id: string): Promise<Workout | undefined> {
+  return withStore((store) => get<Workout>(`workout:${id}`, store))
+}
+
+export function readSessions(): Promise<Session[]> {
+  return withStore((store) => readAll<Session>('session:', store))
+}
+
+export function readWorkouts(): Promise<Workout[]> {
+  return withStore((store) => readAll<Workout>('workout:', store))
+}
+
+function openStore(): UseStore {
+  return createStore('workout-tracker', 'records')
+}
+
+function readAll<T>(prefix: string, store: UseStore): Promise<T[]> {
+  const keys = IDBKeyRange.bound(prefix, `${prefix}\uffff`)
+  return store('readonly', (records) => promisifyRequest<T[]>(records.getAll(keys)))
+}
+
+/** iPhones can drop the connection while the app's in the background, so this tries once more on a new one. */
+async function withStore<T>(work: (store: UseStore) => Promise<T>): Promise<T> {
+  try {
+    return await inTime(store, work)
+  } catch {
+    store = openStore()
+    return inTime(store, work)
+  }
+}
+
+/**
+ * Safari can also leave it waiting for ever, with no error, so this gives up after a while.
+ * It cancels the save too. If it went through later, trying again would save it twice.
+ */
+function inTime<T>(store: UseStore, work: (store: UseStore) => Promise<T>): Promise<T> {
+  let gaveUp = false
+  let transaction: IDBTransaction | undefined
+  const cancellable: UseStore = (mode, use) =>
+    store(mode, (records) => {
+      if (gaveUp) throw new Error('This came too late')
+      transaction = records.transaction
+      return use(records)
+    })
+
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      gaveUp = true
+      reject(new Error('Your phone took too long to save or load'))
+      transaction?.abort()
+    }, LONGEST_WAIT)
+    work(cancellable)
+      .then(resolve, reject)
+      .finally(() => clearTimeout(timer))
+  })
+}
