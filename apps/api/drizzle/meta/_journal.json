@@ -8,6 +8,20 @@
       "when": 1798735810860,
       "tag": "0000_sign_in",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798735894368,
+      "tag": "0001_training",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798735894797,
+      "tag": "0002_lock_sign_in",
+      "breakpoints": true
     }
   ]
 }
