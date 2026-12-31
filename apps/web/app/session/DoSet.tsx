@@ -60,12 +60,18 @@ export function DoSet({ top, next, numbers, last, restEndsAt, onChange, onSkip, 
     onChange: change,
   }
 
+  const rested = last !== undefined && secondsLeft === 0
+
   return (
     <>
+      {/* Screen readers only read this out if the words change while it's already on the page, so it can't be in LogSet. */}
+      <p role="status" className="sr-only">
+        {rested && 'Rest’s over'}
+      </p>
       {resting && last ? (
         <Resting {...shared} last={last} secondsLeft={secondsLeft} onMoveOn={() => setMovedOn(true)} />
       ) : (
-        <LogSet {...shared} last={last} rested={last !== undefined && secondsLeft === 0} />
+        <LogSet {...shared} last={last} rested={rested} />
       )}
       <SetPads
         exercise={exercise}
