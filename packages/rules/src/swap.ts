@@ -1,4 +1,4 @@
-import { getExercise, type Exercise, type Session, type SessionExercise, type WorkoutExercise } from '@workout/shared'
+import { getExercise, type Exercise, type Session, type SessionExercise, type Workout, type WorkoutExercise } from '@workout/shared'
 import type { Moment } from './session.ts'
 
 type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
@@ -40,6 +40,21 @@ export function swapExercise(
     ]
   })
   return { ...session, exercises, updatedAt: now }
+}
+
+/** The line in your saved workout that an exercise came from. There isn't one if you've changed the workout since. */
+export function plannedLine(workout: Workout, { exerciseId, swappedFrom }: SessionExercise): WorkoutExercise | undefined {
+  const find = (id: string | null) => workout.exercises.find((line) => line.exerciseId === id)
+  return find(exerciseId) ?? find(swappedFrom)
+}
+
+/** The same swap in your saved workout, so it's there next time too. */
+export function swapEveryTime(workout: Workout, exercise: SessionExercise, newExerciseId: string, now: string): Workout {
+  const planned = plannedLine(workout, exercise)
+  const exercises = workout.exercises.map((line) =>
+    line === planned ? { ...line, ...plannedSetsFor(newExerciseId, line), exerciseId: newExerciseId } : line,
+  )
+  return { ...workout, exercises, updatedAt: now }
 }
 
 /** Keeps the sets, reps and rest you had. 30 to 45 seconds can't turn into 30 to 45 reps though, so those start again. */

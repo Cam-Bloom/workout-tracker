@@ -6,6 +6,7 @@ import { NumberControl } from '../parts/NumberControl'
 import { NumberPad } from '../parts/NumberPad'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
+import { SwitchRow } from '../parts/SwitchRow'
 
 export const meta = () => [{ title: 'Parts' }]
 
@@ -96,6 +97,7 @@ function ExampleWeight() {
 function ExampleSearch() {
   const [typed, setTyped] = useState('')
   const [on, setOn] = useState(true)
+  const [everyTime, setEveryTime] = useState(true)
   return (
     <div className="flex flex-col gap-2">
       <Field type="search" label="Name, muscle or kit" value={typed} onChange={setTyped} />
@@ -103,6 +105,7 @@ function ExampleSearch() {
         <Chip on={on} onClick={() => setOn(!on)}>Legs</Chip>
         <Chip on={!on} onClick={() => setOn(!on)}>Push</Chip>
       </div>
+      <SwitchRow label="Swap it every time" on={everyTime} onChange={setEveryTime} />
     </div>
   )
 }

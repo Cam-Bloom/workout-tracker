@@ -2,7 +2,7 @@ import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
 import { nextSet } from './nextSet.ts'
 import { currentExercise, finishSession, logSet, startSession } from './session.ts'
-import { swapExercise, swapsFor } from './swap.ts'
+import { swapEveryTime, swapExercise, swapsFor } from './swap.ts'
 import { moment, upperBody } from './testData.ts'
 
 const start = () => startSession(upperBody, moment('18:00'))
@@ -76,4 +76,23 @@ test('doesn’t offer one that’s already in today’s workout', () => {
   const offered = swapsFor(session, bench).map((exercise) => exercise.id)
   expect(offered.length).toBeGreaterThan(0)
   expect(offered).not.toContain('dumbbell-bench-press')
+})
+
+test('every time changes that line in the saved workout, and nothing else in it', () => {
+  const [bench] = start().exercises
+  if (!bench) throw new Error('No bench press')
+  const { now } = moment('18:10')
+  const workout = swapEveryTime(upperBody, bench, 'dumbbell-bench-press', now)
+  expect(workout).toEqual({
+    ...upperBody,
+    updatedAt: now,
+    exercises: [{ ...upperBody.exercises[0], exerciseId: 'dumbbell-bench-press' }, upperBody.exercises[1]],
+  })
+})
+
+test('every time still finds the line if you’d already swapped it, just for today', () => {
+  const swapped = currentExercise(swap(start(), 'bench-press', 'press-up'))
+  if (!swapped) throw new Error('No press-up')
+  const workout = swapEveryTime(upperBody, swapped, 'dumbbell-bench-press', moment('18:10').now)
+  expect(workout.exercises[0]?.exerciseId).toBe('dumbbell-bench-press')
 })

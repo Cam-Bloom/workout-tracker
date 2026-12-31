@@ -12,8 +12,10 @@ export function useSession(saved: Session) {
   const [session, setSession] = useState(saved)
   const { save, problem } = useSave()
 
-  const change = (make: Change) =>
+  /** `first` is anything else to save. If that goes wrong, nothing changes, so you can try again. */
+  const change = (make: Change, first?: () => Promise<unknown>) =>
     save(async () => {
+      await first?.()
       // If you've finished it or thrown it away in another tab, it's left alone and the screen catches up.
       const changed = await changeSession(id, (stored, moment) => (isOver(stored) ? stored : make(stored, moment)))
       setSession(changed)
