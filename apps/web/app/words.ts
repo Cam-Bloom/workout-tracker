@@ -1,4 +1,4 @@
-import { getExercise, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
+import { getExercise, type Exercise, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
 
 // How things are written on screen, so they're the same everywhere.
 
@@ -27,4 +27,28 @@ export function planLength(workouts: PlanWorkout[]): string {
 
 export function count(number: number, thing: string): string {
   return `${number} ${thing}${number === 1 ? '' : 's'}`
+}
+
+/** Like "60 kg", "16 kg each", "+5 kg" or "Bodyweight". It's empty if you haven't picked a weight yet. */
+export function weightInWords(exercise: Exercise, kg: number | null): string {
+  if (exercise.load === 'band') return 'Band'
+  if (exercise.load === 'bodyweight' || (exercise.load === 'added' && !kg)) return 'Bodyweight'
+  if (kg === null) return ''
+  if (exercise.load === 'added') return `+${kg} kg`
+  return usesPair(exercise) ? `${kg} kg each` : `${kg} kg`
+}
+
+/** Two dumbbells or kettlebells. The weight we save is for one of them. */
+export function usesPair(exercise: Exercise): boolean {
+  return exercise.kit.some((option) => option.includes('dumbbells') || option.includes('kettlebells'))
+}
+
+/** Like "Tue 22 Dec", on your phone's clock. */
+export function shortDay(time: string): string {
+  const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+  return day.format(new Date(time)).replace(',', '')
+}
+
+export function lastDoneInWords(time: string | null): string {
+  return time === null ? 'Not done yet' : `Last done ${shortDay(time)}`
 }
