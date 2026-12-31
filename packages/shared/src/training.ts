@@ -43,6 +43,11 @@ export type Session = {
 export type SessionExercise = WorkoutExercise & {
   skipped: boolean
   swappedFrom: string | null
+  /**
+   * If you swapped halfway, the `id` of the one you started with. They share the same number of sets, so 1 of the first
+   * and 2 of the second makes 3.
+   */
+  carriesOnFrom?: string | null
   logged: LoggedSet[]
 }
 

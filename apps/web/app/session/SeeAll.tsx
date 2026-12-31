@@ -1,4 +1,4 @@
-import { hasSetsLeft, loggedSets, plannedSets } from '@workout/rules'
+import { loggedSets, plannedSets, setsLeft, sharesSets } from '@workout/rules'
 import { getExercise, type Session, type SessionExercise } from '@workout/shared'
 import { Button } from '../parts/buttons'
 import { Row } from '../parts/Row'
@@ -30,9 +30,9 @@ export function SeeAll({ open, session, current, onJump, onOneMore, onAdd, onFin
           <Row
             key={exercise.id}
             title={getExercise(exercise.exerciseId).name}
-            detail={whatYouDid(exercise)}
-            right={exercise.id === current?.id ? 'Now' : howFar(exercise)}
-            onClick={() => (canDo(exercise) ? onJump(exercise.id) : onOneMore(exercise))}
+            detail={whatYouDid(session, exercise)}
+            right={exercise.id === current?.id ? 'Now' : howFar(session, exercise)}
+            onClick={() => (setsLeft(session, exercise) > 0 ? onJump(exercise.id) : onOneMore(exercise))}
           />
         ))}
       </ul>
@@ -41,18 +41,17 @@ export function SeeAll({ open, session, current, onJump, onOneMore, onAdd, onFin
   )
 }
 
-function canDo(exercise: SessionExercise): boolean {
-  return exercise.logged.length < exercise.sets
-}
-
-function whatYouDid(exercise: SessionExercise): string {
+function whatYouDid(session: Session, exercise: SessionExercise): string {
   const { exerciseId, logged } = exercise
-  return logged.length > 0 ? setsInWords(getExercise(exerciseId), logged) : setsAndReps(exercise)
+  if (logged.length > 0) return setsInWords(getExercise(exerciseId), logged)
+  return setsAndReps({ ...exercise, sets: setsLeft(session, exercise) })
 }
 
-function howFar(exercise: SessionExercise): string {
-  const { skipped, logged, sets } = exercise
-  if (skipped) return 'Skipped'
-  if (!hasSetsLeft(exercise)) return 'Done'
-  return logged.length > 0 ? `${logged.length} of ${sets}` : ''
+function howFar(session: Session, exercise: SessionExercise): string {
+  const { skipped, sets } = exercise
+  const left = setsLeft(session, exercise)
+  if (left === 0) return 'Done'
+  const swapped = session.exercises.some((other) => !other.skipped && sharesSets(other, exercise))
+  if (skipped) return swapped ? 'Swapped' : 'Skipped'
+  return left < sets ? `${sets - left} of ${sets}` : ''
 }

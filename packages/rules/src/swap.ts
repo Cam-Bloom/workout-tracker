@@ -1,14 +1,21 @@
 import { getExercise, type Exercise, type Session, type SessionExercise, type Workout, type WorkoutExercise } from '@workout/shared'
-import type { Moment } from './session.ts'
+import { doNow, sharesSets, startedWith, type Moment } from './session.ts'
 
 export type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
 
-/** What to offer instead of an exercise. It leaves out any that are already in today's workout. */
-export function swapsFor(session: Session, { exerciseId }: SessionExercise): Exercise[] {
-  const today = new Set(session.exercises.map((exercise) => exercise.exerciseId))
-  return getExercise(exerciseId)
-    .swaps.filter((id) => !today.has(id))
+/** What to offer instead of an exercise. */
+export function swapsFor(session: Session, exercise: SessionExercise): Exercise[] {
+  const taken = notForSwapping(session, exercise)
+  return getExercise(exercise.exerciseId)
+    .swaps.filter((id) => !taken.includes(id))
     .map(getExercise)
+}
+
+/** The ones already in today's workout. If you swapped halfway, you can still go back to the one you started with. */
+export function notForSwapping(session: Session, exercise: SessionExercise): string[] {
+  return session.exercises
+    .filter((other) => other === exercise || !sharesSets(other, exercise))
+    .map(({ exerciseId }) => exerciseId)
 }
 
 /**
@@ -21,8 +28,12 @@ export function swapExercise(
   newExerciseId: string,
   { now, newId }: Moment,
 ): Session {
+  const current = session.exercises.find(({ id }) => id === sessionExerciseId)
+  const before = session.exercises.find((other) => other.exerciseId === newExerciseId)
+  if (current && before && sharesSets(current, before)) return doNow(session, before.id, now)
+
   const exercises = session.exercises.flatMap((exercise): SessionExercise[] => {
-    if (exercise.id !== sessionExerciseId) return [exercise]
+    if (exercise !== current) return [exercise]
 
     const planned = exercise.swappedFrom ?? exercise.exerciseId
     const swapped: SessionExercise = {
@@ -33,10 +44,9 @@ export function swapExercise(
     }
     if (exercise.logged.length === 0) return [swapped]
 
-    const setsLeft = exercise.sets - exercise.logged.length
     return [
       { ...exercise, skipped: true },
-      { ...swapped, id: newId(), sets: setsLeft, logged: [] },
+      { ...swapped, id: newId(), carriesOnFrom: startedWith(exercise), logged: [] },
     ]
   })
   return { ...session, exercises, updatedAt: now }

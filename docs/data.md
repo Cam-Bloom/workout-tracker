@@ -11,7 +11,7 @@ Better Auth makes its own tables for people and sign-ins. These are ours.
 | `workouts` | A workout you can start: `id`, `userId`, `name`, `position`, `fromPlan`, `updatedAt`, `deletedAt` |
 | `workout_exercises` | What's in it: `id`, `workoutId`, `exerciseId`, `position`, `sets`, `min`, `max`, `restSeconds` |
 | `sessions` | One time you trained: `id`, `userId`, `workoutId` (can be empty), `name`, `plannedFor`, `startedAt`, `finishedAt`, `updatedAt`, `deletedAt` |
-| `session_exercises` | What you did in it: `id`, `sessionId`, `exerciseId`, `position`, `swappedFrom`, `skipped`, `sets`, `min`, `max`, `restSeconds` |
+| `session_exercises` | What you did in it: `id`, `sessionId`, `exerciseId`, `position`, `swappedFrom`, `carriesOnFrom` (if you swapped halfway), `skipped`, `sets`, `min`, `max`, `restSeconds` |
 | `sets` | `id`, `sessionExerciseId`, `position`, `targetKg`, `targetReps`, `targetSeconds`, `kg`, `reps`, `seconds`, `loggedAt` |
 | `settings` | `userId`, `unit`, `restStartsItself`, `restSound` |
 

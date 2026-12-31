@@ -41,21 +41,36 @@ export function addExercises(session: Session, lines: WorkoutExercise[], now: st
   return { ...session, exercises: [...session.exercises, ...lines.map(notStarted)], updatedAt: now }
 }
 
-/** The same exercises again, with new targets. It keeps your swaps, and leaves out anything you skipped. */
+/** The same exercises again, with new targets. It keeps your swaps, and leaves out anything you didn't do any of. */
 export function sameAgain({ workoutId, name, exercises }: Session): Startable {
-  // If you swapped halfway, the new one only had the sets that were left. This adds the ones before it back on.
-  const setsBefore = ({ swappedFrom }: SessionExercise) =>
-    exercises
-      .filter((other) => other.skipped && (other.swappedFrom ?? other.exerciseId) === swappedFrom)
-      .reduce((total, other) => total + other.logged.length, 0)
-
-  const lines = exercises
-    .filter((exercise) => !exercise.skipped)
-    .map((exercise) => {
-      const { id, exerciseId, sets, min, max, restSeconds } = exercise
-      return { id, exerciseId, sets: sets + setsBefore(exercise), min, max, restSeconds }
-    })
+  const done = exercises.filter(({ skipped, logged }) => !skipped || logged.length > 0)
+  // If you swapped halfway there are two or more that share their sets. You'll want the one you ended up on.
+  const endedUpOn = done.filter((exercise) => {
+    const sharing = done.filter((other) => sharesSets(other, exercise))
+    return exercise === (sharing.find(({ skipped }) => !skipped) ?? sharing.at(-1))
+  })
+  const lines = endedUpOn.map(({ id, exerciseId, sets, min, max, restSeconds }) => ({
+    id,
+    exerciseId,
+    sets,
+    min,
+    max,
+    restSeconds,
+  }))
   return { id: workoutId, name, exercises: lines }
+}
+
+/** The same exercise, or one you swapped it for halfway. */
+export function sharesSets(one: SessionExercise, other: SessionExercise): boolean {
+  return startedWith(one) === startedWith(other)
+}
+
+/** The `id` of the one you started with. If you didn't swap halfway, that's its own. */
+export const startedWith = ({ id, carriesOnFrom }: SessionExercise): string => carriesOnFrom ?? id
+
+/** The sets you've done of an exercise, and of any it shares its sets with. */
+function setsTogether(session: Session, exercise: SessionExercise): LoggedSet[] {
+  return session.exercises.filter((other) => sharesSets(other, exercise)).flatMap(({ logged }) => logged)
 }
 
 /** Finished, or thrown away. Either way there's nothing left to log in it. */
@@ -73,11 +88,16 @@ export type ExtraSet = { sessionExerciseId: string; after: number }
 /** The one you asked to do an extra set of, or the first with sets left to do. There isn't one when the workout's done. */
 export function currentExercise(session: Session, extra?: ExtraSet): SessionExercise | undefined {
   const isExtra = ({ id, logged }: SessionExercise) => id === extra?.sessionExerciseId && logged.length === extra.after
-  return session.exercises.find(isExtra) ?? session.exercises.find(hasSetsLeft)
+  return session.exercises.find(isExtra) ?? session.exercises.find((exercise) => hasSetsLeft(session, exercise))
 }
 
-export function hasSetsLeft(exercise: SessionExercise): boolean {
-  return !exercise.skipped && exercise.logged.length < exercise.sets
+/** Whether you skipped it or not, because you can always go back to one you skipped. */
+export function setsLeft(session: Session, exercise: SessionExercise): number {
+  return Math.max(0, exercise.sets - setsTogether(session, exercise).length)
+}
+
+function hasSetsLeft(session: Session, exercise: SessionExercise): boolean {
+  return !exercise.skipped && setsLeft(session, exercise) > 0
 }
 
 /** The set you did most recently, and the exercise it was for. */
@@ -106,7 +126,7 @@ export function logSet(
     const inSeconds = getExercise(exercise.exerciseId).measure === 'seconds'
     const set: LoggedSet = {
       id: newId(),
-      position: nextPlace(exercise),
+      position: nextPlace(session, exercise),
       targetKg: target.kg,
       targetReps: inSeconds ? null : target.amount,
       targetSeconds: inSeconds ? target.amount : null,
@@ -120,8 +140,8 @@ export function logSet(
 }
 
 /** Where the next set goes: 0 for the first. If you took an earlier set out, it's that one's place. */
-export function nextPlace(exercise: SessionExercise): number {
-  const taken = new Set(exercise.logged.map((set) => set.position))
+export function nextPlace(session: Session, exercise: SessionExercise): number {
+  const taken = new Set(setsTogether(session, exercise).map((set) => set.position))
   let place = 0
   while (taken.has(place)) place += 1
   return place
@@ -140,12 +160,10 @@ export function fixSet(session: Session, setId: string, done: SetNumbers, now: s
   }))
 }
 
-/** If you'd skipped the exercise, this brings it back. Otherwise you couldn't log the set again. */
 export function removeSet(session: Session, setId: string, now: string): Session {
   const exercise = exerciseWithSet(session, setId)
   return changeExercise(session, exercise.id, now, () => ({
     ...exercise,
-    skipped: false,
     logged: exercise.logged.filter((set) => set.id !== setId),
   }))
 }
@@ -155,15 +173,18 @@ export function skipExercise(session: Session, sessionExerciseId: string, now: s
 }
 
 /**
- * Moves an exercise so it's the next one to do, and brings it back if you'd skipped it.
- * The order is saved with the workout, so if you close the app you're still on the one you picked.
+ * Moves an exercise so it's the next one to do, and brings it back if you'd skipped it, or swapped it halfway. Then the
+ * one you swapped it for stops. The order is saved, so if you close the app you're still on the one you picked.
  */
 export function doNow(session: Session, sessionExerciseId: string, now: string): Session {
   const chosen = session.exercises.find((exercise) => exercise.id === sessionExerciseId)
   if (!chosen) throw new Error(`There's no exercise "${sessionExerciseId}" in this workout`)
 
-  const others = session.exercises.filter((exercise) => exercise !== chosen)
-  const next = others.findIndex(hasSetsLeft)
+  const others = session.exercises
+    .filter((exercise) => exercise !== chosen)
+    .filter((exercise) => !sharesSets(exercise, chosen) || exercise.logged.length > 0)
+    .map((exercise) => (sharesSets(exercise, chosen) ? { ...exercise, skipped: true } : exercise))
+  const next = others.findIndex((exercise) => hasSetsLeft(session, exercise))
   const place = next === -1 ? others.length : next
   const exercises = others.toSpliced(place, 0, { ...chosen, skipped: false })
   return { ...session, exercises, updatedAt: now }
