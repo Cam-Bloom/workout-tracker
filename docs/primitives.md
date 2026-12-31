@@ -5,10 +5,10 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | You need | Use | File |
 | --- | --- | --- |
 | A colour, a size, a space or a corner | The tokens | `apps/web/app/app.css` |
-| The layout of a screen | `Screen` | |
-| The big button at the bottom | `MainButton` | |
-| Any other button | `Button` | |
-| A row in a list | `Row` | |
+| The layout of a screen | `Screen` | `apps/web/app/parts/Screen.tsx` |
+| The big button at the bottom | `MainButton` | `apps/web/app/parts/buttons.tsx` |
+| Any other button | `Button`, or `TextButton` if it's only words | `apps/web/app/parts/buttons.tsx` |
+| A row in a list | `Row` | `apps/web/app/parts/Row.tsx` |
 | A filter | `Chip` | |
 | A number you can change | `NumberControl` | |
 | Typing a number | `NumberPad` | |

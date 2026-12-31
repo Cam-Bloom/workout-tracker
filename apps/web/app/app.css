@@ -31,6 +31,8 @@
   --spacing-screen: 22px; /* the space at the sides */
   --spacing-main: min(112px, 13.8dvh); /* how tall the main button is */
   --spacing-touch: 48px; /* the smallest thing you can tap */
+  --spacing-top: calc(env(safe-area-inset-top) + 8px); /* clear of the clock and the camera */
+  --spacing-bottom: max(env(safe-area-inset-bottom), 20px); /* clear of the home bar */
 
   /* In rem, so they follow the text size you've set on your phone. */
   --text-small: 1rem;
