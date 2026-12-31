@@ -12,7 +12,6 @@ export type SetScreenProps = {
   top: ReactNode
   next: NextSet
   numbers: SetNumbers
-  typing: Typing
   onType: (typing: Typing) => void
   onChange: (changed: Partial<SetNumbers>) => void
   onLog: () => void
@@ -23,7 +22,7 @@ type LogSetProps = SetScreenProps & { last: FixableSet | undefined; rested: bool
 
 /** One set of one exercise. If you did what it says, you only tap once. */
 export function LogSet({ last, rested, ...props }: LogSetProps) {
-  const { top, next, numbers, typing, onType, onChange, onLog, problem } = props
+  const { top, next, numbers, onType, onChange, onLog, problem } = props
   const { exercise: line, place, target, lastTime } = next
   const exercise = getExercise(line.exerciseId)
   const needsWeight = exercise.load === 'weight' && numbers.kg === null
@@ -34,8 +33,7 @@ export function LogSet({ last, rested, ...props }: LogSetProps) {
       top={top}
       problem={problem}
       action={
-        // A new button each time the pad opens or closes, so a double tap on Done can't press it. See useOneTap.
-        <MainButton key={typing} onClick={needsWeight ? () => onType('weight') : onLog}>
+        <MainButton onClick={needsWeight ? () => onType('weight') : onLog}>
           {needsWeight ? 'Pick a weight' : `Log set ${place + 1}`}
         </MainButton>
       }

@@ -30,6 +30,34 @@ test('a double tap logs one set', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'I’ve done set 2' })).toBeVisible()
 })
 
+test('a double tap can’t press something that’s just come up under your finger', async ({ page }) => {
+  await start(page)
+  const logged = page.getByRole('button', { name: 'Undo' })
+
+  // The list closes, and "Log set 1" is under it.
+  await tap(page.getByRole('button', { name: /see all/ }))
+  await tap(page.getByRole('button', { name: 'Add exercises' }))
+  await tap(page.getByRole('button', { name: /^Back squat/ }))
+  await doubleTap(page.getByRole('button', { name: 'Add 1 exercise' }))
+  await expect(page.getByText('1 of 7')).toBeVisible()
+  await expect(logged).toBeHidden()
+
+  // The exercise list opens, and one tap on it would swap.
+  await tap(page.getByRole('button', { name: 'Change this' }))
+  await doubleTap(page.getByRole('button', { name: 'Something else' }))
+  await expect(page.getByRole('heading', { name: 'Instead of Bench press' })).toBeVisible()
+  await tap(page.getByRole('button', { name: 'Cancel' }))
+
+  // The question has its own Remove, in the same place.
+  await tap(page.getByRole('button', { name: 'Log set 1' }))
+  await tap(page.getByRole('button', { name: 'I’ve done set 2' }))
+  await tap(page.getByRole('button', { name: /see all/ }))
+  await tap(page.getByRole('button', { name: 'Finish now' }))
+  await tap(page.getByRole('button', { name: /^Bench press/ }))
+  await doubleTap(page.getByRole('group', { name: 'Set 1' }).getByRole('button', { name: 'Remove' }))
+  await expect(page.getByText('Remove set 1?')).toBeVisible()
+})
+
 test('an old tab can’t lose what you logged in another', async ({ page, context }) => {
   await start(page)
   const other = await context.newPage()
@@ -77,7 +105,7 @@ async function pickWeight(page: Page) {
   await expect(pad).toBeHidden()
 }
 
-/** Waits first, like a person would. The main button ignores taps just after it changes. */
+/** Waits first, like a person would. A quick tap on something new is ignored, see doubleTaps.ts. */
 async function tap(target: Locator) {
   await expect(target).toBeVisible()
   await target.page().waitForTimeout(750)

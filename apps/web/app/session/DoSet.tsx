@@ -40,7 +40,7 @@ export function DoSet({ next, numbers, last, restEndsAt, onChange, ...props }: D
     setOpened(null)
   }
 
-  const shared = { ...props, next, numbers, typing, onType: setOpened, onChange: change }
+  const shared = { ...props, next, numbers, onType: setOpened, onChange: change }
 
   const rested = last !== undefined && secondsLeft === 0
 

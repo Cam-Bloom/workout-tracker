@@ -1,6 +1,6 @@
 import { amountOf } from '@workout/rules'
 import { getExercise, type LoggedSet, type SessionExercise } from '@workout/shared'
-import { TextButton, useOneTap } from '../parts/buttons'
+import { TextButton } from '../parts/buttons'
 import { setInWords } from '../words'
 
 export type FixableSet = {
@@ -13,8 +13,6 @@ export type FixableSet = {
 /** What you just logged, and a way to take it back. */
 export function LastSet({ exercise: line, set, onUndo }: FixableSet) {
   const exercise = getExercise(line.exerciseId)
-  // Undo stays in the same place for the set before, so a double tap would take back both.
-  const undo = useOneTap(set.id, onUndo)
 
   return (
     <div className="flex items-center justify-between gap-4 *:last:justify-end">
@@ -24,7 +22,10 @@ export function LastSet({ exercise: line, set, onUndo }: FixableSet) {
         </span>
         <b>{setInWords(exercise, { kg: set.kg, amount: amountOf(set) })}</b>
       </p>
-      <TextButton onClick={undo}>Undo</TextButton>
+      {/* A new button for each set, so a double tap can't take back the one before too. See doubleTaps.ts. */}
+      <TextButton key={set.id} onClick={onUndo}>
+        Undo
+      </TextButton>
     </div>
   )
 }
