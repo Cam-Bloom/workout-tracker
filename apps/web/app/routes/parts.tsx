@@ -1,5 +1,7 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Button, MainButton, TextButton } from '../parts/buttons'
+import { NumberControl } from '../parts/NumberControl'
+import { NumberPad } from '../parts/NumberPad'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 
@@ -41,6 +43,10 @@ export default function Parts() {
         <TextButton>Undo</TextButton>
       </Section>
 
+      <Section title="A number you can change">
+        <ExampleWeight />
+      </Section>
+
       <Section title="Rows">
         <ul>
           <Row title="Legs 1" detail="Last done Wednesday 23 December" to="/parts" />
@@ -48,6 +54,36 @@ export default function Parts() {
         </ul>
       </Section>
     </Screen>
+  )
+}
+
+function ExampleWeight() {
+  const [weight, setWeight] = useState(100)
+  const [typing, setTyping] = useState(false)
+
+  return (
+    <>
+      <NumberControl
+        label="kg"
+        value={weight}
+        step={2.5}
+        min={0}
+        onChange={setWeight}
+        onType={() => setTyping(true)}
+      />
+      <NumberPad
+        open={typing}
+        title="Bench press, kg"
+        value={weight}
+        min={0}
+        decimals
+        onDone={(typed) => {
+          setWeight(typed)
+          setTyping(false)
+        }}
+        onClose={() => setTyping(false)}
+      />
+    </>
   )
 }
 

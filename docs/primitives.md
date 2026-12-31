@@ -10,8 +10,8 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | Any other button | `Button`, or `TextButton` if it's only words | `apps/web/app/parts/buttons.tsx` |
 | A row in a list | `Row` | `apps/web/app/parts/Row.tsx` |
 | A filter | `Chip` | |
-| A number you can change | `NumberControl` | |
-| Typing a number | `NumberPad` | |
+| A number you can change | `NumberControl` | `apps/web/app/parts/NumberControl.tsx` |
+| Typing a number | `NumberPad` | `apps/web/app/parts/NumberPad.tsx` |
 | A box to type in | `Field` | |
 | Something that slides up from the bottom | `Sheet` | |
 | Workouts and History | `Tabs` | |
