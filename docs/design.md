@@ -1,34 +1,39 @@
 # How it looks
 
-Dark, with warm light on the rim of a weight plate and glass that bends the light behind it. This is a rough version to build the MVP with. I'm designing it properly in Figma straight after, once I've used it at the gym, and a lot will change.
+White means lift. Amber means rest. You can tell which from across the room, before you can read a number.
 
-So keep the screens simple and don't spend long on polish. Build everything from the tokens and the primitives, because then the new design is mostly a change to those.
+It's flat: big narrow numbers, thick lines between things, and one black button. There's no glass, no shadows and no cards. If your phone's in dark mode, lifting is near-black instead of white. Resting is the same amber, so it always means the same thing.
 
-The light and the glass get their own issue, after logging works. Until then `Pane` is plain and dark, so adding them later shouldn't change the screens.
+This is a rough version to build the MVP with. I'm designing it properly in Figma straight after, once I've used it at the gym, and a lot will change. So keep the screens simple and don't spend long on polish. Build everything from the tokens and the shared pieces, because then the new design is mostly a change to those.
 
-![Three example screens](../design/example-screens.webp)
+- The tokens are in `apps/web/app/app.css`: the colours, type, spacing and corners.
+- `/parts` in the app shows all of them, and every shared piece.
+- `design/` is the first look, dark with glass. It isn't used any more. It's there to compare with.
 
-- `design/screens.html` is those three screens working. Open it on a phone.
-- `design/tokens.css` has the colours, type, spacing and radius as Tailwind theme values.
-- `design/light.js` draws the light and the glass together with WebGL. It's done that way because Safari on an iPhone can't bend what's behind an element with CSS. Any element with `data-glass="bend,frost,lightAngle"` becomes a pane.
+## Why it changed from the first look
+
+- **You couldn't read the next set.** After set 1 you lift with the resting screen showing, and it had the next weight in small text, about 2 mm tall. Now it's big enough to read from the floor.
+- **The heaviest weights had the smallest numbers.** "102.5" had to shrink to fit next to the reps. Now they're stacked, and the letters are narrow.
+- **Lifting and resting looked alike.** Now the whole screen changes.
+- **Bright lights wash out grey on black.** Dark text on a light screen is as easy to read or easier, except in a dark room. That's why it follows your phone's setting.
+- **Text over moving light is hard to read,** and drawing it all the time uses battery.
 
 ## What to keep
 
-- The light stays in the background, and there's one main pane on each screen.
-- Orange is for the one main button and the light. Text on it is dark.
-- Numbers are the biggest thing on the logging and resting screens. You should be able to read them from the floor.
-- The main button is at the bottom, big, and in the same place while you log and rest.
-- When you're resting, the lit part of the ring is the time that's left.
-- Text is at least 4.5:1 against what's behind it, wherever the light is.
-- Touch targets are at least 48 px. People tap these between sets, with one hand.
-- With reduced motion on, nothing moves. With high contrast or reduced transparency on, or no WebGL, panes are plain and dark.
+- Amber is for resting, and nothing else. The white doesn't show again until the rest is over, or a glance halfway through would say "lift".
+- A number stays the same size when it changes, so 100 doesn't shrink when you add 2.5.
+- Numbers are the biggest thing on the logging and resting screens. You should be able to read them from the floor, so test with 102.5, not 60.
+- The main button is at the bottom, big, and in the same place on every screen.
+- Text is at least 4.5:1 against what's behind it. A test checks the tokens. Quiet text (`dim`) is too faint on amber, so never use it there.
+- Touch targets are at least 48 px, and bigger for anything you tap between sets. Everything important is a tap. Swiping doesn't work well with sweaty hands.
+- With reduced motion on, nothing moves.
 
 ## What you can change
 
-Anything about how it looks. The Figma file and the screens above are a rough guide, so if research or Mobbin points to something better, build that, even if the colours, the type, the glass or the whole design system changes. Look at how other apps do a screen with Mobbin first. Take ideas, not designs.
+Anything about how it looks. The Figma file is a rough guide, so if research or Mobbin points to something better, build that, even if the whole design system changes. Look at how other apps do a screen with Mobbin first. Take ideas, not designs.
 
 Put a before and after in the pull request, and say why it's better. What the app does stays as it is in `mvp.md`: one tap to log a set you hit, and nothing you logged goes missing.
 
 ## Not tested yet
 
-It's only been run in Chrome at three phone sizes. Try it on a real iPhone early, and check it doesn't make the phone hot or slow. If it does, draw the light once and only redraw it when something changes.
+It's only been run on a computer, in Chrome and in Safari's engine, at phone sizes. Try it on a real iPhone early, in a bright gym and a dim one.

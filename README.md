@@ -23,6 +23,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | --- | --- | --- |
 | Web app | The screens. Each file in `app/routes` is a page | `apps/web/app/root.tsx` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
+| The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
 | Data | The exercises and ready-made plans | `data/plans.json` |
 

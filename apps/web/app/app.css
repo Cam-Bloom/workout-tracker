@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/sofia-sans-condensed';
+@import '@fontsource-variable/sofia-sans-extra-condensed';
+
+/* Everything about the look is set here. docs/design.md says how to use it. */
+@theme {
+  /* Tailwind comes with its own colours, sizes and corners. This takes them out, so only ours work. */
+  --color-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+
+  --font-sans: 'Sofia Sans Condensed Variable', system-ui, sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Sofia Sans Condensed Variable', sans-serif;
+
+  /* Light first, then dark. Your phone's setting picks, so nothing in a component has to know. */
+  --color-ground: light-dark(#f6f8f7, #14191c);
+  --color-ink: light-dark(#12161a, #f3f5f2);
+  --color-dim: light-dark(#4a5459, #a9b3b5); /* quieter text. Too faint to use on rest */
+  --color-key: light-dark(#d3dcda, #35434a);
+  --color-line: light-dark(#7b878b, #6b777b);
+  --color-error: light-dark(#a81e12, #ff9c8a);
+
+  /* The whole screen while you rest, and nothing else. It's the same amber in the dark. */
+  --color-rest: #ffa629;
+  --color-rest-spent: #d97f0c; /* the part of the rest that's gone */
+
+  --radius-main: 12px;
+  --radius-key: 10px;
+
+  --spacing-screen: 22px; /* the space at the sides */
+  --spacing-main: min(112px, 13.8dvh); /* how tall the main button is */
+  --spacing-touch: 48px; /* the smallest thing you can tap */
+
+  /* In rem, so they follow the text size you've set on your phone. */
+  --text-small: 1rem;
+  --text-small--line-height: 1.25;
+  --text-body: 1.1875rem;
+  --text-body--line-height: 1.25;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.15;
+  --text-title: 2.375rem;
+  --text-title--line-height: 1.05;
+
+  /* The big ones only follow the size of the screen, so they always fit. */
+  --text-action: min(36px, 9.2vw);
+  --text-action--line-height: 1;
+  --text-hero: min(84px, 21.5vw, 10dvh); /* a workout's name */
+  --text-hero--line-height: 0.92;
+  --text-hero-long: min(56px, 14.4vw, 6.7dvh); /* a name that needs three lines at the size above */
+  --text-hero-long--line-height: 0.96;
+  --text-number: min(128px, 32.8vw, 18dvh); /* what to lift */
+  --text-number--line-height: 0.8;
+  --text-next: min(104px, 26.6vw, 14.4dvh); /* the next set, while you rest */
+  --text-next--line-height: 0.8;
+  --text-clock: min(160px, 41vw, 18dvh);
+  --text-clock--line-height: 0.8;
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    background: var(--color-ground);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font: 500 var(--text-body) / var(--text-body--line-height) var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance; /* so "Upper body 1" never leaves the 1 on its own */
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
