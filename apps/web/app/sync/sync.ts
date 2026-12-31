@@ -2,7 +2,7 @@ import { signOut, type Account } from '../account/signIn'
 import { markSent, readAccount, readUnsent, saveAccount, saveFromAccount, type Training } from '../phone/storage'
 import { Problem } from '../phone/useSave'
 import { sendWhatsNew } from './keepSending'
-import { setAccountState, SignedOut } from './state'
+import { setAccountState } from './state'
 
 // Your phone and your account each have a copy of your training. This makes them the same.
 // The API only keeps a copy if it's newer than its own, so it's safe to send things twice, or in any order.
@@ -16,7 +16,7 @@ export async function startUsing(account: Account): Promise<void> {
   }
 
   await saveAccount(account)
-  setAccountState('fine')
+  setAccountState({ signedOut: false })
   // You're signed in either way. If the signal's gone, your training's still safe on the phone.
   await getTraining().catch(console.error)
   void sendWhatsNew()
@@ -32,7 +32,9 @@ async function askApi(address: string, account: Account | undefined, options?: R
     headers: { 'content-type': 'application/json', 'x-account': account?.id ?? '' },
     signal: AbortSignal.timeout(LONGEST_WAIT),
   })
-  if (response.status === 401) throw new SignedOut('You’ve been signed out')
+  // If the API's broken, that doesn't tell us either way.
+  if (response.status < 500) setAccountState({ signedOut: response.status === 401 })
+  if (response.status === 401) throw new Error('You’ve been signed out')
   return response
 }
 

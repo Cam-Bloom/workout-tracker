@@ -169,11 +169,11 @@ test('knows when something’s only on the phone', async () => {
   await saveSession(session)
   vi.stubGlobal('fetch', () => Promise.reject(new TypeError('No signal')))
   await sendWhatsNew()
-  expect(accountState()).toBe('waiting')
+  expect(accountState().waiting).toBe(true)
 
   pretendAccount()
   await sendWhatsNew()
-  expect(accountState()).toBe('fine')
+  expect(accountState().waiting).toBe(false)
 })
 
 test('someone else can’t sign in on a phone with your training on it', async () => {
@@ -189,15 +189,15 @@ test('says you’re signed out until you sign in again, even if there’s nothin
   await saveSession(session)
   pretendAccount(undefined, { monday: 401 })
   await sendWhatsNew()
-  expect(accountState()).toBe('signed out')
+  expect(accountState().signedOut).toBe(true)
 
   await markSent({ id: session.id, address: '/api/sessions', record: session })
   await sendWhatsNew()
-  expect(accountState()).toBe('signed out')
+  expect(accountState().signedOut).toBe(true)
 
   pretendAccount()
   await startUsing({ id: 'me', email: 'me@example.com' })
-  expect(accountState()).toBe('fine')
+  expect(accountState().signedOut).toBe(false)
 })
 
 test('settings go to your account once you’ve changed them, and come back on another phone', async () => {
@@ -256,4 +256,24 @@ test('training that arrives after you’ve signed out isn’t put back on the ph
   expect(await getting).toBe(false)
   expect(await readWorkout('legs')).toBeUndefined()
   expect(await readSession('monday')).toBeUndefined()
+})
+
+test('knows you’re signed in again if you did it in another tab', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  vi.stubGlobal('fetch', async () => Response.json({}, { status: 401 }))
+  await expect(getTraining()).rejects.toThrow('signed out')
+  expect(accountState().signedOut).toBe(true)
+
+  pretendAccount()
+  await getTraining()
+  expect(accountState().signedOut).toBe(false)
+})
+
+test('still knows you’re signed out when the API breaks', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  vi.stubGlobal('fetch', async () => Response.json({}, { status: 401 }))
+  await expect(getTraining()).rejects.toThrow('signed out')
+  vi.stubGlobal('fetch', async () => Response.json({}, { status: 500 }))
+  await expect(getTraining()).rejects.toThrow('500')
+  expect(accountState().signedOut).toBe(true)
 })

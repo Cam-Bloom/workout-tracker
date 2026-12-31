@@ -18,7 +18,7 @@ const googleProblems: Record<string, string | undefined> = {
 
 export async function clientLoader() {
   const before = await readAccount()
-  if (before && accountState() !== 'signed out') throw redirect('/')
+  if (before && !accountState().signedOut) throw redirect('/')
   return { before: before?.email }
 }
 

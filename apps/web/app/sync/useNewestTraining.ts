@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { useRevalidator } from 'react-router'
-import { setAccountState, SignedOut } from './state'
 import { getTraining } from './sync'
 
 /**
@@ -16,7 +15,6 @@ export function useNewestTraining() {
       } catch (error) {
         // With no signal, you see what's on this phone.
         console.error(error)
-        if (error instanceof SignedOut) setAccountState('signed out')
       }
     }
     const onChange = () => document.visibilityState === 'visible' && void getNewest()

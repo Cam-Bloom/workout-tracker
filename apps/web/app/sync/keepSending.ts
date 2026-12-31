@@ -1,5 +1,5 @@
 import { afterEverySave, readAccount, readUnsent } from '../phone/storage'
-import { accountState, setAccountState, SignedOut } from './state'
+import { setAccountState } from './state'
 import { sendTraining } from './sync'
 
 /** Sends what's new after every save, when the signal comes back, and when you open the app or come back to it. */
@@ -33,12 +33,10 @@ async function sendUntilDone() {
       if (!(await readAccount())) return
       await sendTraining()
     }
-    const unsent = await readUnsent()
-    // If there was nothing to send, it never asked the API. So only signing in again clears "signed out".
-    if (accountState() !== 'signed out') setAccountState(unsent.length > 0 ? 'waiting' : 'fine')
+    setAccountState({ waiting: (await readUnsent()).length > 0 })
   } catch (error) {
     // It's still on the phone, and the next save or the signal coming back tries again.
     console.error(error)
-    setAccountState(error instanceof SignedOut ? 'signed out' : 'waiting')
+    setAccountState({ waiting: true })
   }
 }

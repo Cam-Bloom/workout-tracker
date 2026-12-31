@@ -40,9 +40,9 @@ export default function AccountPage({ loaderData: { account, settings } }: Route
 }
 
 function WhereItIs({ signedIn }: { signedIn: boolean }) {
-  const state = useAccountState()
+  const { signedOut, waiting } = useAccountState()
   if (!signedIn) return 'Your training’s only on this phone'
-  return state === 'fine' ? 'Your training’s saved online' : 'Some of your training’s only on this phone'
+  return signedOut || waiting ? 'Some of your training’s only on this phone' : 'Your training’s saved online'
 }
 
 function Download() {
