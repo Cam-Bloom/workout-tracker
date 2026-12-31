@@ -1,4 +1,4 @@
-import type { Session } from '@workout/shared'
+import type { Session, Workout } from '@workout/shared'
 import { loggedSets, LONGEST_BREAK } from './finished.ts'
 import { isOver, lastLogged } from './session.ts'
 
@@ -21,6 +21,6 @@ export function plannedSets(session: Session): number {
 }
 
 /** Nothing's really deleted, so a mistake can be put right, and other phones can be told about it later. */
-export function throwAway(session: Session, now: string): Session {
-  return { ...session, deletedAt: now, updatedAt: now }
+export function throwAway<T extends Session | Workout>(saved: T, now: string): T {
+  return { ...saved, deletedAt: now, updatedAt: now }
 }

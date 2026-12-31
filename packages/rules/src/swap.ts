@@ -1,7 +1,7 @@
 import { getExercise, type Exercise, type Session, type SessionExercise, type Workout, type WorkoutExercise } from '@workout/shared'
 import type { Moment } from './session.ts'
 
-type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
+export type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
 
 /** What to offer instead of an exercise. It leaves out any that are already in today's workout. */
 export function swapsFor(session: Session, { exerciseId }: SessionExercise): Exercise[] {

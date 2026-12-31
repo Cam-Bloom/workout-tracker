@@ -54,6 +54,7 @@ export default function Workouts({ loaderData: { unfinished, workouts } }: Route
           <Row key={workout.id} title={workout.name} detail={lastDoneInWords(last)} to={`/workouts/${workout.id}`} />
         ))}
       </ul>
+      <TextLink to="/workouts/new">New workout</TextLink>
       <TextLink to="/plans">See the plans</TextLink>
     </Screen>
   )

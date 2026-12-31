@@ -1,13 +1,14 @@
 import type { Plan, Workout } from '@workout/shared'
 import type { Moment } from './session.ts'
+import { positionAfter } from './workouts.ts'
 
 /** Copies a plan's workouts, to go after the ones you have. They're yours, so changing them doesn't change the plan. */
 export function copyPlan(plan: Plan, workouts: Workout[], { now, newId }: Moment): Workout[] {
-  const last = Math.max(-1, ...workouts.map((workout) => workout.position))
+  const first = positionAfter(workouts)
   return plan.workouts.map((workout, index) => ({
     id: newId(),
     name: workout.name,
-    position: last + 1 + index,
+    position: first + index,
     fromPlan: workout.id,
     updatedAt: now,
     deletedAt: null,
