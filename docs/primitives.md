@@ -4,17 +4,17 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 
 | You need | Use | File |
 | --- | --- | --- |
+| A colour, a size, a space or a corner | The tokens | `apps/web/app/app.css` |
+| The layout of a screen | `Screen` | |
 | The big button at the bottom | `MainButton` | |
 | Any other button | `Button` | |
-| A panel | `Pane`, which is glass, or plain if there's no WebGL | |
-| The light behind a screen | `Light` | |
 | A row in a list | `Row` | |
 | A filter | `Chip` | |
-| A number you can change | `Stepper` | |
+| A number you can change | `NumberControl` | |
+| Typing a number | `NumberPad` | |
 | A box to type in | `Field` | |
 | Something that slides up from the bottom | `Sheet` | |
-| The bar at the top | `TopBar` | |
-| Workouts and History at the bottom | `Tabs` | |
+| Workouts and History | `Tabs` | |
 | Loading, empty or gone wrong | `ScreenState` | |
 | What to aim for next | `nextTarget` in `packages/rules` | |
 | Reading from the API | One query hook for each thing, in one folder | |
