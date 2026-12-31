@@ -108,3 +108,15 @@ export function listInWords(items: (string | number)[]): string {
   const last = items.at(-1) ?? ''
   return items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${last}` : `${last}`
 }
+
+/** Like "1:42" or "0:07". */
+export function clock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+/** What you did in one set, like "60 kg × 8" or "30 seconds". */
+export function setInWords(exercise: Exercise, { kg, amount }: { kg: number | null; amount: number }): string {
+  const timed = exercise.measure === 'seconds'
+  const did = count(amount, timed ? 'second' : 'rep')
+  return kg ? `${weightInWords(exercise, kg)} × ${timed ? did : amount}` : did
+}

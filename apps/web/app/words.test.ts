@@ -1,6 +1,15 @@
 import { getExercise, plans } from '@workout/shared'
 import { expect, test } from 'vitest'
-import { lastDoneInWords, lastTimeInWords, planLength, setsAndReps, targetInWords, weightInWords } from './words'
+import {
+  clock,
+  lastDoneInWords,
+  lastTimeInWords,
+  planLength,
+  setInWords,
+  setsAndReps,
+  targetInWords,
+  weightInWords,
+} from './words'
 
 test.each([
   { exerciseId: 'bench-press', sets: 3, min: 5, max: 8, expected: '3 sets of 5 to 8' },
@@ -75,4 +84,16 @@ test('says when you had no extra weight, once today does', () => {
 
 test('says seconds for a timed exercise', () => {
   expect(lastTimeInWords(getExercise('plank'), [{ kg: null, amount: 30 }], null)).toBe('Last time you got 30 seconds')
+})
+
+test('writes a clock', () => {
+  expect([0, 7, 102, 600].map(clock)).toEqual(['0:00', '0:07', '1:42', '10:00'])
+})
+
+test('says what you did in a set', () => {
+  expect(setInWords(getExercise('bench-press'), { kg: 62.5, amount: 8 })).toBe('62.5 kg × 8')
+  expect(setInWords(getExercise('pull-up'), { kg: 0, amount: 7 })).toBe('7 reps')
+  expect(setInWords(getExercise('pull-up'), { kg: 0, amount: 1 })).toBe('1 rep')
+  expect(setInWords(getExercise('suitcase-carry'), { kg: 20, amount: 30 })).toMatch(/ × 30 seconds$/)
+  expect(setInWords(getExercise('plank'), { kg: null, amount: 30 })).toBe('30 seconds')
 })

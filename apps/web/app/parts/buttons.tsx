@@ -23,12 +23,12 @@ const DOUBLE_TAP = 700
 
 /**
  * The main button is in the same place on every screen, so the second half of a double tap could press the next one,
- * and log a set you haven't done. This ignores taps for a moment after the button shows up or says something new.
+ * and log a set you haven't done. This ignores taps for a moment after the button shows up, or `what` it does changes.
  */
-function useOneTap<T extends HTMLElement>(label: ReactNode, onClick: ((event: MouseEvent<T>) => void) | undefined) {
+export function useOneTap<T extends HTMLElement>(what: ReactNode, onClick: ((event: MouseEvent<T>) => void) | undefined) {
   const changedAt = useRef(0)
   // As words, because a label with a number in it is a new list each time React draws it.
-  const words = String(label)
+  const words = String(what)
   useEffect(() => {
     changedAt.current = performance.now()
   }, [words])
