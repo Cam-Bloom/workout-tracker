@@ -180,7 +180,9 @@ test('someone else can’t sign in on a phone with your training on it', async (
   await saveSession(session)
   pretendAccount()
   await startUsing({ id: 'me', email: 'me@example.com' })
-  await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('sign out')
+  await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('not the account')
+  // You deleted it on another phone, then signed in again with the same email.
+  await expect(startUsing({ id: 'new', email: 'me@example.com' })).rejects.toThrow('was deleted')
   expect((await readAccount())?.id).toBe('me')
 })
 

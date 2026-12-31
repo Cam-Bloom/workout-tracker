@@ -12,7 +12,11 @@ export async function startUsing(account: Account): Promise<void> {
   const before = await readAccount()
   if (before && before.id !== account.id) {
     await signOut()
-    throw new Problem('That’s not the account this phone’s been using. To swap, sign out on the account page first.')
+    const why =
+      before.email === account.email
+        ? 'Your old account was deleted, so this is a new one. To use it'
+        : 'That’s not the account this phone’s been using. To swap'
+    throw new Problem(`${why}, sign out on the account page first.`)
   }
 
   await saveAccount(account)
