@@ -4,9 +4,11 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   afterEverySave,
   changeSession,
+  changeSettings,
   markSent,
   readAccount,
   readSession,
+  readSettings,
   readUnsent,
   readWorkout,
   saveAccount,
@@ -47,11 +49,11 @@ const session: Session = {
 }
 
 /** An account that keeps the newest of everything it's sent, like the API. `refuse` makes it say no. */
-function pretendAccount(training: Training = { workouts: [], sessions: [] }, refuse: Record<string, number> = {}) {
+function pretendAccount(training: Training = { workouts: [], sessions: [], settings: null }, refuse: Record<string, number> = {}) {
   const sent: string[] = []
-  vi.stubGlobal('fetch', async (_address: string, options?: RequestInit) => {
+  vi.stubGlobal('fetch', async (address: string, options?: RequestInit) => {
     if (options?.method !== 'PUT') return Response.json(training)
-    const { id } = JSON.parse(String(options.body))
+    const id = address === '/api/settings' ? 'settings' : JSON.parse(String(options.body)).id
     sent.push(id)
     return Response.json({}, { status: refuse[id] ?? 200 })
   })
@@ -65,8 +67,10 @@ beforeEach(async () => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
-afterEach(() => {
+afterEach(async () => {
   afterEverySave(() => {})
+  // startUsing doesn't wait for its sending to finish, and it'd carry on into the next test.
+  await sendWhatsNew()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -101,7 +105,7 @@ test('one that’s refused doesn’t hold up the rest', async () => {
   await saveSession(session)
   expect(pretendAccount(undefined, { legs: 409 })).toEqual([])
   await sendTraining()
-  expect((await readUnsent()).map(({ record }) => record.id)).toEqual(['legs'])
+  expect((await readUnsent()).map(({ id }) => id)).toEqual(['legs'])
 })
 
 test('stops if you’ve been signed out, and still has everything to send', async () => {
@@ -118,13 +122,13 @@ test('keeps the newest of each, wherever it was', async () => {
   await saveWorkouts([newerHere])
   await saveSession(session)
   const newerThere = { ...session, name: 'Changed on another phone', updatedAt: tuesday }
-  pretendAccount({ workouts: [workout], sessions: [newerThere, { ...session, id: 'only-in-account' }] })
+  pretendAccount({ workouts: [workout], sessions: [newerThere, { ...session, id: 'only-in-account' }], settings: null })
 
   await getTraining()
   expect(await readWorkout('legs')).toEqual(newerHere)
   expect(await readSession('monday')).toEqual(newerThere)
   expect(await readSession('only-in-account')).toBeDefined()
-  expect((await readUnsent()).map(({ record }) => record.id)).toEqual(['legs'])
+  expect((await readUnsent()).map(({ id }) => id)).toEqual(['legs'])
 })
 
 test('sends by itself after every save, once you’re signed in', async () => {
@@ -185,11 +189,25 @@ test('says you’re signed out until you sign in again, even if there’s nothin
   await sendWhatsNew()
   expect(accountState()).toBe('signed out')
 
-  await markSent(session)
+  await markSent({ id: session.id, address: '/api/sessions', record: session })
   await sendWhatsNew()
   expect(accountState()).toBe('signed out')
 
   pretendAccount()
   await startUsing({ id: 'me', email: 'me@example.com' })
   expect(accountState()).toBe('fine')
+})
+
+test('settings go to your account once you’ve changed them, and come back on another phone', async () => {
+  const sent = pretendAccount()
+  await sendTraining()
+  expect(sent).toEqual([])
+  const changed = await changeSettings({ restSound: false })
+  await sendTraining()
+  expect(sent).toEqual(['settings'])
+
+  const newer = { restStartsItself: false, restSound: true, updatedAt: new Date(Date.parse(changed.updatedAt) + 1000).toISOString() }
+  pretendAccount({ workouts: [], sessions: [], settings: newer })
+  expect(await getTraining()).toBe(true)
+  expect(await readSettings()).toEqual(newer)
 })

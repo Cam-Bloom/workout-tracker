@@ -1,9 +1,9 @@
-import { readSessions, readWorkouts } from '../phone/storage'
+import { readSessions, readSettings, readWorkouts } from '../phone/storage'
 
 /** Everything you've made and logged, as one file. It comes from the phone, so it works with no signal. */
 export async function trainingFile(now: Date): Promise<File> {
-  const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
-  const training = { downloadedAt: now.toISOString(), workouts, sessions }
+  const [workouts, sessions, settings] = await Promise.all([readWorkouts(), readSessions(), readSettings()])
+  const training = { downloadedAt: now.toISOString(), workouts, sessions, settings }
   const name = `my-training-${training.downloadedAt.slice(0, 10)}.json`
   return new File([JSON.stringify(training, null, 2)], name, { type: 'application/json' })
 }

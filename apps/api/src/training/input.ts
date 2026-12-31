@@ -1,4 +1,4 @@
-import type { Session, Workout } from '@workout/shared'
+import type { Session, Settings, Workout } from '@workout/shared'
 import { z } from 'zod'
 
 // What the API lets in. The limits are far above what anyone would do, and match the columns in db/schema.ts.
@@ -52,4 +52,10 @@ export const sessionInput: z.ZodType<Session> = z.object({
   updatedAt: time,
   deletedAt: time.nullable(),
   exercises: z.array(sessionLine).max(200),
+})
+
+export const settingsInput: z.ZodType<Settings> = z.object({
+  restStartsItself: z.boolean(),
+  restSound: z.boolean(),
+  updatedAt: time,
 })

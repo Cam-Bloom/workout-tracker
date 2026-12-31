@@ -1,7 +1,7 @@
-import type { Session, Workout } from '@workout/shared'
+import type { Session, Settings, Workout } from '@workout/shared'
 import { and, eq, lt } from 'drizzle-orm'
 import type { Database } from '../db/database.ts'
-import { sessionExercises, sessions, sets, workoutExercises, workouts } from '../db/schema.ts'
+import { sessionExercises, sessions, sets, settings, workoutExercises, workouts } from '../db/schema.ts'
 
 /** "already newer" is fine too: it was sent twice, or another phone has changed it since. */
 export type Result = 'saved' | 'already newer' | 'not yours'
@@ -53,6 +53,15 @@ export function saveSession(db: Database, userId: string, { exercises, ...sessio
     return 'saved'
   })
   return saving.catch(refuseTakenIds)
+}
+
+export async function saveSettings(db: Database, userId: string, chosen: Settings): Promise<Result> {
+  const saved = await db
+    .insert(settings)
+    .values({ ...chosen, userId })
+    .onConflictDoUpdate({ target: settings.userId, set: chosen, setWhere: lt(settings.updatedAt, chosen.updatedAt) })
+    .returning({ userId: settings.userId })
+  return saved.length > 0 ? 'saved' : 'already newer'
 }
 
 /** Something inside it has an ID that's used somewhere else, maybe in someone else's workout. Nothing's been saved. */

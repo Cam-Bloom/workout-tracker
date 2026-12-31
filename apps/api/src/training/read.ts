@@ -1,11 +1,13 @@
-import type { Session, Workout } from '@workout/shared'
+import type { Session, Settings, Workout } from '@workout/shared'
 import { eq } from 'drizzle-orm'
 import type { Database } from '../db/database.ts'
-import { sessions, workouts } from '../db/schema.ts'
+import { sessions, settings, workouts } from '../db/schema.ts'
+
+type Training = { workouts: Workout[]; sessions: Session[]; settings: Settings | null }
 
 /** Everything you've got, including what's marked as deleted. A phone that's been offline needs to know about those. */
-export async function readTraining(db: Database, userId: string): Promise<{ workouts: Workout[]; sessions: Session[] }> {
-  const [mine, trained] = await Promise.all([
+export async function readTraining(db: Database, userId: string): Promise<Training> {
+  const [mine, trained, chosen] = await Promise.all([
     db.query.workouts.findMany({
       where: eq(workouts.userId, userId),
       columns: { userId: false },
@@ -27,6 +29,7 @@ export async function readTraining(db: Database, userId: string): Promise<{ work
         },
       },
     }),
+    db.query.settings.findFirst({ where: eq(settings.userId, userId), columns: { userId: false } }),
   ])
-  return { workouts: mine, sessions: trained }
+  return { workouts: mine, sessions: trained, settings: chosen ?? null }
 }

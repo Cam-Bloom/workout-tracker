@@ -110,6 +110,14 @@ export const sets = pgTable(
   (table) => [index().on(table.sessionExerciseId)],
 ).enableRLS()
 
+/** One row for each person, once they've changed something. */
+export const settings = pgTable('settings', {
+  userId: ownedBy().primaryKey(),
+  restStartsItself: boolean().notNull(),
+  restSound: boolean().notNull(),
+  updatedAt: time().notNull(),
+}).enableRLS()
+
 // What Drizzle needs to read a workout with everything in it. These don't change the tables.
 
 export const workoutRelations = relations(workouts, ({ many }) => ({ exercises: many(workoutExercises) }))

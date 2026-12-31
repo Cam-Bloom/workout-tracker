@@ -47,8 +47,8 @@ export default function NotSent({ loaderData: { unsent } }: Route.ComponentProps
         This is safe on your phone, and it’ll send by itself. Don’t sign out until it has, or you’ll lose it.
       </p>
       <ul className="border-t-3">
-        {unsent.map(({ record }) => (
-          <Row key={record.id} title={record.name} detail={whatItIs(record)} />
+        {unsent.map(({ id, record }) => (
+          <Row key={id} title={'name' in record ? record.name : 'Your settings'} detail={whatItIs(record)} />
         ))}
       </ul>
     </Screen>
@@ -56,6 +56,7 @@ export default function NotSent({ loaderData: { unsent } }: Route.ComponentProps
 }
 
 function whatItIs(record: Unsent['record']): string {
+  if (!('name' in record)) return 'What you changed on the account page'
   if (record.deletedAt !== null) return 'You deleted this'
   return 'startedAt' in record ? `What you did on ${shortDay(record.startedAt)}` : 'A workout you made or changed'
 }
