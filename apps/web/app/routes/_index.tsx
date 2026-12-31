@@ -1,11 +1,13 @@
-import { lastDone, nextUpFirst, workoutMinutes } from '@workout/rules'
+import { lastDone, nextUpFirst, stillTraining, unfinishedSession, workoutMinutes } from '@workout/rules'
 import type { Workout } from '@workout/shared'
-import { Link } from 'react-router'
+import { Link, redirect } from 'react-router'
 import { MainButton, MainLink, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { ScreenState } from '../parts/ScreenState'
+import { rightNow } from '../phone/moment'
 import { readSessions, readWorkouts } from '../phone/storage'
+import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
 import { count, lastDoneInWords } from '../words'
 import type { Route } from './+types/_index'
@@ -14,11 +16,18 @@ export const meta = () => [{ title: 'Workouts' }]
 
 export async function clientLoader() {
   const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
-  return nextUpFirst(workouts, sessions).map((workout) => ({ workout, last: lastDone(workout.id, sessions) }))
+  const unfinished = unfinishedSession(sessions)
+  if (unfinished && stillTraining(unfinished, rightNow().now)) throw redirect(`/session/${unfinished.id}`)
+
+  const inOrder = nextUpFirst(workouts, sessions)
+  return { unfinished, workouts: inOrder.map((workout) => ({ workout, last: lastDone(workout.id, sessions) })) }
 }
 
-export default function Workouts({ loaderData: [next, ...others] }: Route.ComponentProps) {
+export default function Workouts({ loaderData: { unfinished, workouts } }: Route.ComponentProps) {
   const { start, problem } = useStart()
+  const [next, ...others] = workouts
+
+  if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
 
   if (!next) {
     return (
