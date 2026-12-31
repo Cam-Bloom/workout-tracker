@@ -15,7 +15,7 @@ export async function signInWith(email: string, code: string): Promise<Account> 
   const answer: { code?: string; user?: Account } = await response.json()
   if (answer.user) return { id: answer.user.id, email: answer.user.email }
 
-  if (answer.code === 'INVALID_OTP') throw new Problem('That’s not the code. Check it and try again.')
+  if (answer.code === 'INVALID_OTP') throw new Problem('That’s not the code, or it’s been used. Check it, or send a new one.')
   throw new Problem('That code’s stopped working. Send a new one.')
 }
 
@@ -45,6 +45,8 @@ export async function signOut(): Promise<void> {
 /** Deletes you and everything in your account. The API only does it if you signed in just before. */
 export async function deleteAccount(): Promise<void> {
   const response = await post('/api/auth/delete-user', {})
+  // You've only just signed in, so if it doesn't know you, you're already deleted. The last answer must've got lost.
+  if (response.status === 401) return
   if (!response.ok) throw new Problem('That didn’t work, and your account’s still there. Send a new code and try again.')
 }
 

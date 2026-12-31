@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page, type Route } from '@playwright/test'
 import type { Training } from '../app/phone/storage'
 
 test.beforeEach(async ({ page }) => {
@@ -175,14 +175,72 @@ test('going back to your old phone doesn’t undo what you did on another one', 
   await expect.poll(() => setsOnline(page)).toBe(2)
 })
 
+test.describe('when the API is slow or goes wrong', () => {
+  // The part that works with no signal would hide these requests from the test.
+  test.use({ serviceWorkers: 'block' })
+
+  test('fixing the code while it’s being checked still signs you in', async ({ page }, { project }) => {
+    const email = `typo-${project.name}@example.com`
+    const code = await sendCode(page, email)
+    await page.route('**/api/auth/sign-in/email-otp', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+      await route.continue()
+    })
+    const wrong = code.slice(0, 5) + ((Number(code[5]) + 1) % 10)
+    await page.getByLabel('Six numbers').fill(wrong)
+    await page.getByLabel('Six numbers').fill(code)
+    await expect(page.getByRole('link', { name: 'Account' })).toBeVisible()
+  })
+
+  test('if deleting your account goes wrong, you can try again with the same code', async ({ page }, { project }) => {
+    await typeCodeToDelete(page, `delete-${project.name}@example.com`)
+    await page.route('**/api/auth/delete-user', (route) => route.fulfill({ status: 500, json: {} }), { times: 1 })
+    await tap(page.getByRole('button', { name: 'Delete it all' }))
+    await expect(page.getByText('That isn’t working right now')).toBeVisible()
+    await tap(page.getByRole('button', { name: 'Delete it all' }))
+    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
+  })
+
+  test('if your account’s deleted but the answer gets lost, trying again finishes it', async ({ page }, { project }) => {
+    await typeCodeToDelete(page, `lost-${project.name}@example.com`)
+    const loseAnswer = async (route: Route) => {
+      await route.fetch()
+      await route.abort()
+    }
+    await page.route('**/api/auth/delete-user', loseAnswer, { times: 1 })
+    await tap(page.getByRole('button', { name: 'Delete it all' }))
+    await expect(page.getByText('You need signal for that')).toBeVisible()
+    await tap(page.getByRole('button', { name: 'Delete it all' }))
+    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
+  })
+})
+
 async function signIn(page: Page, email: string) {
+  const code = await sendCode(page, email)
+  await page.getByLabel('Six numbers').fill(code)
+  await expect(page.getByLabel('Six numbers')).toBeHidden()
+}
+
+/** Signs in, then stops just before the last tap. */
+async function typeCodeToDelete(page: Page, email: string) {
+  await signIn(page, email)
+  await tap(page.getByRole('link', { name: 'Account' }))
+  await tap(page.getByRole('link', { name: 'Delete my account' }))
+  await tap(page.getByRole('button', { name: 'Send me a code' }))
+  await page.getByLabel('Six numbers').fill(await newestCode(page, email))
+}
+
+/** Starts from the home screen, and stops on the page that asks for the code. */
+async function sendCode(page: Page, email: string): Promise<string> {
   await tap(page.getByRole('link', { name: 'Sign in' }))
   await page.getByLabel('Your email').fill(email)
   await tap(page.getByRole('button', { name: 'Send me a code' }))
+  return newestCode(page, email)
+}
+
+async function newestCode(page: Page, email: string): Promise<string> {
   await expect(page.getByLabel('Six numbers')).toBeVisible()
-  const code = await page.request.get(`/api/code-for/${email}`)
-  await page.getByLabel('Six numbers').fill(await code.text())
-  await expect(page.getByLabel('Six numbers')).toBeHidden()
+  return (await page.request.get(`/api/code-for/${email}`)).text()
 }
 
 /** Asks the API. This doesn't go through the page, so it works while the page has no signal. */

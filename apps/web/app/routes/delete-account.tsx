@@ -22,6 +22,8 @@ export default function DeleteAccount({ loaderData: { email } }: Route.Component
   const { save, problem } = useSave()
   const [sent, setSent] = useState(false)
   const [code, setCode] = useState('')
+  // A code only works once. If deleting goes wrong after that, trying again skips the code.
+  const [usedCode, setUsedCode] = useState<string>()
 
   const sendCode = () =>
     save(async () => {
@@ -32,7 +34,8 @@ export default function DeleteAccount({ loaderData: { email } }: Route.Component
 
   const deleteIt = () =>
     save(async () => {
-      await signInWith(email, code)
+      if (code !== usedCode) await signInWith(email, code)
+      setUsedCode(code)
       await deleteAccount()
       await clearPhone()
       await navigate('/', { replace: true })
