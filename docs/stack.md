@@ -9,7 +9,7 @@ It's all TypeScript, in one pnpm repo. The reasons are in [the decision](https:/
 | API | Hono on Node, Zod on everything that comes in |
 | Database | Postgres on Supabase, with Drizzle. Turn prepared statements off for the pooled connection |
 | Accounts | Better Auth, with Google and an email code. Apple comes with the iPhone app |
-| No signal | TanStack Query saved on the phone, and a service worker for the app's files |
+| No signal | Workouts are saved on the phone first, in IndexedDB with `idb-keyval`. A service worker saves the app's files |
 | Hosting | Vercel for the web app and the API |
 | Checks | ESLint, TypeScript, Vitest and Playwright, on every pull request |
 
