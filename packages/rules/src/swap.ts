@@ -4,18 +4,22 @@ import { doNow, sharesSets, startedWith, type Moment } from './session.ts'
 export type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
 
 /** What to offer instead of an exercise. */
-export function swapsFor(session: Session, exercise: SessionExercise): Exercise[] {
-  const taken = notForSwapping(session, exercise)
+export function swapsFor(session: Session, exercise: SessionExercise, workout?: Workout): Exercise[] {
+  const taken = notForSwapping(session, exercise, workout)
   return getExercise(exercise.exerciseId)
     .swaps.filter((id) => !taken.includes(id))
     .map(getExercise)
 }
 
-/** The ones already in today's workout. If you swapped halfway, you can still go back to the one you started with. */
-export function notForSwapping(session: Session, exercise: SessionExercise): string[] {
-  return session.exercises
-    .filter((other) => other === exercise || !sharesSets(other, exercise))
-    .map(({ exerciseId }) => exerciseId)
+/**
+ * The ones already in today's workout. If you swapped halfway, you can still go back to the one you started with.
+ * If you're swapping it in your saved workout too, that's the ones in there as well.
+ */
+export function notForSwapping(session: Session, exercise: SessionExercise, workout?: Workout): string[] {
+  const today = session.exercises.filter((other) => other === exercise || !sharesSets(other, exercise))
+  const planned = workout && plannedLine(workout, exercise)
+  const everyTime = workout?.exercises.filter((line) => line !== planned) ?? []
+  return [...today, ...everyTime].map(({ exerciseId }) => exerciseId)
 }
 
 /**
@@ -55,7 +59,7 @@ export function swapExercise(
 /** The line in your saved workout that an exercise came from. There isn't one if you've changed the workout since. */
 export function plannedLine(workout: Workout, { exerciseId, swappedFrom }: SessionExercise): WorkoutExercise | undefined {
   const find = (id: string | null) => workout.exercises.find((line) => line.exerciseId === id)
-  return find(exerciseId) ?? find(swappedFrom)
+  return find(swappedFrom) ?? find(exerciseId)
 }
 
 /** The same swap in your saved workout, so it's there next time too. */

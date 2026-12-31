@@ -22,11 +22,11 @@ type ChangeSheetProps = {
 /** For when someone's on your bench, or something hurts. */
 export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, onClose }: ChangeSheetProps) {
   const { name } = getExercise(exercise.exerciseId)
-  const swaps = swapsFor(session, exercise)
-  const skip = <Button onClick={onSkip}>Skip it today</Button>
-
   const [everyTime, setEveryTime] = useState(false)
   const [picking, setPicking] = useState(false)
+
+  const changing = everyTime ? workout : undefined
+  const swaps = swapsFor(session, exercise, changing)
 
   function startAgain() {
     setEveryTime(false)
@@ -36,6 +36,10 @@ export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, 
     startAgain()
     onSwap(exerciseId, everyTime)
   }
+  function skip() {
+    startAgain()
+    onSkip()
+  }
   function close() {
     startAgain()
     onClose()
@@ -43,7 +47,7 @@ export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, 
 
   return (
     <>
-      <Sheet open={open && !picking} onClose={close} title={name} action={skip}>
+      <Sheet open={open && !picking} onClose={close} title={name} action={<Button onClick={skip}>Skip it today</Button>}>
         {workout && plannedLine(workout, exercise) && (
           <SwitchRow label="Swap it every time, not just today" on={everyTime} onChange={setEveryTime} />
         )}
@@ -59,7 +63,7 @@ export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, 
       <PickExercise
         open={open && picking}
         title={`Instead of ${name}`}
-        taken={notForSwapping(session, exercise)}
+        taken={notForSwapping(session, exercise, changing)}
         onPick={([id]) => id && swap(id)}
         onClose={close}
       />

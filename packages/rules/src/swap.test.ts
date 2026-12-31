@@ -2,7 +2,7 @@ import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
 import { nextSet } from './nextSet.ts'
 import { currentExercise, doNow, finishSession, logSet, removeSet, sameAgain, skipExercise, startSession } from './session.ts'
-import { swapEveryTime, swapExercise, swapsFor } from './swap.ts'
+import { notForSwapping, swapEveryTime, swapExercise, swapsFor } from './swap.ts'
 import { moment, upperBody } from './testData.ts'
 
 const start = () => startSession(upperBody, moment('18:00'))
@@ -134,4 +134,21 @@ test('doing it again has everything you did some of, once', () => {
   const halfway = swap(partway, 'bench-press', 'dumbbell-bench-press')
   const wrongSet = halfway.exercises[0]?.logged[0]?.id ?? ''
   expect(again(finishSession(removeSet(halfway, wrongSet, now), now))).toEqual([['dumbbell-bench-press', 2], ['plank', 1]])
+})
+
+test('every time can’t put the same exercise in your workout twice', () => {
+  // The plank isn't in today's workout any more, but it's still in the saved one.
+  const session = swap(start(), 'plank', 'dead-bug')
+  const bench = session.exercises[0]
+  if (!bench) throw new Error('No bench press')
+  expect(notForSwapping(session, bench)).not.toContain('plank')
+  expect(notForSwapping(session, bench, upperBody)).toContain('plank')
+})
+
+test('every time changes the line it came from, even if the new one is somewhere else in the workout', () => {
+  const session = swap(swap(start(), 'plank', 'dead-bug'), 'bench-press', 'plank')
+  const plank = session.exercises[0]
+  if (!plank) throw new Error('No plank')
+  const workout = swapEveryTime(upperBody, plank, 'press-up', moment('18:10').now)
+  expect(workout.exercises.map((line) => line.exerciseId)).toEqual(['press-up', 'plank'])
 })
