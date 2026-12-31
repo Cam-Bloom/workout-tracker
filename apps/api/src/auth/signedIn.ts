@@ -8,10 +8,12 @@ import type { Auth } from './auth.ts'
  */
 export function signedIn(auth: Auth) {
   return createMiddleware<{ Variables: { userId: string } }>(async (c, next) => {
-    const session = await auth.api.getSession({ headers: c.req.raw.headers })
+    const { response: session, headers } = await auth.api.getSession({ headers: c.req.raw.headers, returnHeaders: true })
     const isTheirPhone = session?.user.id === c.req.header('x-account')
     if (!session || !isTheirPhone) return c.json({ error: 'signed out' }, 401)
     c.set('userId', session.user.id)
     await next()
+    // About once a day there's a new cookie, which starts the 90 days again. Without this, the phone never gets it.
+    for (const cookie of headers.getSetCookie()) c.header('set-cookie', cookie, { append: true })
   })
 }
