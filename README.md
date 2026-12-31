@@ -1,0 +1,31 @@
+# Workout tracker
+
+A workout tracker you use on your phone at the gym. It shows one exercise and one set at a time, tells you what to aim for, and works with no signal.
+
+It isn't finished. What's in the first version is in [docs/mvp.md](docs/mvp.md), and what's being built now is in the [issues](https://github.com/Cam-Bloom/workout-tracker/issues).
+
+## Run it
+
+You need [Node 24](https://nodejs.org) and [pnpm](https://pnpm.io/installation).
+
+```bash
+pnpm install
+pnpm check
+```
+
+`pnpm check` runs the types, the linter, the tests and the build. GitHub runs the same command on every pull request.
+
+## How it fits together
+
+| Part | What it does | Open this first |
+| --- | --- | --- |
+| Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
+| Data | The exercises and ready-made plans | `data/plans.json` |
+
+## Read more
+
+- [What to build](docs/mvp.md)
+- [What it's built with](docs/stack.md)
+- [How it's saved](docs/data.md)
+- [How it looks](docs/design.md)
+- [How we work on it](AGENTS.md)

@@ -1,0 +1,11 @@
+node_modules
+build
+dist
+.react-router
+.vercel
+test-results
+playwright-report
+
+# Keys stay on your computer and in Vercel, never in the repo
+.env*
+!.env.example
