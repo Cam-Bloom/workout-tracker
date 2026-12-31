@@ -198,6 +198,6 @@ function log(
   moment: Moment,
 ): Session {
   const current = currentExercise(session, extra)
-  if (!current || setKey(current, nextPlace(current)) !== setKey(exercise, place)) return session
+  if (!current || setKey(current, nextPlace(session, current)) !== setKey(exercise, place)) return session
   return logSet(session, exercise.id, { target: aim, done }, moment)
 }

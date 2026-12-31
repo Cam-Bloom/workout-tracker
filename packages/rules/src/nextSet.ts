@@ -23,7 +23,7 @@ export function nextSet(session: Session, sessions: Session[], extra?: ExtraSet)
   const exercise = currentExercise(session, extra)
   if (!exercise) return undefined
 
-  const place = nextPlace(exercise)
+  const place = nextPlace(session, exercise)
   const target = targetFor(exercise, sessions)
   const aim = { kg: target.kg, amount: target.amounts[place] ?? exercise.min }
   // If you changed the weight for the last set, you'll want the same again.

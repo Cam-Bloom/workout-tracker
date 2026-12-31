@@ -1,4 +1,4 @@
-import { plannedLine, swapsFor } from '@workout/rules'
+import { notForSwapping, plannedLine, swapsFor } from '@workout/rules'
 import { getExercise, type Session, type SessionExercise, type Workout } from '@workout/shared'
 import { useState } from 'react'
 import { PickExercise } from '../exercises/PickExercise'
@@ -59,7 +59,7 @@ export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, 
       <PickExercise
         open={open && picking}
         title={`Instead of ${name}`}
-        taken={session.exercises.map((exercise) => exercise.exerciseId)}
+        taken={notForSwapping(session, exercise)}
         onPick={([id]) => id && swap(id)}
         onClose={close}
       />
