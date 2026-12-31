@@ -26,6 +26,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
 | Data | The exercises and ready-made plans | `data/plans.json` |
+| Shared | Types, and that data with its types, for the app and later the API | `packages/shared/src/exercises.ts` |
 
 ## Read more
 

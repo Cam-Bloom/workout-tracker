@@ -2119,7 +2119,7 @@
     "straps"
    ]
   ],
-  "load": "weight",
+  "load": "added",
   "stepKg": 2.5,
   "measure": "reps",
   "eachSide": false,
@@ -2322,8 +2322,8 @@
     "assisted pull-up machine"
    ]
   ],
-  "load": "weight",
-  "stepKg": 5,
+  "load": "bodyweight",
+  "stepKg": null,
   "measure": "reps",
   "eachSide": false,
   "swaps": [
