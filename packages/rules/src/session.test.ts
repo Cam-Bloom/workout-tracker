@@ -9,13 +9,13 @@ import {
   fixSet,
   lastLogged,
   logSet,
-  oneMoreSet,
   removeSet,
   sameAgain,
   skipExercise,
   startSession,
   type SetNumbers,
 } from './session.ts'
+import { nextSet } from './nextSet.ts'
 import { moment, upperBody } from './testData.ts'
 import { newLines } from './workouts.ts'
 import { swapExercise } from './swap.ts'
@@ -149,11 +149,15 @@ test('an empty workout takes exercises as you go', () => {
   expect(namesOf(session)).toEqual(['back-squat', 'plank'])
 })
 
-test('one more set goes back to an exercise you’d finished, for one set', () => {
+test('an extra set is only there until you log it, and never changes the plan', () => {
   const benchDone = logCurrent(logCurrent(start(), '18:05'), '18:08')
-  const more = oneMoreSet(benchDone, idOf(benchDone, 'bench-press'), moment('18:09').now)
-  expect(currentExercise(more)?.exerciseId).toBe('bench-press')
-  expect(currentExercise(logCurrent(more, '18:11'))?.exerciseId).toBe('plank')
+  const extra = { sessionExerciseId: idOf(benchDone, 'bench-press'), after: 2 }
+  expect(currentExercise(benchDone)?.exerciseId).toBe('plank')
+  expect(nextSet(benchDone, [], extra)).toMatchObject({ exercise: { exerciseId: 'bench-press', sets: 2 }, place: 2, outOf: 3 })
+
+  const logged = logSet(benchDone, extra.sessionExerciseId, { target: sixtyForEight, done: sixtyForEight }, moment('18:11'))
+  expect(currentExercise(logged, extra)?.exerciseId).toBe('plank')
+  expect(logged.exercises[0]).toMatchObject({ sets: 2, logged: [{}, {}, {}] })
 })
 
 test('doing one again has the same exercises, but none of the sets you logged', () => {

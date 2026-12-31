@@ -11,7 +11,7 @@ type SeeAllProps = {
   /** The one you're on, if there are any sets left. */
   current: SessionExercise | undefined
   onJump: (sessionExerciseId: string) => void
-  onOneMore: (sessionExerciseId: string) => void
+  onOneMore: (exercise: SessionExercise) => void
   onAdd: () => void
   onFinish: () => void
   onClose: () => void
@@ -32,7 +32,7 @@ export function SeeAll({ open, session, current, onJump, onOneMore, onAdd, onFin
             title={getExercise(exercise.exerciseId).name}
             detail={whatYouDid(exercise)}
             right={exercise.id === current?.id ? 'Now' : howFar(exercise)}
-            onClick={() => (canDo(exercise) ? onJump(exercise.id) : onOneMore(exercise.id))}
+            onClick={() => (canDo(exercise) ? onJump(exercise.id) : onOneMore(exercise))}
           />
         ))}
       </ul>

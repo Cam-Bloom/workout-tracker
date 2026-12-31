@@ -2,7 +2,7 @@ import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
 import { goingUp, loggedSets, sessionMinutes } from './finished.ts'
 import { nextSet } from './nextSet.ts'
-import { finishSession, fixSet, logSet, startSession } from './session.ts'
+import { finishSession, fixSet, logSet, removeSet, startSession } from './session.ts'
 import { moment, upperBody } from './testData.ts'
 
 /** Bench press for these reps from 18:05, then a plank. */
@@ -50,4 +50,15 @@ test('fixing a number after the workout changes what you aim for next', () => {
   const fixed = fixSet(session, wrong.id, { kg: 60, amount: 6 }, moment('22:00').now)
   expect(goingUp(fixed)).toEqual([])
   expect(nextSet(startSession(upperBody, moment('18:00', '2027-01-06')), [fixed])?.target).toEqual({ kg: 60, amounts: [8, 7] })
+})
+
+test('an extra set you took back doesn’t stop the weight going up', () => {
+  const done = finished([8, 8])
+  const bench = done.exercises[0]
+  if (!bench) throw new Error('No bench press')
+  const set = { kg: 60, amount: 4 }
+  const withExtra = logSet(done, bench.id, { target: set, done: set }, moment('18:20'))
+  expect(goingUp(withExtra)).toEqual([])
+  const extra = withExtra.exercises[0]?.logged.at(-1)?.id ?? ''
+  expect(goingUp(removeSet(withExtra, extra, moment('18:25').now))).toEqual([{ exerciseId: 'bench-press', kg: 62.5 }])
 })

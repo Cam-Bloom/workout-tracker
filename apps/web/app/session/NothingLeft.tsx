@@ -1,4 +1,4 @@
-import { getExercise, type Session } from '@workout/shared'
+import { getExercise, type Session, type SessionExercise } from '@workout/shared'
 import { Button, MainButton, TextButton, TextLink } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
 import { FixLastSet, type FixableSet } from './LastSet'
@@ -9,7 +9,7 @@ type NothingLeftProps = {
   problem: string | undefined
   onSeeAll: () => void
   onAdd: () => void
-  onOneMore: (sessionExerciseId: string) => void
+  onOneMore: (exercise: SessionExercise) => void
   onFinish: () => void
 }
 
@@ -46,7 +46,7 @@ export function NothingLeft({ session, last, problem, onSeeAll, onAdd, onOneMore
       </h1>
       <div className="mb-4 flex flex-col gap-2">
         {last && (
-          <Button onClick={() => onOneMore(last.exercise.id)}>
+          <Button onClick={() => onOneMore(last.exercise)}>
             One more set of {getExercise(last.exercise.exerciseId).name}
           </Button>
         )}
