@@ -35,6 +35,7 @@ export default function AccountPage({ loaderData: { account, settings } }: Route
       <Download />
       {account && <SignOut />}
       {account && <TextLink to="/delete-account">Delete my account</TextLink>}
+      <TextLink to="/privacy">Your data, and the rules</TextLink>
     </Screen>
   )
 }
