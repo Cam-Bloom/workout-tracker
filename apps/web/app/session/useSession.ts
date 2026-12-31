@@ -20,6 +20,8 @@ type WorkoutChange = {
 export function useSession(saved: Session, leaveAlone: (session: Session) => boolean = isOver) {
   const { id } = saved
   const [session, setSession] = useState(saved)
+  // A newer one's come from your account.
+  if (saved.updatedAt > session.updatedAt) setSession(saved)
   const { save, problem } = useSave()
 
   const change = (make: Change, inWorkout?: WorkoutChange) =>

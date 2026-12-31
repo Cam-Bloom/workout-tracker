@@ -12,7 +12,6 @@ import { readAccount, readSessions, readWorkouts } from '../phone/storage'
 import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
 import { OnlineLine } from '../sync/OnlineLine'
-import { useNewestTraining } from '../sync/useNewestTraining'
 import { count, lastDoneInWords } from '../words'
 import type { Route } from './+types/_index'
 
@@ -39,9 +38,9 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
 
   // You're not halfway through anything here, so it's a good time for a new version.
   useEffect(() => void switchToNewVersion(), [])
-  useNewestTraining(signedIn)
 
-  if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
+  // The time's in the key so that if a newer copy arrives, it starts again. You might be about to throw it away.
+  if (unfinished) return <Unfinished key={`${unfinished.id} ${unfinished.updatedAt}`} session={unfinished} />
 
   const top = (
     <>
