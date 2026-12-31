@@ -5,7 +5,7 @@ import tseslint from 'typescript-eslint'
 
 export default defineConfig([
   // design/ is the first look at the app. It's there to read, not to run.
-  globalIgnores(['**/build', '**/dist', '**/.react-router', 'design']),
+  globalIgnores(['**/build', '**/dist', '**/.react-router', '**/.vercel', 'design']),
   js.configs.recommended,
   tseslint.configs.recommended,
   {

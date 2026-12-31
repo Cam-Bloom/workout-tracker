@@ -33,10 +33,10 @@ The API is separate for now: `pnpm --filter api dev`. It has its own small datab
 | Double taps | Stops the second half of one pressing whatever comes up next. It covers the whole app | `apps/web/app/parts/doubleTaps.ts` |
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Looking back | Finished workouts, by week | `apps/web/app/routes/history._index.tsx` |
-| API | Signs you in with a code by email. Better Auth does the work, and `apps/api/src/db/auth-schema.ts` has its tables | `apps/api/src/api.ts` |
+| API | Signs you in with a code by email, and keeps your training in your account | `apps/api/src/api.ts` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
 | No signal | The build writes a service worker, which saves the app's files on the phone | `apps/web/react-router.config.ts` |
-| Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
+| Hosting | Vercel runs the API, and sends every other address to the web app's one HTML file. [Putting it online](docs/online.md) has the steps | `vercel.json`, then `apps/api/src/index.ts` |
 | Data | The exercises and ready-made plans | `data/plans.json` |
 | Shared | Types, and that data with its types, for the app and later the API | `packages/shared/src/exercises.ts` |
 
@@ -46,4 +46,5 @@ The API is separate for now: `pnpm --filter api dev`. It has its own small datab
 - [What it's built with](docs/stack.md)
 - [How it's saved](docs/data.md)
 - [How it looks](docs/design.md)
+- [Putting it online](docs/online.md)
 - [How we work on it](AGENTS.md)
