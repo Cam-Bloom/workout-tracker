@@ -134,6 +134,47 @@ test('what you log with no signal is saved online when it comes back', async ({ 
   await expect.poll(() => setsOnline(page)).toBe(3)
 })
 
+test('a setting you change on another phone changes on this one too', async ({ page, browser }, { project }) => {
+  const email = `settings-${project.name}@example.com`
+  await signIn(page, email)
+  await tap(page.getByRole('link', { name: 'Account' }))
+  const beep = page.getByRole('switch', { name: 'Beep when it’s over' })
+  await expect(beep).toBeChecked()
+
+  const otherPhone = await (await browser.newContext(project.use)).newPage()
+  await otherPhone.goto('/')
+  await signIn(otherPhone, email)
+  await tap(otherPhone.getByRole('link', { name: 'Account' }))
+  await tap(otherPhone.getByRole('switch', { name: 'Beep when it’s over' }))
+
+  // Going back to the app asks for the newest. It's tried a few times, in case the other phone's still sending.
+  await expect(async () => {
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
+    await expect(beep).not.toBeChecked({ timeout: 1000 })
+  }).toPass({ timeout: 8000 })
+})
+
+test('going back to your old phone doesn’t undo what you did on another one', async ({ page, browser }, { project }) => {
+  const email = `two-phones-${project.name}@example.com`
+  await signIn(page, email)
+  await start(page)
+  await tap(page.getByRole('button', { name: 'Log set 1' }))
+  await expect.poll(() => setsOnline(page)).toBe(1)
+  await page.goto('about:blank')
+
+  const otherPhone = await (await browser.newContext(project.use)).newPage()
+  await otherPhone.goto('/')
+  await signIn(otherPhone, email)
+  await tap(otherPhone.getByRole('button', { name: 'I’ve done set 2' }))
+  await tap(otherPhone.getByRole('button', { name: 'I’ve done set 3' }))
+  await expect.poll(() => setsOnline(otherPhone)).toBe(3)
+
+  await page.goto('/')
+  await expect(page.getByText('Bench press, set 3')).toBeVisible()
+  await tap(page.getByRole('button', { name: 'Undo' }))
+  await expect.poll(() => setsOnline(page)).toBe(2)
+})
+
 async function signIn(page: Page, email: string) {
   await tap(page.getByRole('link', { name: 'Sign in' }))
   await page.getByLabel('Your email').fill(email)
@@ -141,7 +182,7 @@ async function signIn(page: Page, email: string) {
   await expect(page.getByLabel('Six numbers')).toBeVisible()
   const code = await page.request.get(`/api/code-for/${email}`)
   await page.getByLabel('Six numbers').fill(await code.text())
-  await expect(page.getByText('Next up')).toBeVisible()
+  await expect(page.getByLabel('Six numbers')).toBeHidden()
 }
 
 /** Asks the API. This doesn't go through the page, so it works while the page has no signal. */

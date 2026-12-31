@@ -7,6 +7,8 @@ import { useSave } from '../phone/useSave'
 /** What happens between sets. */
 export function RestSettings({ saved }: { saved: Settings }) {
   const [settings, setSettings] = useState(saved)
+  // You've changed them on another phone.
+  if (saved.updatedAt > settings.updatedAt) setSettings(saved)
   const { save, problem } = useSave()
 
   const change = (changed: Parameters<typeof changeSettings>[0]) =>
