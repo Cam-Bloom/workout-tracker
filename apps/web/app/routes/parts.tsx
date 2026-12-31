@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
+import { Button, MainButton, TextButton } from '../parts/buttons'
+import { Row } from '../parts/Row'
+import { Screen } from '../parts/Screen'
 
 export const meta = () => [{ title: 'Parts' }]
 
 // Every shared piece on one page, so you can check the look without starting a workout.
 export default function Parts() {
   return (
-    <main className="px-screen py-10">
+    <Screen action={<MainButton>Log set 1</MainButton>}>
       <h1 className="font-display text-title font-extrabold">Parts</h1>
 
       <Section title="Colours">
@@ -32,7 +35,19 @@ export default function Parts() {
         <p className="mt-2">Set 1 of 3. Last time 8, 8 and 7</p>
         <p className="mt-2 text-small text-dim">Last done Tuesday 22 December</p>
       </Section>
-    </main>
+
+      <Section title="Buttons">
+        <Button>Save what I did</Button>
+        <TextButton>Undo</TextButton>
+      </Section>
+
+      <Section title="Rows">
+        <ul>
+          <Row title="Legs 1" detail="Last done Wednesday 23 December" to="/parts" />
+          <Row title="Chest-supported dumbbell row" detail="2 sets of 8 to 12" right="24 kg each" />
+        </ul>
+      </Section>
+    </Screen>
   )
 }
 
