@@ -15,7 +15,7 @@ export async function startApi() {
     secret: 'only for tests, and at least 32 letters',
     sendCode: async (email, code) => void codes.set(email, code),
   })
-  const api = createApi(auth)
+  const api = createApi(db, auth)
 
   function request(path: string, { method = 'GET', body, cookie = '', from = app }: Options = {}) {
     const headers = { host: 'localhost:5173', origin: from, cookie, 'content-type': 'application/json' }
