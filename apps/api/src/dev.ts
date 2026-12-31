@@ -11,4 +11,4 @@ const auth = createAuth(db, {
   sendCode: async (email, code) => console.log(`The code for ${email} is ${code}`),
 })
 
-serve({ fetch: createApi(auth).fetch, port: 3001 }, () => console.log('The API is on http://localhost:3001'))
+serve({ fetch: createApi(db, auth).fetch, port: 3001 }, () => console.log('The API is on http://localhost:3001'))
