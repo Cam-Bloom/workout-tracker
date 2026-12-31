@@ -87,6 +87,12 @@ export function readWorkout(id: string): Promise<Workout | undefined> {
   return withStore((store) => get<Workout>(`workout:${id}`, store))
 }
 
+/** The one a session came from, if you've still got it. */
+export async function readItsWorkout({ workoutId }: Session): Promise<Workout | undefined> {
+  const workout = workoutId === null ? undefined : await readWorkout(workoutId)
+  return workout?.deletedAt === null ? workout : undefined
+}
+
 export function readSessions(): Promise<Session[]> {
   return withStore((store) => readAll<Session>('session:', store))
 }
