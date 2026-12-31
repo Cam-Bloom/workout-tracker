@@ -48,9 +48,9 @@ async function post(address: string, body: object): Promise<Response> {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   }).catch(() => {
-    throw new Problem('You need signal to sign in. You can still train without it.')
+    throw new Problem('You need signal for that. You can still train without it.')
   })
   if (response.status === 429) throw new Problem('That’s too many tries. Wait a minute, then try again.')
-  if (response.status >= 500) throw new Problem('Signing in isn’t working right now. Try again later.')
+  if (response.status >= 500) throw new Problem('That isn’t working right now. Try again later.')
   return response
 }

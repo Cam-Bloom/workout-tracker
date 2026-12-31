@@ -1,6 +1,6 @@
 import type { Moment } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
-import { createStore, get, getMany, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
+import { clear, createStore, get, getMany, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
 import type { Account } from '../account/signIn'
 import { momentAfter } from './moment'
 
@@ -172,6 +172,11 @@ export function saveAccount(account: Account): Promise<void> {
 /** Who's signed in, if anyone. */
 export function readAccount(): Promise<Account | undefined> {
   return withStore((store) => get<Account>('account', store))
+}
+
+/** Everything goes. For signing out, once it's all in your account. */
+export function clearPhone(): Promise<void> {
+  return withStore((store) => clear(store))
 }
 
 /** Phones can clear a website's data when they're short of space. This asks yours not to. */
