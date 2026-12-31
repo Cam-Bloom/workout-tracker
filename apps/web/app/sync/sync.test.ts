@@ -277,3 +277,27 @@ test('still knows you’re signed out when the API breaks', async () => {
   await expect(getTraining()).rejects.toThrow('500')
   expect(accountState().signedOut).toBe(true)
 })
+
+test('something saved just as a send finishes still goes', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  afterEverySave(sendWhatsNew)
+  // The gap's tiny, so this saves at lots of slightly different moments after the answer.
+  for (let turns = 0; turns < 25; turns++) {
+    let second: Promise<void> | undefined
+    vi.stubGlobal('fetch', async () => {
+      second ??= waitTurns(turns).then(() => saveSession({ ...session, id: `second-${turns}` }))
+      return Response.json({})
+    })
+    await saveSession({ ...session, id: `first-${turns}` })
+    await vi.waitFor(() => expect(second).toBeDefined())
+    await second
+    await sendingToStop()
+    expect(await readUnsent()).toEqual([])
+  }
+})
+
+async function waitTurns(turns: number) {
+  for (let i = 0; i < turns; i++) await new Promise((resolve) => setImmediate(resolve))
+}
+
+const sendingToStop = () => new Promise((resolve) => setTimeout(resolve, 15))
