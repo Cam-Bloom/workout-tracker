@@ -11,8 +11,16 @@ const LONGEST_WAIT = 4000
 
 let store = openStore()
 
-export function saveSession(session: Session): Promise<void> {
-  return withStore((store) => set(`session:${session.id}`, session, store))
+let tellSaved = () => {}
+
+/** Calls this after you've made or changed anything. */
+export function afterEverySave(tell: () => void) {
+  tellSaved = tell
+}
+
+export async function saveSession(session: Session): Promise<void> {
+  await withStore((store) => set(`session:${session.id}`, session, store))
+  tellSaved()
 }
 
 type Change<T> = (saved: T, moment: Moment) => T
@@ -32,7 +40,7 @@ export async function changeSessionAndWorkout(
   [sessionId, changeSession]: [string, Change<Session>],
   [workoutId, changeWorkout]: [string, Change<Workout>],
 ): Promise<{ session: Session; workout: Workout }> {
-  return withStore((store) =>
+  const changed = await withStore((store) =>
     store('readwrite', async (records) => {
       const oldSession = await promisifyRequest<Session | undefined>(records.get(`session:${sessionId}`))
       const oldWorkout = await promisifyRequest<Workout | undefined>(records.get(`workout:${workoutId}`))
@@ -52,6 +60,8 @@ export async function changeSessionAndWorkout(
       return { session, workout }
     }),
   )
+  tellSaved()
+  return changed
 }
 
 /**
@@ -72,12 +82,14 @@ async function changeSaved<T extends { updatedAt: string }>(key: string, change:
     ),
   )
   if (!changed) throw new Error('It saved without making the change')
+  tellSaved()
   return changed
 }
 
 /** Saves all of them, or none if something goes wrong. */
-export function saveWorkouts(workouts: Workout[]): Promise<void> {
-  return withStore((store) => setMany(workouts.map((workout) => [`workout:${workout.id}`, workout]), store))
+export async function saveWorkouts(workouts: Workout[]): Promise<void> {
+  await withStore((store) => setMany(workouts.map((workout) => [`workout:${workout.id}`, workout]), store))
+  tellSaved()
 }
 
 export function readSession(id: string): Promise<Session | undefined> {
@@ -130,20 +142,25 @@ export function markSent({ id, updatedAt }: Workout | Session): Promise<void> {
   return withStore((store) => set(`sent:${id}`, updatedAt, store))
 }
 
-/** Puts what's in your account on the phone, unless the phone has something newer. */
-export function saveFromAccount({ workouts, sessions }: Training): Promise<void> {
+/** Puts what's in your account on the phone, unless the phone has something newer. Says if it changed anything. */
+export function saveFromAccount({ workouts, sessions }: Training): Promise<boolean> {
   const inAccount = [
     ...workouts.map((record) => ({ key: `workout:${record.id}`, record })),
     ...sessions.map((record) => ({ key: `session:${record.id}`, record })),
   ]
   return withStore((store) =>
     store('readwrite', async (records) => {
+      let changed = false
       for (const { key, record } of inAccount) {
         const mine = await promisifyRequest<Workout | Session | undefined>(records.get(key))
-        if (!mine || mine.updatedAt < record.updatedAt) records.put(record, key)
+        if (!mine || mine.updatedAt < record.updatedAt) {
+          records.put(record, key)
+          changed = true
+        }
         records.put(record.updatedAt, `sent:${record.id}`)
       }
       await promisifyRequest(records.transaction)
+      return changed
     }),
   )
 }
