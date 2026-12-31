@@ -1,5 +1,5 @@
-import type { LastTime, Target } from '@workout/rules'
-import { getExercise, type Exercise, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
+import { amountOf, type LastTime, type Target } from '@workout/rules'
+import { getExercise, type Exercise, type LoggedSet, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
 
 // How things are written on screen, so they're the same everywhere.
 
@@ -119,4 +119,17 @@ export function setInWords(exercise: Exercise, { kg, amount }: { kg: number | nu
   const timed = exercise.measure === 'seconds'
   const did = count(amount, timed ? 'second' : 'rep')
   return kg ? `${weightInWords(exercise, kg)} × ${timed ? did : amount}` : did
+}
+
+/** Everything you did in an exercise, like "60 kg: 8, 8, 7", or "60 kg: 8, 8. 55 kg: 8" if you changed the weight. */
+export function setsInWords(exercise: Exercise, logged: LoggedSet[]): string {
+  const inOrder = [...logged].sort((a, b) => a.position - b.position)
+  const unit = exercise.measure === 'seconds' ? ' seconds' : ''
+  const weights = [...new Set(inOrder.map((set) => set.kg))]
+  return weights
+    .map((kg) => {
+      const amounts = inOrder.filter((set) => set.kg === kg).map(amountOf).join(', ')
+      return kg ? `${weightInWords(exercise, kg)}: ${amounts}${unit}` : `${amounts}${unit}`
+    })
+    .join('. ')
 }

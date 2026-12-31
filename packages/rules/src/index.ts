@@ -1,3 +1,4 @@
+export * from './finished.ts'
 export * from './history.ts'
 export * from './minutes.ts'
 export * from './nextSet.ts'
