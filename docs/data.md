@@ -13,7 +13,7 @@ Better Auth makes its own tables for people and sign-ins. These are ours.
 | `sessions` | One time you trained: `id`, `userId`, `workoutId` (can be empty), `name`, `plannedFor`, `startedAt`, `finishedAt`, `updatedAt`, `deletedAt` |
 | `session_exercises` | What you did in it: `id`, `sessionId`, `exerciseId`, `position`, `swappedFrom`, `carriesOnFrom` (if you swapped halfway), `skipped`, `sets`, `min`, `max`, `restSeconds` |
 | `sets` | `id`, `sessionExerciseId`, `position`, `targetKg`, `targetReps`, `targetSeconds`, `kg`, `reps`, `seconds`, `loggedAt` |
-| `settings` | `userId`, `restStartsItself`, `restSound`. `unit` too, if we add pounds |
+| `settings` | `userId`, `restStartsItself`, `restSound`, `updatedAt`. `unit` too, if we add pounds |
 
 - `min` and `max` are reps, or seconds if the exercise is measured in seconds.
 - For exercises done each side, `reps` and `seconds` are for one side.

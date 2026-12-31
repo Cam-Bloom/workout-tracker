@@ -22,6 +22,13 @@
       "when": 1798735894797,
       "tag": "0002_lock_sign_in",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798740180025,
+      "tag": "0003_settings",
+      "breakpoints": true
     }
   ]
 }

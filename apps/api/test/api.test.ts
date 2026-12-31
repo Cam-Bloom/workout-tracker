@@ -28,7 +28,7 @@ test('saves what the phone sends, and gives it back the same', async () => {
   expect(await put('/workouts', workout)).toBe(200)
   expect(await put('/sessions', session)).toBe(200)
   expect(await put('/sessions', session)).toBe(200)
-  expect(await read()).toEqual({ workouts: [workout], sessions: [session] })
+  expect(await read()).toEqual({ workouts: [workout], sessions: [session], settings: null })
 })
 
 test('one account can’t read or change another’s', async () => {
@@ -38,7 +38,7 @@ test('one account can’t read or change another’s', async () => {
   await put('/workouts', workout)
   const before = await read()
 
-  expect(await read(them)).toEqual({ workouts: [], sessions: [] })
+  expect(await read(them)).toEqual({ workouts: [], sessions: [], settings: null })
   expect(await put('/sessions', { ...session, name: 'Changed', updatedAt: later }, them)).toBe(409)
   expect(await put('/workouts', { ...workout, name: 'Changed', updatedAt: later }, them)).toBe(409)
   expect(await read()).toEqual(before)

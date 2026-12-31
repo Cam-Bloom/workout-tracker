@@ -3,8 +3,8 @@ import { beforeAll, expect, test } from 'vitest'
 import { openPglite } from '../src/db/pglite.ts'
 import { sets, user } from '../src/db/schema.ts'
 import { readTraining } from '../src/training/read.ts'
-import { saveSession, saveWorkout } from '../src/training/save.ts'
-import { later, makeSession, makeWorkout } from './makeTraining.ts'
+import { saveSession, saveSettings, saveWorkout } from '../src/training/save.ts'
+import { later, makeSession, makeSettings, makeWorkout } from './makeTraining.ts'
 
 let db: Awaited<ReturnType<typeof openPglite>>
 beforeAll(async () => {
@@ -71,7 +71,7 @@ test('someone else can’t read or change yours', async () => {
   expect(await saveWorkout(db, 'them', { ...workout, name: 'Changed', updatedAt: later })).toBe('not yours')
   expect(await readSession(session.id)).toEqual(session)
   expect(await readWorkout(workout.id)).toEqual(workout)
-  expect(await readTraining(db, 'them')).toEqual({ workouts: [], sessions: [] })
+  expect(await readTraining(db, 'them')).toEqual({ workouts: [], sessions: [], settings: null })
 })
 
 test('someone else can’t take one of your exercises or sets into their own', async () => {
@@ -83,6 +83,15 @@ test('someone else can’t take one of your exercises or sets into their own', a
   const takesSet = { ...theirs, exercises: [{ ...squat, logged: mine.exercises[0]?.logged ?? [] }, ...rest] }
   expect(await saveSession(db, 'them', takesExercise)).toBe('not yours')
   expect(await saveSession(db, 'them', takesSet)).toBe('not yours')
-  expect(await readTraining(db, 'them')).toEqual({ workouts: [], sessions: [] })
+  expect(await readTraining(db, 'them')).toEqual({ workouts: [], sessions: [], settings: null })
   expect(await readSession(mine.id)).toEqual(mine)
+})
+
+test('keeps your newest settings, and they’re only yours', async () => {
+  const settings = makeSettings({ updatedAt: later })
+  expect((await readTraining(db, 'me')).settings).toBeNull()
+  expect(await saveSettings(db, 'me', settings)).toBe('saved')
+  expect(await saveSettings(db, 'me', makeSettings({ restSound: true }))).toBe('already newer')
+  expect((await readTraining(db, 'me')).settings).toEqual(settings)
+  expect((await readTraining(db, 'them')).settings).toBeNull()
 })

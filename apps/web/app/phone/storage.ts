@@ -114,50 +114,59 @@ export function readWorkouts(): Promise<Workout[]> {
   return withStore((store) => readAll<Workout>('workout:', store))
 }
 
-export type Training = { workouts: Workout[]; sessions: Session[] }
+export type Training = { workouts: Workout[]; sessions: Session[]; settings: Settings | null }
 
 /** Something your account hasn't got, and the API address it goes to. */
-export type Unsent = { address: '/api/workouts' | '/api/sessions'; record: Workout | Session }
+export type Unsent =
+  | { id: string; address: '/api/workouts'; record: Workout }
+  | { id: string; address: '/api/sessions'; record: Session }
+  | { id: 'settings'; address: '/api/settings'; record: Settings }
 
 // `sent:<id>` is the `updatedAt` your account has. If the one on the phone is different, it needs sending.
 
 /** Everything that's new or changed since it was last sent. */
 export async function readUnsent(): Promise<Unsent[]> {
-  const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
+  const [workouts, sessions, settings] = await Promise.all([readWorkouts(), readSessions(), readSettings()])
   const all: Unsent[] = [
-    ...workouts.map((record) => ({ address: '/api/workouts' as const, record })),
-    ...sessions.map((record) => ({ address: '/api/sessions' as const, record })),
+    ...workouts.map((record) => ({ id: record.id, address: '/api/workouts' as const, record })),
+    ...sessions.map((record) => ({ id: record.id, address: '/api/sessions' as const, record })),
+    { id: 'settings', address: '/api/settings', record: settings },
   ]
-  const sent = await withStore((store) => getMany<string>(all.map(({ record }) => `sent:${record.id}`), store))
+  const sent = await withStore((store) => getMany<string>(all.map(({ id }) => `sent:${id}`), store))
   return all.filter(({ record }, index) => (sent[index] ? sent[index] !== record.updatedAt : isWorthSending(record)))
 }
 
-/** Your account doesn't need one you deleted before it was ever sent, or started without logging a set. */
-function isWorthSending(record: Workout | Session): boolean {
+/**
+ * Your account doesn't need one you deleted before it was ever sent, or started without logging a set, or settings you
+ * haven't changed.
+ */
+function isWorthSending(record: Unsent['record']): boolean {
+  if (!('deletedAt' in record)) return record.updatedAt !== firstSettings.updatedAt
   const isEmpty = 'startedAt' in record && record.exercises.every(({ logged }) => logged.length === 0)
   return record.deletedAt === null && !isEmpty
 }
 
-export function markSent({ id, updatedAt }: Workout | Session): Promise<void> {
-  return withStore((store) => set(`sent:${id}`, updatedAt, store))
+export function markSent({ id, record }: Unsent): Promise<void> {
+  return withStore((store) => set(`sent:${id}`, record.updatedAt, store))
 }
 
 /** Puts what's in your account on the phone, unless the phone has something newer. Says if it changed anything. */
-export function saveFromAccount({ workouts, sessions }: Training): Promise<boolean> {
+export function saveFromAccount({ workouts, sessions, settings }: Training): Promise<boolean> {
   const inAccount = [
-    ...workouts.map((record) => ({ key: `workout:${record.id}`, record })),
-    ...sessions.map((record) => ({ key: `session:${record.id}`, record })),
+    ...workouts.map((record) => ({ key: `workout:${record.id}`, id: record.id, record })),
+    ...sessions.map((record) => ({ key: `session:${record.id}`, id: record.id, record })),
+    ...(settings ? [{ key: 'settings', id: 'settings', record: settings }] : []),
   ]
   return withStore((store) =>
     store('readwrite', async (records) => {
       let changed = false
-      for (const { key, record } of inAccount) {
-        const mine = await promisifyRequest<Workout | Session | undefined>(records.get(key))
+      for (const { key, id, record } of inAccount) {
+        const mine = await promisifyRequest<Unsent['record'] | undefined>(records.get(key))
         if (!mine || mine.updatedAt < record.updatedAt) {
           records.put(record, key)
           changed = true
         }
-        records.put(record.updatedAt, `sent:${record.id}`)
+        records.put(record.updatedAt, `sent:${id}`)
       }
       await promisifyRequest(records.transaction)
       return changed
@@ -178,6 +187,7 @@ export async function changeSettings(changed: Partial<Omit<Settings, 'updatedAt'
   const { now } = momentAfter(settings.updatedAt)
   const next = { ...settings, ...changed, updatedAt: now }
   await withStore((store) => set('settings', next, store))
+  tellSaved()
   return next
 }
 

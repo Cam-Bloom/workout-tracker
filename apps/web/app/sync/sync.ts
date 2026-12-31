@@ -41,15 +41,16 @@ export async function getTraining(): Promise<boolean> {
 
 /** Sends everything that's new or changed since it was last sent. */
 export async function sendTraining(): Promise<void> {
-  for (const { address, record } of await readUnsent()) {
+  for (const unsent of await readUnsent()) {
+    const { address, id, record } = unsent
     const response = await askApi(address, {
       method: 'PUT',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(record),
     })
-    if (response.ok) await markSent(record)
+    if (response.ok) await markSent(unsent)
     // It doesn't want this one, but it might be fine with the rest.
-    else if (response.status === 400 || response.status === 409) console.error('Refused', address, record.id)
+    else if (response.status === 400 || response.status === 409) console.error('Refused', address, id)
     // It isn't working, so the rest wouldn't get through either.
     else throw new Error(`Couldn't send your training: ${response.status}`)
   }

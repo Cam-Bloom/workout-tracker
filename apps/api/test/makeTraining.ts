@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { LoggedSet, Session, SessionExercise, Workout, WorkoutExercise } from '@workout/shared'
+import type { LoggedSet, Session, SessionExercise, Settings, Workout, WorkoutExercise } from '@workout/shared'
 
 export const monday = '2027-01-04T18:00:00.000Z'
 export const later = '2027-01-04T19:00:00.123Z'
@@ -58,3 +58,10 @@ export function makeSession(changes: Partial<Session> = {}): Session {
     ...changes,
   }
 }
+
+export const makeSettings = (changes: Partial<Settings> = {}): Settings => ({
+  restStartsItself: true,
+  restSound: false,
+  updatedAt: monday,
+  ...changes,
+})

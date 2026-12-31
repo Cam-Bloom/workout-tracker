@@ -24,6 +24,7 @@ test('the file has everything on the phone in it', async () => {
     downloadedAt: '2027-01-05T18:00:00.000Z',
     workouts: [legs],
     sessions: [],
+    settings: { restStartsItself: true, restSound: true, updatedAt: '1970-01-01T00:00:00.000Z' },
   })
 })
 
