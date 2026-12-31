@@ -15,7 +15,7 @@ pnpm dev
 
 Then open the address it prints. To see it on your phone, run `pnpm dev --host` and open the "Network" address while you're on the same Wi-Fi.
 
-The API is separate for now: `pnpm --filter api dev`. It has its own small database, so you don't need any accounts or keys. Sign-in codes show up in the terminal.
+That runs the app and the API. The API has its own small database, so you don't need any accounts or keys. Sign-in codes show up in the terminal.
 
 `pnpm check` runs the types, the linter, the tests and the build. GitHub runs the same command on every pull request. `pnpm test:browser` taps through the app in Chrome and Safari's engine. The first time, run `pnpm --filter web exec playwright install chromium webkit` to get them.
 
@@ -33,6 +33,7 @@ The API is separate for now: `pnpm --filter api dev`. It has its own small datab
 | Double taps | Stops the second half of one pressing whatever comes up next. It covers the whole app | `apps/web/app/parts/doubleTaps.ts` |
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Looking back | Finished workouts, by week | `apps/web/app/routes/history._index.tsx` |
+| Signing in | Asks for your email, then the code | `apps/web/app/account/signIn.ts` |
 | API | Signs you in with a code by email, and keeps your training in your account | `apps/api/src/api.ts` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
 | No signal | The build writes a service worker, which saves the app's files on the phone | `apps/web/react-router.config.ts` |
