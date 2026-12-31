@@ -14,11 +14,13 @@ export type AuthSettings = {
   sendCode: (email: string, code: string) => Promise<void>
   /** Turns on the limit on tries, and only sends cookies over https. */
   online?: boolean
+  /** Without it, signing in with Google is off. */
+  google?: { clientId: string; clientSecret: string } | undefined
 }
 
 const DAY = 24 * 60 * 60
 
-export function createAuth(db: Database, { hosts, secret, sendCode, online = false }: AuthSettings) {
+export function createAuth(db: Database, { hosts, secret, sendCode, online = false, google }: AuthSettings) {
   return betterAuth({
     rateLimit: { ...tableOptions.rateLimit, enabled: online },
     secret,
@@ -28,6 +30,7 @@ export function createAuth(db: Database, { hosts, secret, sendCode, online = fal
     session: { expiresIn: 90 * DAY },
     // Better Auth turns this check off in tests unless you ask for it.
     advanced: { disableOriginCheck: false },
+    socialProviders: google ? { google } : {},
     plugins: [
       emailOTP({
         expiresIn: 5 * 60,

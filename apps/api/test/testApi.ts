@@ -14,6 +14,7 @@ export async function startApi({ online = false } = {}) {
     secret: 'only for tests, and at least 32 letters',
     sendCode: async (email, code) => void codes.set(email, code),
     online,
+    google: { clientId: 'our-id', clientSecret: 'our-secret' },
   })
   const api = createApi(db, auth)
 

@@ -19,6 +19,25 @@ export async function signInWith(email: string, code: string): Promise<Account> 
   throw new Problem('That code’s stopped working. Send a new one.')
 }
 
+/** Goes to Google. It sends you back to /signed-in, or here if something went wrong. */
+export async function signInWithGoogle(): Promise<void> {
+  const response = await post('/api/auth/sign-in/social', {
+    provider: 'google',
+    callbackURL: '/signed-in',
+    errorCallbackURL: '/sign-in',
+  })
+  const { url }: { url?: string } = await response.json()
+  if (!url) throw new Problem('Google isn’t working right now. Use your email instead.')
+  window.location.assign(url)
+}
+
+/** Asks the API who's signed in. After Google, that's how we find out. */
+export async function whoIsSignedIn(): Promise<Account | undefined> {
+  const response = await fetch('/api/auth/get-session')
+  const answer: { user: Account } | null = response.ok ? await response.json() : null
+  return answer ? { id: answer.user.id, email: answer.user.email } : undefined
+}
+
 async function post(address: string, body: object): Promise<Response> {
   const response = await fetch(address, {
     method: 'POST',
