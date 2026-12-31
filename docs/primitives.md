@@ -14,7 +14,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | A number you can change | `NumberControl` | `apps/web/app/parts/NumberControl.tsx` |
 | Typing a number | `NumberPad` | `apps/web/app/parts/NumberPad.tsx` |
 | A box to type in | `Field` | |
-| Something that slides up from the bottom | `Sheet` | |
+| Something that slides up from the bottom | `Sheet` | `apps/web/app/parts/Sheet.tsx` |
 | Workouts and History | `Tabs` | |
 | Loading, empty or gone wrong | `ScreenState` | `apps/web/app/parts/ScreenState.tsx` |
 | Writing something on screen, like "3 sets of 5 to 8" | The functions in `words.ts` | `apps/web/app/words.ts` |

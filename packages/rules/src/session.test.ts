@@ -73,6 +73,13 @@ test('skipping moves on, and keeps the sets you’d done', () => {
   expect(skipped.exercises[0]?.logged).toHaveLength(1)
 })
 
+test('taking a set back from an exercise you skipped brings the exercise back', () => {
+  const done = logCurrent(start(), '18:05')
+  const skipped = skipExercise(done, done.exercises[0]?.id ?? '', moment('18:06').now)
+  const session = removeSet(skipped, lastLogged(skipped)?.set.id ?? '', moment('18:07').now)
+  expect(currentExercise(session)).toMatchObject({ exerciseId: 'bench-press', logged: [] })
+})
+
 test('finishing days later still ends at the last set', () => {
   const session = logCurrent(start(), '18:05')
   const finished = finishSession(session, moment('09:00', '2027-01-07').now)

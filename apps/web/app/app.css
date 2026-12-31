@@ -19,6 +19,7 @@
   --color-dim: light-dark(#4a5459, #a9b3b5); /* quieter text. Too faint to use on rest */
   --color-key: light-dark(#d3dcda, #35434a);
   --color-line: light-dark(#7b878b, #6b777b);
+  --color-backdrop: rgb(18 22 26 / 0.6); /* over the screen behind a sheet */
   --color-error: light-dark(#a81e12, #ff9c8a);
 
   /* The whole screen while you rest, and nothing else. It's the same amber in the dark. */
@@ -77,6 +78,7 @@
   }
 
   body {
+    position: relative; /* so what's behind an open sheet darkens the whole page, however long it is */
     font: 500 var(--text-body) / var(--text-body--line-height) var(--font-sans);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
