@@ -1,3 +1,4 @@
+import { relations } from 'drizzle-orm'
 import { boolean, customType, date, index, integer, numeric, pgTable, text, uuid } from 'drizzle-orm/pg-core'
 import { user } from './auth-schema.ts'
 
@@ -108,3 +109,22 @@ export const sets = pgTable(
   },
   (table) => [index().on(table.sessionExerciseId)],
 ).enableRLS()
+
+// What Drizzle needs to read a workout with everything in it. These don't change the tables.
+
+export const workoutRelations = relations(workouts, ({ many }) => ({ exercises: many(workoutExercises) }))
+
+export const workoutExerciseRelations = relations(workoutExercises, ({ one }) => ({
+  workout: one(workouts, { fields: [workoutExercises.workoutId], references: [workouts.id] }),
+}))
+
+export const trainedRelations = relations(sessions, ({ many }) => ({ exercises: many(sessionExercises) }))
+
+export const sessionExerciseRelations = relations(sessionExercises, ({ one, many }) => ({
+  session: one(sessions, { fields: [sessionExercises.sessionId], references: [sessions.id] }),
+  logged: many(sets),
+}))
+
+export const setRelations = relations(sets, ({ one }) => ({
+  exercise: one(sessionExercises, { fields: [sets.sessionExerciseId], references: [sessionExercises.id] }),
+}))
