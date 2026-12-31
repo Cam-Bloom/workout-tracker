@@ -28,7 +28,18 @@ The first line waits for you to paste the address and press enter. It doesn't sh
 
 The free plan sends 100 emails a day.
 
-## 3. Vercel
+## 3. Google, for "Continue with Google"
+
+You can leave this until later. The email code works without it.
+
+1. In Google Cloud, make a project, then fill in the consent screen. Choose External.
+2. Make an OAuth client. The type is Web application.
+3. Under "Authorised redirect URIs" add `https://<your live address>/api/auth/callback/google`.
+4. Copy the client ID and secret for the next step.
+
+While the consent screen says "Testing", only people you've listed can use it. Publish it before anyone else signs up.
+
+## 4. Vercel
 
 1. Import the repo and leave the settings as they are.
 2. In Settings, Environment Variables, add these. Use different values for Production and Preview.
@@ -39,6 +50,7 @@ The free plan sends 100 emails a day.
 | `BETTER_AUTH_SECRET` | Run `openssl rand -base64 32` and paste what it prints |
 | `RESEND_API_KEY` | From Resend |
 | `EMAIL_FROM` | Like `Workout tracker <codes@mail.yourdomain.com>` |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From Google. Production only, because Google won't send people back to a preview |
 | `APP_HOSTS` | Only if signing in says the address isn't allowed. Add that address, with no `https://` |
 
 3. Tick "Automatically expose System Environment Variables". The API uses them to know its own address.
