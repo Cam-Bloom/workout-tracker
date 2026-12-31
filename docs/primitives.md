@@ -6,7 +6,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | --- | --- | --- |
 | A colour, a size, a space or a corner | The tokens | `apps/web/app/app.css` |
 | The layout of a screen | `Screen` | `apps/web/app/parts/Screen.tsx` |
-| The big button at the bottom | `MainButton` | `apps/web/app/parts/buttons.tsx` |
+| The big button at the bottom | `MainButton`, or `MainLink` if it goes to another screen | `apps/web/app/parts/buttons.tsx` |
 | Any other button | `Button`, or `TextButton` if it's only words | `apps/web/app/parts/buttons.tsx` |
 | A row in a list | `Row` | `apps/web/app/parts/Row.tsx` |
 | A filter | `Chip` | |
@@ -15,7 +15,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | A box to type in | `Field` | |
 | Something that slides up from the bottom | `Sheet` | |
 | Workouts and History | `Tabs` | |
-| Loading, empty or gone wrong | `ScreenState` | |
+| Loading, empty or gone wrong | `ScreenState` | `apps/web/app/parts/ScreenState.tsx` |
 | What to aim for next | `nextTarget` in `packages/rules` | `packages/rules/src/nextTarget.ts` |
 | Saving or reading anything you made or logged | `saveSession`, `readSessions` and the rest. They use the phone, not the API | `apps/web/app/phone/storage.ts` |
 
