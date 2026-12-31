@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import { giveFile, trainingFile } from '../account/download'
+import { RestSettings } from '../account/RestSettings'
 import { signOut } from '../account/signIn'
 import { Button, MainLink, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { Sheet } from '../parts/Sheet'
-import { clearPhone, readAccount, readUnsent } from '../phone/storage'
+import { clearPhone, readAccount, readSettings, readUnsent } from '../phone/storage'
 import { Problem, useSave } from '../phone/useSave'
 import { sendWhatsNew } from '../sync/keepSending'
 import { useAccountState } from '../sync/state'
@@ -15,10 +16,11 @@ import type { Route } from './+types/account'
 export const meta = () => [{ title: 'Account' }]
 
 export async function clientLoader() {
-  return { account: await readAccount() }
+  const [account, settings] = await Promise.all([readAccount(), readSettings()])
+  return { account, settings }
 }
 
-export default function AccountPage({ loaderData: { account } }: Route.ComponentProps) {
+export default function AccountPage({ loaderData: { account, settings } }: Route.ComponentProps) {
   return (
     <Screen
       top={<TextLink to="/">Back</TextLink>}
@@ -29,6 +31,7 @@ export default function AccountPage({ loaderData: { account } }: Route.Component
         <Row title={account?.email ?? 'Not signed in'} detail={<WhereItIs signedIn={account !== undefined} />} />
         <Row title="Weights" right="kg" />
       </ul>
+      <RestSettings saved={settings} />
       <Download />
       {account && <SignOut />}
       {account && <TextLink to="/delete-account">Delete my account</TextLink>}

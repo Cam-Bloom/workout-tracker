@@ -13,6 +13,7 @@ type DoSetProps = {
   numbers: SetNumbers
   /** The set you did before this one, if there is one. */
   last: FixableSet | undefined
+  /** Empty if there's been no set yet, or you've turned the rest timer off. */
   restEndsAt: number | undefined
   onChange: (numbers: SetNumbers) => void
   onLog: () => void
@@ -42,7 +43,7 @@ export function DoSet({ next, numbers, last, restEndsAt, onChange, ...props }: D
 
   const shared = { ...props, next, numbers, onType: setOpened, onChange: change }
 
-  const rested = last !== undefined && secondsLeft === 0
+  const rested = restEndsAt !== undefined && secondsLeft === 0
 
   return (
     <>

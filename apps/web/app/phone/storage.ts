@@ -1,5 +1,5 @@
 import type { Moment } from '@workout/rules'
-import type { Session, Workout } from '@workout/shared'
+import type { Session, Settings, Workout } from '@workout/shared'
 import { clear, createStore, get, getMany, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
 import type { Account } from '../account/signIn'
 import { momentAfter } from './moment'
@@ -163,6 +163,22 @@ export function saveFromAccount({ workouts, sessions }: Training): Promise<boole
       return changed
     }),
   )
+}
+
+// The oldest time there is, so anything you choose is newer.
+const firstSettings: Settings = { restStartsItself: true, updatedAt: new Date(0).toISOString() }
+
+export async function readSettings(): Promise<Settings> {
+  const saved = await withStore((store) => get<Settings>('settings', store))
+  return { ...firstSettings, ...saved }
+}
+
+export async function changeSettings(changed: Partial<Omit<Settings, 'updatedAt'>>): Promise<Settings> {
+  const settings = await readSettings()
+  const { now } = momentAfter(settings.updatedAt)
+  const next = { ...settings, ...changed, updatedAt: now }
+  await withStore((store) => set('settings', next, store))
+  return next
 }
 
 export function saveAccount(account: Account): Promise<void> {
