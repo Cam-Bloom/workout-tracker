@@ -13,6 +13,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | A filter | `Chip` | `apps/web/app/parts/Chip.tsx` |
 | Something you can turn on or off | `SwitchRow` | `apps/web/app/parts/SwitchRow.tsx` |
 | A number you can change | `NumberControl` | `apps/web/app/parts/NumberControl.tsx` |
+| A few numbers you can change, in a list | `Stepper` | `apps/web/app/parts/Stepper.tsx` |
 | Typing a number | `NumberPad` | `apps/web/app/parts/NumberPad.tsx` |
 | A box to type in | `Field` | `apps/web/app/parts/Field.tsx` |
 | Picking an exercise from the whole list | `PickExercise` | `apps/web/app/exercises/PickExercise.tsx` |

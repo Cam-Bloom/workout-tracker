@@ -6,6 +6,7 @@ import { NumberControl } from '../parts/NumberControl'
 import { NumberPad } from '../parts/NumberPad'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
+import { Stepper } from '../parts/Stepper'
 import { SwitchRow } from '../parts/SwitchRow'
 
 export const meta = () => [{ title: 'Parts' }]
@@ -50,6 +51,10 @@ export default function Parts() {
         <ExampleWeight />
       </Section>
 
+      <Section title="A small one, for a list">
+        <ExampleSets />
+      </Section>
+
       <Section title="Finding things">
         <ExampleSearch />
       </Section>
@@ -92,6 +97,11 @@ function ExampleWeight() {
       />
     </>
   )
+}
+
+function ExampleSets() {
+  const [sets, setSets] = useState(3)
+  return <Stepper label="Sets" value={sets} step={1} min={1} max={10} onChange={setSets} />
 }
 
 function ExampleSearch() {

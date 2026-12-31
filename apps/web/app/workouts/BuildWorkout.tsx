@@ -12,6 +12,7 @@ import { rightNow } from '../phone/moment'
 import { changeWorkout, saveWorkouts } from '../phone/storage'
 import { useSave } from '../phone/useSave'
 import { setsAndReps } from '../words'
+import { LineSheet } from './LineSheet'
 
 type BuildWorkoutProps = {
   /** What's saved now, or an empty one if it's new. */
@@ -25,6 +26,8 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
   const [name, setName] = useState(workout.name)
   const [exercises, setExercises] = useState(workout.exercises)
   const [open, setOpen] = useState<'pick' | 'delete'>()
+  const [changing, setChanging] = useState<string>()
+  const line = exercises.find(({ id }) => id === changing)
   const { save, problem } = useSave()
   const navigate = useNavigate()
 
@@ -67,7 +70,13 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
       <Field label="Name, like Upper body" value={name} onChange={setName} maxLength={40} />
       <ul className="mt-6 mb-4 border-t-3">
         {exercises.map((line) => (
-          <Row key={line.id} title={getExercise(line.exerciseId).name} detail={setsAndReps(line)} />
+          <Row
+            key={line.id}
+            title={getExercise(line.exerciseId).name}
+            detail={setsAndReps(line)}
+            right="Change"
+            onClick={() => setChanging(line.id)}
+          />
         ))}
       </ul>
       <div className="flex flex-col gap-2">
@@ -75,6 +84,14 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
         {!isNew && <Button onClick={() => setOpen('delete')}>Delete this workout</Button>}
       </div>
 
+      {line && (
+        <LineSheet
+          line={line}
+          onChange={(changed) => setExercises(exercises.map((other) => (other === line ? changed : other)))}
+          onRemove={() => setExercises(exercises.filter((other) => other !== line))}
+          onClose={() => setChanging(undefined)}
+        />
+      )}
       <PickExercise
         many
         open={open === 'pick'}
