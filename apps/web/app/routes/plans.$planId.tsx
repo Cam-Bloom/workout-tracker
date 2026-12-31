@@ -1,6 +1,6 @@
 import { copyPlan, hasPlan } from '@workout/rules'
 import { getExercise, plans, type PlanWorkout } from '@workout/shared'
-import { data, useNavigate } from 'react-router'
+import { data, useLocation, useNavigate } from 'react-router'
 import { MainButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
@@ -20,6 +20,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
 
 export default function PlanPage({ loaderData: { plan, workouts } }: Route.ComponentProps) {
   const navigate = useNavigate()
+  const { search } = useLocation()
   const { save, problem } = useSave()
   const added = hasPlan(plan, workouts)
 
@@ -34,7 +35,7 @@ export default function PlanPage({ loaderData: { plan, workouts } }: Route.Compo
 
   return (
     <Screen
-      top={<TextLink to="/plans">Back</TextLink>}
+      top={<TextLink to={`/plans${search}`}>Back</TextLink>}
       problem={problem}
       action={
         <MainButton onClick={add} disabled={added}>
