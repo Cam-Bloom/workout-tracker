@@ -25,6 +25,7 @@ import type { Session, SessionExercise } from '@workout/shared'
 import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
+import { useLeaving } from '../exercises/useLeaving'
 import { TextButton } from '../parts/buttons'
 import { readItsWorkout, readSession, readSessions } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
@@ -58,6 +59,7 @@ function Doing({ session: saved, sessions, workout: savedWorkout }: Route.Compon
   const [extra, setExtra] = useState<ExtraSet>()
   const next = nextSet(session, sessions, extra)
   const last = fixable(lastLogged(session))
+  useLeaving({ listOpen: open === 'add', closeList: () => setOpen(undefined) })
 
   function fixable(logged: ReturnType<typeof lastLogged>): FixableSet | undefined {
     if (!logged) return undefined

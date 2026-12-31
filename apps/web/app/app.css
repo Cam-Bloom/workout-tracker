@@ -71,6 +71,7 @@
 
 @layer base {
   html {
+    overscroll-behavior-y: none; /* so pulling down too far doesn't reload the page */
     color-scheme: light dark;
     background: var(--color-ground);
     -webkit-tap-highlight-color: transparent;

@@ -18,8 +18,9 @@ export const meta = () => [{ title: 'Workouts' }]
 
 export async function clientLoader() {
   const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
-  const unfinished = unfinishedSession(sessions)
-  if (unfinished && stillTraining(unfinished, rightNow().now)) throw redirect(`/session/${unfinished.id}`)
+  const { now } = rightNow()
+  const unfinished = unfinishedSession(sessions, now)
+  if (unfinished && stillTraining(unfinished, now)) throw redirect(`/session/${unfinished.id}`)
 
   const inOrder = nextUpFirst(workouts, sessions)
   return {

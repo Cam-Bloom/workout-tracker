@@ -11,10 +11,11 @@ export function useStart() {
 
   const start = (workout: Startable) =>
     save(async () => {
+      const moment = rightNow()
       // The first screen knows what to do with it.
-      if (unfinishedSession(await readSessions())) return navigate('/')
+      if (unfinishedSession(await readSessions(), moment.now)) return navigate('/')
 
-      const session = startSession(workout, rightNow())
+      const session = startSession(workout, moment)
       await saveSession(session)
       void askToKeepData()
       await navigate(`/session/${session.id}`)

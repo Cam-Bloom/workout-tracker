@@ -1,8 +1,9 @@
 import { newLines, throwAway } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
 import { useRef, useState } from 'react'
-import { useBlocker, useNavigate } from 'react-router'
+import { useBeforeUnload, useNavigate } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
+import { useLeaving } from '../exercises/useLeaving'
 import { Button, MainButton, TextLink } from '../parts/buttons'
 import { Field } from '../parts/Field'
 import { Screen } from '../parts/Screen'
@@ -32,7 +33,15 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
 
   const changed = name !== workout.name || exercises !== workout.exercises
   const saved = useRef(false)
-  const leaving = useBlocker(() => changed && !saved.current)
+  const { asking, stay, leave } = useLeaving({
+    listOpen: open === 'pick',
+    closeList: () => setOpen(undefined),
+    unsaved: () => changed && !saved.current,
+  })
+  // For a reload. The browser asks in its own words.
+  useBeforeUnload((event) => {
+    if (changed) event.preventDefault()
+  })
 
   /** `replace` takes this page out of the way, so going back later doesn't bring you to it. */
   const saveAndGo = (work: () => Promise<unknown>, to: string) =>
@@ -96,9 +105,9 @@ export function BuildWorkout({ workout, isNew, sessions }: BuildWorkoutProps) {
         <p className="mb-2">What you’ve already done stays in your history.</p>
         <Button onClick={remove}>Delete it</Button>
       </Sheet>
-      <Sheet open={leaving.state === 'blocked'} onClose={() => leaving.reset?.()} title="Leave without saving?">
+      <Sheet open={asking} onClose={stay} title="Leave without saving?">
         <p className="mb-2">You’ll lose what you’ve changed.</p>
-        <Button onClick={() => leaving.proceed?.()}>Leave</Button>
+        <Button onClick={leave}>Leave</Button>
       </Sheet>
     </Screen>
   )

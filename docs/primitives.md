@@ -22,6 +22,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | Loading, empty or gone wrong | `ScreenState` | `apps/web/app/parts/ScreenState.tsx` |
 | Writing something on screen, like "3 sets of 5 to 8" | The functions in `words.ts` | `apps/web/app/words.ts` |
 | A button that saves something | `useSave`. It stops a double tap, and says if it didn't save | `apps/web/app/phone/useSave.ts` |
+| Going back from a page where you pick exercises | `useLeaving`. It closes the list first, and can ask before you lose something | `apps/web/app/exercises/useLeaving.ts` |
 | The time now, and new IDs | `rightNow` | `apps/web/app/phone/moment.ts` |
 | What to aim for next | `nextTarget` in `packages/rules` | `packages/rules/src/nextTarget.ts` |
 | Saving or reading anything you made or logged | `saveSession`, `readSessions` and the rest. They use the phone, not the API. To change a workout you're doing, use `useSession` | `apps/web/app/phone/storage.ts` |
