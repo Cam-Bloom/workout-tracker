@@ -1,3 +1,4 @@
+import type { LastTime, Target } from '@workout/rules'
 import { getExercise, type Exercise, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
 
 // How things are written on screen, so they're the same everywhere.
@@ -51,4 +52,49 @@ export function shortDay(time: string): string {
 
 export function lastDoneInWords(time: string | null): string {
   return time === null ? 'Not done yet' : `Last done ${shortDay(time)}`
+}
+
+/** Like "Today: 60 kg for 8, all three sets", or "Today: 60 kg for 8, 8 and 7". */
+export function targetInWords(exercise: Exercise, { min, max }: Pick<Range, 'min' | 'max'>, target: Target): string {
+  if (exercise.load === 'weight' && target.kg === null) {
+    return `First time. Pick a weight you can do for ${min === max ? min : `${min} to ${max}`}${unit(exercise)}`
+  }
+  const hasWeight = exercise.load === 'weight' || (exercise.load === 'added' && target.kg !== 0)
+  const weight = hasWeight ? `${weightInWords(exercise, target.kg)} for ` : ''
+  return `Today: ${weight}${amountsInWords(exercise, target.amounts)}`
+}
+
+/** Like "Last time you got 8, 8 and 7". It says the weights too, unless they were all the same as today's. */
+export function lastTimeInWords(exercise: Exercise, lastTime: LastTime, todayKg: number | null): string {
+  const done = lastTime.filter((set) => set !== null)
+  if (done.length === 0) return ''
+
+  const amountsAt = (kg: number | null) =>
+    listInWords(done.filter((set) => set.kg === kg).map((set) => set.amount)) + unit(exercise)
+  const weights = [...new Set(done.map((set) => set.kg))]
+  if (weights.length === 1 && weights[0] === todayKg) return `Last time you got ${amountsAt(todayKg)}`
+
+  const atEachWeight = weights.map(
+    (kg) => `${amountsAt(kg)} ${kg ? `at ${weightInWords(exercise, kg)}` : 'with no extra weight'}`,
+  )
+  return `Last time you got ${atEachWeight.join(', ')}`
+}
+
+function amountsInWords(exercise: Exercise, amounts: number[]): string {
+  const allSame = new Set(amounts).size === 1
+  if (!allSame) return `${listInWords(amounts)}${unit(exercise)}`
+  return `${amounts[0]}${unit(exercise)}${everySet[amounts.length] ?? `, all ${amounts.length} sets`}`
+}
+
+/** A number by itself always means reps. */
+function unit(exercise: Exercise): string {
+  return exercise.measure === 'seconds' ? ' seconds' : ''
+}
+
+const everySet: Record<number, string> = { 1: '', 2: ', both sets', 3: ', all three sets', 4: ', all four sets' }
+
+/** Like "8, 8 and 7". */
+export function listInWords(items: (string | number)[]): string {
+  const last = items.at(-1) ?? ''
+  return items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${last}` : `${last}`
 }
