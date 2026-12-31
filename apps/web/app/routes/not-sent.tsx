@@ -24,8 +24,9 @@ export default function NotSent({ loaderData: { unsent } }: Route.ComponentProps
     save(async () => {
       await sendWhatsNew()
       await revalidate()
-      if (accountState() === 'signed out') throw new Problem('You’ve been signed out. Go back, and sign in again.')
-      if (accountState() === 'waiting') throw new Problem('It’s not going through. Try again when you’ve got more signal.')
+      const { signedOut, waiting } = accountState()
+      if (signedOut) throw new Problem('You’ve been signed out. Go back, and sign in again.')
+      if (waiting) throw new Problem('It’s not going through. Try again when you’ve got more signal.')
     })
 
   if (unsent.length === 0) {

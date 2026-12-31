@@ -1,23 +1,20 @@
 import { useSyncExternalStore } from 'react'
 
-/**
- * How your account's doing.
- * - `fine`: it has everything, or it's still being sent
- * - `waiting`: something couldn't be sent, so it's only on your phone
- * - `signed out`: it doesn't know who you are any more, and nothing goes until you sign in again
- */
-export type AccountState = 'fine' | 'waiting' | 'signed out'
+/** What's going on between your phone and your account. They're separate, so one can't undo another. */
+export type AccountState = {
+  /** The API doesn't know who you are any more, so nothing goes until you sign in again. Set each time it answers. */
+  signedOut: boolean
+  /** Something couldn't be sent, so it's only on your phone. Set each time we've tried to send. */
+  waiting: boolean
+}
 
-/** The API said it doesn't know who you are. */
-export class SignedOut extends Error {}
-
-let state: AccountState = 'fine'
+let state: AccountState = { signedOut: false, waiting: false }
 const listeners = new Set<() => void>()
 
 export const accountState = () => state
 
-export function setAccountState(now: AccountState) {
-  state = now
+export function setAccountState(changed: Partial<AccountState>) {
+  state = { ...state, ...changed }
   listeners.forEach((tell) => tell())
 }
 
