@@ -1,0 +1,88 @@
+import type { Session } from '@workout/shared'
+import { expect, test } from 'vitest'
+import { currentExercise, finishSession, fixSet, lastLogged, logSet, removeSet, skipExercise, startSession } from './session.ts'
+import { moment, upperBody } from './testData.ts'
+
+const sixtyForEight = { kg: 60, amount: 8 }
+const start = () => startSession(upperBody, moment('18:00'))
+
+function logCurrent(session: Session, time: string, done = sixtyForEight): Session {
+  const exercise = currentExercise(session)
+  if (!exercise) throw new Error('Nothing left to log')
+  return logSet(session, exercise.id, { target: sixtyForEight, done }, moment(time))
+}
+
+test('starting copies the workout, so changing it later doesn’t change this', () => {
+  const session = start()
+  expect(session).toMatchObject({ workoutId: 'upper-body', name: 'Upper body', finishedAt: null, plannedFor: null })
+  expect(session.exercises[0]).toMatchObject({ exerciseId: 'bench-press', sets: 2, min: 5, max: 8, logged: [] })
+  expect(session.exercises[0]?.id).not.toBe('line-1')
+})
+
+test('goes through every set of an exercise, then on to the next, then it’s done', () => {
+  let session = start()
+  const order: (string | undefined)[] = []
+  for (const time of ['18:05', '18:08', '18:12']) {
+    order.push(currentExercise(session)?.exerciseId)
+    session = logCurrent(session, time)
+  }
+  expect(order).toEqual(['bench-press', 'bench-press', 'plank'])
+  expect(currentExercise(session)).toBeUndefined()
+})
+
+test('saves the target next to what you did', () => {
+  const session = logCurrent(start(), '18:05', { kg: 62.5, amount: 6 })
+  expect(lastLogged(session)?.set).toMatchObject({ position: 0, targetKg: 60, targetReps: 8, kg: 62.5, reps: 6, seconds: null })
+})
+
+test('saves seconds as seconds, not reps', () => {
+  let session = start()
+  const plank = session.exercises[1]
+  if (!plank) throw new Error('No plank')
+  session = logSet(session, plank.id, { target: { kg: null, amount: 30 }, done: { kg: null, amount: 35 } }, moment('18:05'))
+  expect(lastLogged(session)?.set).toMatchObject({ targetSeconds: 30, seconds: 35, reps: null, targetReps: null })
+})
+
+test('fixing a set changes what you did, not the target or the time', () => {
+  const session = logCurrent(start(), '18:05')
+  const set = lastLogged(session)?.set
+  if (!set) throw new Error('No set')
+  const fixed = fixSet(session, set.id, { kg: 60, amount: 6 }, moment('18:06').now)
+  expect(lastLogged(fixed)?.set).toEqual({ ...set, reps: 6 })
+  expect(fixed.updatedAt).toBe(moment('18:06').now)
+})
+
+test('taking a set back puts you on that set again', () => {
+  const session = logCurrent(logCurrent(start(), '18:05'), '18:08')
+  const undone = removeSet(session, lastLogged(session)?.set.id ?? '', moment('18:09').now)
+  expect(currentExercise(undone)?.exerciseId).toBe('bench-press')
+  expect(undone.exercises[0]?.logged).toHaveLength(1)
+})
+
+test('logging after you take out an earlier set fills its place', () => {
+  const session = logCurrent(logCurrent(start(), '18:05'), '18:08')
+  const withoutFirst = removeSet(session, session.exercises[0]?.logged[0]?.id ?? '', moment('18:09').now)
+  const again = logCurrent(withoutFirst, '18:10')
+  expect(again.exercises[0]?.logged.map((set) => set.position).sort()).toEqual([0, 1])
+})
+
+test('skipping moves on, and keeps the sets you’d done', () => {
+  const session = logCurrent(start(), '18:05')
+  const skipped = skipExercise(session, session.exercises[0]?.id ?? '', moment('18:06').now)
+  expect(currentExercise(skipped)?.exerciseId).toBe('plank')
+  expect(skipped.exercises[0]?.logged).toHaveLength(1)
+})
+
+test('finishing days later still ends at the last set', () => {
+  const session = logCurrent(start(), '18:05')
+  const finished = finishSession(session, moment('09:00', '2027-01-07').now)
+  expect(finished.finishedAt).toBe(moment('18:05').now)
+})
+
+test('nothing changes the session it was given', () => {
+  const session = start()
+  const before = structuredClone(session)
+  logCurrent(session, '18:05')
+  skipExercise(session, session.exercises[0]?.id ?? '', moment('18:05').now)
+  expect(session).toEqual(before)
+})
