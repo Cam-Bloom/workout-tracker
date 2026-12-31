@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
+import { CodeField } from '../account/CodeField'
 import { askForCode, signInWith } from '../account/signIn'
 import { TextButton, TextLink } from '../parts/buttons'
-import { Field } from '../parts/Field'
 import { Screen } from '../parts/Screen'
 import { useSave } from '../phone/useSave'
 import { startUsing } from '../sync/sync'
@@ -23,8 +23,7 @@ function TypeCode({ email }: { email: string }) {
   const [status, setStatus] = useState<string>()
 
   /** There's no button. It signs you in when the last number's in. */
-  function type(typed: string) {
-    const numbers = typed.replace(/\D/g, '').slice(0, 6)
+  function type(numbers: string) {
     setCode(numbers)
     if (numbers.length < 6) return
     void save(async () => {
@@ -48,7 +47,7 @@ function TypeCode({ email }: { email: string }) {
     <Screen top={<TextLink to="/sign-in">Back</TextLink>}>
       <h1 className="font-display text-hero-long font-extrabold">Type the code</h1>
       <p className="mt-4 mb-6 text-heading">We sent six numbers to {email}. They work for 5&nbsp;minutes.</p>
-      <Field label="Six numbers" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={type} autoFocus />
+      <CodeField value={code} onChange={type} />
       <p role="alert" className="mt-2 font-bold text-error">
         {problem}
       </p>
