@@ -6,6 +6,8 @@
     "strict": true,
     // Reading an item from a list gives "maybe undefined", so a missing one can't crash the app.
     "noUncheckedIndexedAccess": true,
+    // Imports end in .ts, so Node can run the shared packages without building them.
+    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "resolveJsonModule": true,
     "skipLibCheck": true,
