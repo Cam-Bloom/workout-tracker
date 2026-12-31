@@ -6,9 +6,11 @@ export type AccountState = {
   signedOut: boolean
   /** Something couldn't be sent, so it's only on your phone. Set each time we've tried to send. */
   waiting: boolean
+  /** We've never managed to see what's in your account, so there might be more than what's on this phone. */
+  couldntGet: boolean
 }
 
-let state: AccountState = { signedOut: false, waiting: false }
+let state: AccountState = { signedOut: false, waiting: false, couldntGet: false }
 const listeners = new Set<() => void>()
 
 export const accountState = () => state
