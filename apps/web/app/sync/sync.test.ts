@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   afterEverySave,
   changeSession,
+  markSent,
   readAccount,
   readSession,
   readUnsent,
@@ -164,10 +165,6 @@ test('knows when something’s only on the phone', async () => {
   await sendWhatsNew()
   expect(accountState()).toBe('waiting')
 
-  pretendAccount(undefined, { monday: 401 })
-  await sendWhatsNew()
-  expect(accountState()).toBe('signed out')
-
   pretendAccount()
   await sendWhatsNew()
   expect(accountState()).toBe('fine')
@@ -179,4 +176,20 @@ test('someone else can’t sign in on a phone with your training on it', async (
   await startUsing({ id: 'me', email: 'me@example.com' })
   await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('me@example.com')
   expect((await readAccount())?.id).toBe('me')
+})
+
+test('says you’re signed out until you sign in again, even if there’s nothing to send', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  await saveSession(session)
+  pretendAccount(undefined, { monday: 401 })
+  await sendWhatsNew()
+  expect(accountState()).toBe('signed out')
+
+  await markSent(session)
+  await sendWhatsNew()
+  expect(accountState()).toBe('signed out')
+
+  pretendAccount()
+  await startUsing({ id: 'me', email: 'me@example.com' })
+  expect(accountState()).toBe('fine')
 })
