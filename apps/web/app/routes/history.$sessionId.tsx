@@ -6,6 +6,7 @@ import { Screen } from '../parts/Screen'
 import { Sheet } from '../parts/Sheet'
 import { changeSession, readSession } from '../phone/storage'
 import { useSave } from '../phone/useSave'
+import { useFinishedSession } from '../session/useSession'
 import { useStart } from '../session/useStart'
 import { WhatYouDid } from '../session/WhatYouDid'
 import { sessionInWords } from '../words'
@@ -19,7 +20,8 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   return { session }
 }
 
-export default function PastWorkout({ loaderData: { session } }: Route.ComponentProps) {
+export default function PastWorkout({ loaderData }: Route.ComponentProps) {
+  const { session, change, problem } = useFinishedSession(loaderData.session)
   const navigate = useNavigate()
   const { start, problem: startProblem } = useStart()
   const { save, problem: deleteProblem } = useSave()
@@ -36,12 +38,12 @@ export default function PastWorkout({ loaderData: { session } }: Route.Component
   return (
     <Screen
       top={<TextLink to="/history">Back</TextLink>}
-      problem={startProblem ?? deleteProblem}
+      problem={startProblem ?? deleteProblem ?? problem}
       action={<MainButton onClick={() => start(sameAgain(session))}>Do this one again</MainButton>}
     >
       <h1 className="font-display text-title font-extrabold">{session.name}</h1>
       <p className="text-dim">{sessionInWords(session)}</p>
-      <WhatYouDid session={session} />
+      <WhatYouDid session={session} change={change} problem={problem} />
       <div className="mt-4">
         <Button onClick={() => setAsking(true)}>Delete this workout</Button>
       </div>

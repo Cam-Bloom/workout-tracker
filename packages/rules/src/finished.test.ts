@@ -2,7 +2,7 @@ import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
 import { goingUp, loggedSets, sessionMinutes } from './finished.ts'
 import { nextSet } from './nextSet.ts'
-import { finishSession, logSet, startSession } from './session.ts'
+import { finishSession, fixSet, logSet, startSession } from './session.ts'
 import { moment, upperBody } from './testData.ts'
 
 /** Bench press for these reps from 18:05, then a plank. */
@@ -39,4 +39,15 @@ test('says what goes up next time', () => {
 
 test('says nothing about an exercise you skipped', () => {
   expect(goingUp(finishSession(startSession(upperBody, moment('18:00')), moment('18:30').now))).toEqual([])
+})
+
+test('fixing a number after the workout changes what you aim for next', () => {
+  const session = finished([8, 8])
+  expect(nextSet(startSession(upperBody, moment('18:00', '2027-01-06')), [session])?.target).toEqual({ kg: 62.5, amounts: [5, 5] })
+
+  const wrong = loggedSets(session)[1]
+  if (!wrong) throw new Error('No second set')
+  const fixed = fixSet(session, wrong.id, { kg: 60, amount: 6 }, moment('22:00').now)
+  expect(goingUp(fixed)).toEqual([])
+  expect(nextSet(startSession(upperBody, moment('18:00', '2027-01-06')), [fixed])?.target).toEqual({ kg: 60, amounts: [8, 7] })
 })

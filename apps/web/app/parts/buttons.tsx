@@ -50,7 +50,7 @@ export function Button(props: ButtonProps) {
   )
 }
 
-const words = 'flex min-h-touch min-w-touch items-center font-bold underline'
+const words = 'flex min-h-touch min-w-touch shrink-0 items-center font-bold underline'
 
 /** A quiet one that's only words, like Undo. It's still big enough to tap. */
 export function TextButton(props: ButtonProps) {
