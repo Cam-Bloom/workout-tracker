@@ -69,5 +69,7 @@ export type LoggedSet = {
 export type Settings = {
   /** Off means it goes straight to the next set. */
   restStartsItself: boolean
+  /** Beeps when your rest's over. */
+  restSound: boolean
   updatedAt: string
 }

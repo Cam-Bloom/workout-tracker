@@ -166,7 +166,7 @@ export function saveFromAccount({ workouts, sessions }: Training): Promise<boole
 }
 
 // The oldest time there is, so anything you choose is newer.
-const firstSettings: Settings = { restStartsItself: true, updatedAt: new Date(0).toISOString() }
+const firstSettings: Settings = { restStartsItself: true, restSound: true, updatedAt: new Date(0).toISOString() }
 
 export async function readSettings(): Promise<Settings> {
   const saved = await withStore((store) => get<Settings>('settings', store))

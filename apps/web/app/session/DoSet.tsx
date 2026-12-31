@@ -1,6 +1,7 @@
 import type { NextSet, SetNumbers } from '@workout/rules'
 import { getExercise } from '@workout/shared'
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { beepAt } from './beep'
 import type { FixableSet } from './LastSet'
 import { LogSet } from './LogSet'
 import { Resting } from './Resting'
@@ -15,6 +16,7 @@ type DoSetProps = {
   last: FixableSet | undefined
   /** Empty if there's been no set yet, or you've turned the rest timer off. */
   restEndsAt: number | undefined
+  restSound: boolean
   onChange: (numbers: SetNumbers) => void
   onLog: () => void
   problem: string | undefined
@@ -24,12 +26,16 @@ type DoSetProps = {
  * The set to do now: resting first, then logging it. Give it a key for each set, so the next one starts fresh.
  * The number pads are here, not in those screens, so they stay open if your rest ends while you're typing.
  */
-export function DoSet({ next, numbers, last, restEndsAt, onChange, ...props }: DoSetProps) {
+export function DoSet({ next, numbers, last, restEndsAt, restSound, onChange, ...props }: DoSetProps) {
   const exercise = getExercise(next.exercise.exerciseId)
   // Never more than the whole rest, in case your phone's clock has gone back since you logged it.
   const secondsLeft = Math.min(useSecondsLeft(restEndsAt), last?.exercise.restSeconds ?? 0)
   const [movedOn, setMovedOn] = useState(false)
   const resting = secondsLeft > 0 && !movedOn
+
+  useEffect(() => {
+    if (restSound && restEndsAt !== undefined && restEndsAt > Date.now()) return beepAt(restEndsAt)
+  }, [restSound, restEndsAt])
 
   const [opened, setOpened] = useState<Typing>()
   // The first time you do an exercise it asks for a weight by itself, once you're not resting.
