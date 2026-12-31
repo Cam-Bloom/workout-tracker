@@ -43,7 +43,12 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
 
   if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
 
-  const top = <OnlineLine signedIn={signedIn} />
+  const top = (
+    <>
+      <OnlineLine signedIn={signedIn} />
+      <div className="ml-auto">{!firstTime && <TextLink to="/account">Account</TextLink>}</div>
+    </>
+  )
 
   if (!next) {
     return (
