@@ -25,15 +25,20 @@ export async function startUsing(account: Account): Promise<void> {
 // With one bar of signal it can wait for ever, so it gives up and tries again later.
 const LONGEST_WAIT = 20_000
 
-async function askApi(address: string, options?: RequestInit): Promise<Response> {
-  const response = await fetch(address, { ...options, signal: AbortSignal.timeout(LONGEST_WAIT) })
+async function askApi(address: string, account: Account | undefined, options?: RequestInit): Promise<Response> {
+  const response = await fetch(address, {
+    ...options,
+    // The cookie could be someone else's, if they signed in here by mistake. The API says no if it isn't this one's.
+    headers: { 'content-type': 'application/json', 'x-account': account?.id ?? '' },
+    signal: AbortSignal.timeout(LONGEST_WAIT),
+  })
   if (response.status === 401) throw new SignedOut('You’ve been signed out')
   return response
 }
 
 /** Puts what's in your account on the phone. If the phone has something newer, it keeps that. Says if anything's new. */
 export async function getTraining(): Promise<boolean> {
-  const response = await askApi('/api/training')
+  const response = await askApi('/api/training', await readAccount())
   if (!response.ok) throw new Error(`Couldn't get your training: ${response.status}`)
   const training: Training = await response.json()
   return saveFromAccount(training)
@@ -41,11 +46,14 @@ export async function getTraining(): Promise<boolean> {
 
 /** Sends everything that's new or changed since it was last sent. */
 export async function sendTraining(): Promise<void> {
+  // This has to come before the list, so everything in the list is this person's.
+  const account = await readAccount()
   for (const unsent of await readUnsent()) {
+    // Someone else could've signed in while the last one was sending. The rest isn't theirs.
+    if ((await readAccount())?.id !== account?.id) return
     const { address, id, record } = unsent
-    const response = await askApi(address, {
+    const response = await askApi(address, account, {
       method: 'PUT',
-      headers: { 'content-type': 'application/json' },
       body: JSON.stringify(record),
     })
     if (response.ok) await markSent(unsent)

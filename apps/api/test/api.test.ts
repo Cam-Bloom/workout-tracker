@@ -52,6 +52,15 @@ test('you can’t choose whose it is', async () => {
   expect((await read(them)).sessions).toEqual([])
 })
 
+test('says no if the phone’s using a different account from the one that’s signed in', async () => {
+  const [{ userId: theirId }] = (await (await api.request('/auth/list-sessions', { cookie: them })).json()) as [{ userId: string }]
+  const before = await read()
+  expect((await api.request('/training', { cookie: me, account: theirId })).status).toBe(401)
+  const request = { method: 'PUT', body: makeSession(), cookie: me, account: theirId }
+  expect((await api.request('/sessions', request)).status).toBe(401)
+  expect(await read()).toEqual(before)
+})
+
 test('says no to things that don’t make sense', async () => {
   expect(await put('/sessions', {})).toBe(400)
   expect(await put('/sessions', makeSession({ startedAt: 'yesterday' }))).toBe(400)

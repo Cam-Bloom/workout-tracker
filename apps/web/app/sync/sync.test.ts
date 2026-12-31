@@ -5,6 +5,7 @@ import {
   afterEverySave,
   changeSession,
   changeSettings,
+  clearPhone,
   markSent,
   readAccount,
   readSession,
@@ -210,4 +211,33 @@ test('settings go to your account once you’ve changed them, and come back on a
   pretendAccount({ workouts: [], sessions: [], settings: newer })
   expect(await getTraining()).toBe(true)
   expect(await readSettings()).toEqual(newer)
+})
+
+test('says which account the phone’s using, so nothing goes to someone else’s', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  await saveSession(session)
+  const said: unknown[] = []
+  vi.stubGlobal('fetch', async (_address: string, options: RequestInit) => {
+    said.push(new Headers(options.headers).get('x-account'))
+    return Response.json({ workouts: [], sessions: [], settings: null })
+  })
+  await getTraining()
+  await sendTraining()
+  expect(said).toEqual(['me', 'me'])
+})
+
+test('stops sending if someone else signs in halfway, so they don’t get the rest', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  await saveSession(session)
+  await saveSession({ ...session, id: 'tuesday' })
+  const sentTo: unknown[] = []
+  vi.stubGlobal('fetch', async (_address: string, options: RequestInit) => {
+    sentTo.push(new Headers(options.headers).get('x-account'))
+    // You sign out and someone else signs in, while this one's still waiting for an answer.
+    await clearPhone()
+    await saveAccount({ id: 'someone-else', email: 'else@example.com' })
+    return Response.json({})
+  })
+  await sendTraining()
+  expect(sentTo).toEqual(['me'])
 })
