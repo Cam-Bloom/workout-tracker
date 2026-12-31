@@ -21,3 +21,23 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+
+  # Separate, because it needs browsers and takes longer. Run it yourself with `pnpm test:browser`.
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web exec playwright install --with-deps chromium webkit
+      - run: pnpm test:browser
+      # Has pictures and a recording of anything that went wrong.
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-tests
+          path: apps/web/test-results

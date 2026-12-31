@@ -13,6 +13,7 @@
     "typecheck": "pnpm --recursive --if-present typecheck",
     "lint": "eslint .",
     "test": "pnpm --recursive --if-present test",
+    "test:browser": "pnpm --filter web test:browser",
     "build": "pnpm --recursive --if-present build"
   },
   "devDependencies": {
