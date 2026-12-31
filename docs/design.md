@@ -25,9 +25,9 @@ The light and the glass get their own issue, after logging works. Until then `Pa
 
 ## What you can change
 
-Go ahead with layout, spacing, empty screens, small animations and anything that isn't drawn. Look at how other apps do a screen with Mobbin first. Take ideas, not designs.
+Anything about how it looks. The Figma file and the screens above are a rough guide, so if research or Mobbin points to something better, build that, even if the colours, the type, the glass or the whole design system changes. Look at how other apps do a screen with Mobbin first. Take ideas, not designs.
 
-Ask first, with a before and after, for the colours, the type, the glass and how logging a set works.
+Put a before and after in the pull request, and say why it's better. What the app does stays as it is in `mvp.md`: one tap to log a set you hit, and nothing you logged goes missing.
 
 ## Not tested yet
 

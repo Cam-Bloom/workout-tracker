@@ -32,7 +32,7 @@ I read every line that goes in, because I'm going to build on this for a long ti
 - `packages/rules` has no React, network or database code in it. The iPhone app will use it later.
 - API routes stay thin: check the input with Zod, call a function, send the answer back.
 - Colours, spacing, radius and type come from the tokens. No raw values in components.
-- You can change layout, spacing, empty screens and small animations freely. Ask first, with a before and after, if you want to change the colours, the type, the glass or how logging a set works.
+- The wireframes and the look are a starting point. If research or Mobbin points to something better, change it, even if that changes the whole design system. Show a before and after in the pull request, and say why. What the app does stays as it is in `docs/mvp.md`.
 - Pull request titles use Conventional Commits (`feat:`, `fix:`, `chore:`), because they decide the version number. See `docs/versions.md`.
 - This repo is public. No keys, no real people's data and no private notes.
 
