@@ -26,7 +26,7 @@ The first line waits for you to paste the address and press enter. It doesn't sh
 1. Add a domain you own, like `mail.yourdomain.com`, and the DNS records it gives you. Without one it only sends to your own address.
 2. Make an API key that can only send.
 
-The free plan sends 100 emails a day.
+The free plan sends 100 emails a day. After 10 codes, an internet address has to wait an hour from the last one, so it's hard for one person to use them all up. Someone with lots of addresses still could. If that happens, Vercel's Firewall can block them.
 
 ## 3. Google, for "Continue with Google"
 
