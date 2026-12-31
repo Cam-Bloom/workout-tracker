@@ -1,4 +1,4 @@
-import { beforeAll, expect, test } from 'vitest'
+import { beforeAll, expect, test, vi } from 'vitest'
 import { verification } from '../src/db/schema.ts'
 import { startApi } from './testApi.ts'
 
@@ -21,6 +21,19 @@ test('keeps you signed in for 90 days, with a cookie other code on the page canâ
   expect(cookie).toContain('Max-Age=7776000')
   expect(cookie).toContain('HttpOnly')
   expect(cookie).toContain('SameSite=Lax')
+})
+
+test('the 90 days start again when you use the app', async () => {
+  const cookie = await api.signIn('robin@example.com')
+  expect((await api.request('/training', { cookie })).headers.getSetCookie()).toEqual([])
+
+  vi.useFakeTimers({ now: Date.now() + 40 * 24 * 60 * 60 * 1000, toFake: ['Date'] })
+  try {
+    const later = await api.request('/training', { cookie })
+    expect(later.headers.getSetCookie().join()).toContain('Max-Age=7776000')
+  } finally {
+    vi.useRealTimers()
+  }
 })
 
 test('a code only works once', async () => {
