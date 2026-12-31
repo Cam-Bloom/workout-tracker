@@ -13,5 +13,8 @@ export default defineConfig({
     { name: 'android', use: devices['Pixel 7'] },
   ],
   // Tests the built app, because the part that works with no signal only exists there.
-  webServer: { command: 'pnpm build && pnpm preview', url: address, reuseExistingServer: false },
+  webServer: [
+    { command: 'pnpm build && pnpm preview', url: address, reuseExistingServer: false },
+    { command: 'pnpm --filter api for-browser-tests', url: 'http://localhost:3002/api/code-for/nobody', reuseExistingServer: false },
+  ],
 })

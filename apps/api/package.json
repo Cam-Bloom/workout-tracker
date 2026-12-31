@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "node --watch src/dev.ts",
+    "for-browser-tests": "node test/server.ts",
     "typecheck": "tsc",
     "test": "vitest run",
     "db:sign-in-tables": "auth generate --config ./src/auth/tables.ts --adapter drizzle --dialect pg --output ./src/db/auth-schema.ts --yes",

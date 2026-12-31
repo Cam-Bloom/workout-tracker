@@ -26,7 +26,7 @@ That runs the app and the API. The API has its own small database, so you don't 
 | Web app | The screens. Each file in `app/routes` is a page | `apps/web/app/root.tsx` |
 | Rules | What to aim for next, and what happens to a workout as you log it. There are no screens and no saving in it | `packages/rules/src/session.ts` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
-| Browser tests | Tap through a workout with no signal, two tabs and double taps | `apps/web/browser-tests/workout.spec.ts` |
+| Browser tests | Tap through a workout with no signal, two tabs and double taps, with the real API | `apps/web/browser-tests/workout.spec.ts` |
 | Version numbers | Worked out from pull request titles by release-please | `release-please-config.json`, then `docs/versions.md` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Building a workout | Making your own, and changing one you've got | `apps/web/app/workouts/BuildWorkout.tsx` |
