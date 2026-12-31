@@ -23,6 +23,8 @@ Better Auth makes its own tables for people and sign-ins. These are ours.
 - `kg` is a decimal with two places, never a float.
 - Two things are saved now for planning the week later: the target next to what you did, and `plannedFor`.
 
+The tables are written in `apps/api/src/db/schema.ts`. After you change it, run `pnpm --filter api db:generate`, which writes the SQL to `apps/api/drizzle`. Never change a file in there that's already been used on the live database.
+
 ## Rules
 
 - **IDs are made on the phone** for workouts, sessions, session exercises and sets. The API saves them with "insert, or update if it's there", so sending something twice is safe.
