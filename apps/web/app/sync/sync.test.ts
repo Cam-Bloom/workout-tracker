@@ -174,7 +174,7 @@ test('someone else can’t sign in on a phone with your training on it', async (
   await saveSession(session)
   pretendAccount()
   await startUsing({ id: 'me', email: 'me@example.com' })
-  await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('me@example.com')
+  await expect(startUsing({ id: 'them', email: 'them@example.com' })).rejects.toThrow('sign out')
   expect((await readAccount())?.id).toBe('me')
 })
 

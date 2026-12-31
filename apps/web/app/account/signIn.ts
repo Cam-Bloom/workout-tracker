@@ -42,6 +42,12 @@ export async function signOut(): Promise<void> {
   await post('/api/auth/sign-out', {})
 }
 
+/** Deletes you and everything in your account. The API only does it if you signed in just before. */
+export async function deleteAccount(): Promise<void> {
+  const response = await post('/api/auth/delete-user', {})
+  if (!response.ok) throw new Problem('That didn’t work, and your account’s still there. Send a new code and try again.')
+}
+
 async function post(address: string, body: object): Promise<Response> {
   const response = await fetch(address, {
     method: 'POST',

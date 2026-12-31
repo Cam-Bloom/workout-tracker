@@ -34,7 +34,7 @@ That runs the app and the API. The API has its own small database, so you don't 
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Looking back | Finished workouts, by week | `apps/web/app/routes/history._index.tsx` |
 | Signing in | Asks for your email, then the code | `apps/web/app/account/signIn.ts` |
-| Your account | Who's signed in, signing out, and your training as a file | `apps/web/app/routes/account.tsx` |
+| Your account | Who's signed in, signing out, your training as a file, and deleting it all | `apps/web/app/routes/account.tsx` |
 | Your phone and your account | Sends what's new on the phone, gets what's in your account, and keeps the newest of each | `apps/web/app/sync/sync.ts`, then `keepSending.ts` |
 | API | Signs you in with a code by email, and keeps your training in your account | `apps/api/src/api.ts` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |

@@ -18,7 +18,8 @@ export type AuthSettings = {
   google?: { clientId: string; clientSecret: string } | undefined
 }
 
-const DAY = 24 * 60 * 60
+const MINUTE = 60
+const DAY = 24 * 60 * MINUTE
 
 export function createAuth(db: Database, { hosts, secret, sendCode, online = false, google }: AuthSettings) {
   return betterAuth({
@@ -27,13 +28,16 @@ export function createAuth(db: Database, { hosts, secret, sendCode, online = fal
     database: drizzleAdapter(db, { provider: 'pg', schema, transaction: true }),
     baseURL: { allowedHosts: hosts, protocol: online ? 'https' : 'http' },
     // Long enough that a few weeks off doesn't sign you out. It starts again each time you use the app.
-    session: { expiresIn: 90 * DAY },
+    // You can only delete your account in the first 10 minutes, so the app asks for a new code before it does.
+    session: { expiresIn: 90 * DAY, freshAge: 10 * MINUTE },
+    // The database deletes your training with you.
+    user: { deleteUser: { enabled: true } },
     // Better Auth turns this check off in tests unless you ask for it.
     advanced: { disableOriginCheck: false },
     socialProviders: google ? { google } : {},
     plugins: [
       emailOTP({
-        expiresIn: 5 * 60,
+        expiresIn: 5 * MINUTE,
         allowedAttempts: 3,
         storeOTP: 'hashed',
         sendVerificationOTP: ({ email, otp }) => sendCode(email, otp),
