@@ -5,7 +5,7 @@ import { openPglite } from '../src/db/pglite.ts'
 type Options = { method?: string; body?: unknown; cookie?: string; account?: string; from?: string }
 
 /** The whole API with an empty database, and the codes it would have emailed. */
-export async function startApi({ online = false } = {}) {
+export async function startApi({ online = false, emailWorks = true } = {}) {
   const app = `${online ? 'https' : 'http'}://localhost:5173`
   const codes = new Map<string, string>()
   /** Whose cookie it is. The phone says who it thinks it is, so these requests do too. */
@@ -14,7 +14,10 @@ export async function startApi({ online = false } = {}) {
   const auth = createAuth(db, {
     hosts: ['localhost:5173'],
     secret: 'only for tests, and at least 32 letters',
-    sendCode: async (email, code) => void codes.set(email, code),
+    sendCode: async (email, code) => {
+      if (!emailWorks) throw new Error('Resend couldn’t send a code')
+      codes.set(email, code)
+    },
     online,
     google: { clientId: 'our-id', clientSecret: 'our-secret' },
   })

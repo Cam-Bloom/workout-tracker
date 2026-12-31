@@ -38,6 +38,12 @@ test('an email that couldn’t be sent is an error, so it shows up in Vercel’s
   await expect(emailCode({ apiKey: '', from: '' }, 'sam@example.com', '123456')).rejects.toThrow('429: daily limit')
 })
 
+test('says so if the email couldn’t be sent, so you don’t wait for one', async () => {
+  const api = await startApi({ emailWorks: false })
+  const body = { email: 'sam@example.com', type: 'sign-in' }
+  expect((await api.request('/auth/email-otp/send-verification-otp', { method: 'POST', body })).status).toBe(503)
+})
+
 test('online, you can only ask for three codes a minute, and cookies need https', async () => {
   const api = await startApi({ online: true })
   const ask = () =>

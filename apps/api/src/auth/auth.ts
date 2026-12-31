@@ -1,5 +1,6 @@
 import { drizzleAdapter } from '@better-auth/drizzle-adapter'
 import { betterAuth } from 'better-auth'
+import { APIError, createAuthMiddleware } from 'better-auth/api'
 import { emailOTP } from 'better-auth/plugins/email-otp'
 import type { Database } from '../db/database.ts'
 import * as schema from '../db/schema.ts'
@@ -22,6 +23,9 @@ const MINUTE = 60
 const DAY = 24 * 60 * MINUTE
 
 export function createAuth(db: Database, { hosts, secret, sendCode, online = false, google }: AuthSettings) {
+  // If an email can't be sent, Better Auth logs it and then says it was. This remembers which ones weren't.
+  const notSent = new WeakSet<Request>()
+
   return betterAuth({
     rateLimit: { ...tableOptions.rateLimit, enabled: online },
     secret,
@@ -35,12 +39,25 @@ export function createAuth(db: Database, { hosts, secret, sendCode, online = fal
     // Better Auth turns this check off in tests unless you ask for it.
     advanced: { disableOriginCheck: false },
     socialProviders: google ? { google } : {},
+    hooks: {
+      // Runs after everything Better Auth answers, and can change the answer.
+      after: createAuthMiddleware(async ({ request }) => {
+        if (request && notSent.has(request)) throw new APIError('SERVICE_UNAVAILABLE')
+      }),
+    },
     plugins: [
       emailOTP({
         expiresIn: 5 * MINUTE,
         allowedAttempts: 3,
         storeOTP: 'hashed',
-        sendVerificationOTP: ({ email, otp }) => sendCode(email, otp),
+        sendVerificationOTP: async ({ email, otp }, context) => {
+          try {
+            await sendCode(email, otp)
+          } catch (error) {
+            if (context?.request) notSent.add(context.request)
+            throw error
+          }
+        },
       }),
     ],
   })
