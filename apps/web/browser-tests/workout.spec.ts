@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import type { Training } from '../app/phone/storage'
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/plans/upper-legs-4')
@@ -116,6 +117,39 @@ test('a keyboard keeps its place when the exercise changes', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Barbell row', exact: true })).toBeVisible()
   await expect(page.getByRole('main')).toBeFocused()
 })
+
+test('what you log with no signal is saved online when it comes back', async ({ page, context }, { project }) => {
+  await signIn(page, `${project.name}@example.com`)
+  await start(page)
+  await tap(page.getByRole('button', { name: 'Log set 1' }))
+  await expect.poll(() => setsOnline(page)).toBe(1)
+
+  await context.setOffline(true)
+  await tap(page.getByRole('button', { name: 'I’ve done set 2' }))
+  await tap(page.getByRole('button', { name: 'I’ve done set 3' }))
+  await expect(page.getByText('Bench press, set 3')).toBeVisible()
+  expect(await setsOnline(page)).toBe(1)
+
+  await context.setOffline(false)
+  await expect.poll(() => setsOnline(page)).toBe(3)
+})
+
+async function signIn(page: Page, email: string) {
+  await tap(page.getByRole('link', { name: 'Sign in' }))
+  await page.getByLabel('Your email').fill(email)
+  await tap(page.getByRole('button', { name: 'Send me a code' }))
+  await expect(page.getByLabel('Six numbers')).toBeVisible()
+  const code = await page.request.get(`/api/code-for/${email}`)
+  await page.getByLabel('Six numbers').fill(await code.text())
+  await expect(page.getByText('Next up')).toBeVisible()
+}
+
+/** Asks the API. This doesn't go through the page, so it works while the page has no signal. */
+async function setsOnline(page: Page): Promise<number> {
+  const response = await page.request.get('/api/training')
+  const { sessions }: Training = await response.json()
+  return sessions.flatMap(({ exercises }) => exercises).flatMap(({ logged }) => logged).length
+}
 
 /** Starts the first workout, with 60 kg for the first exercise. */
 async function start(page: Page) {
