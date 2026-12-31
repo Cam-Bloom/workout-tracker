@@ -8,7 +8,7 @@ import { Screen } from '../parts/Screen'
 import { Tabs } from '../parts/Tabs'
 import { rightNow } from '../phone/moment'
 import { switchToNewVersion } from '../phone/serviceWorker'
-import { readSessions, readWorkouts } from '../phone/storage'
+import { readAccount, readSessions, readWorkouts } from '../phone/storage'
 import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
 import { count, lastDoneInWords } from '../words'
@@ -17,7 +17,7 @@ import type { Route } from './+types/_index'
 export const meta = () => [{ title: 'Workouts' }]
 
 export async function clientLoader() {
-  const [workouts, sessions] = await Promise.all([readWorkouts(), readSessions()])
+  const [workouts, sessions, account] = await Promise.all([readWorkouts(), readSessions(), readAccount()])
   const { now } = rightNow()
   const unfinished = unfinishedSession(sessions, now)
   if (unfinished && stillTraining(unfinished, now)) throw redirect(`/session/${unfinished.id}`)
@@ -27,10 +27,11 @@ export async function clientLoader() {
     unfinished,
     workouts: inOrder.map((workout) => ({ workout, last: lastDone(workout.id, sessions) })),
     firstTime: workouts.length === 0 && sessions.length === 0,
+    signedIn: account !== undefined,
   }
 }
 
-export default function Workouts({ loaderData: { unfinished, workouts, firstTime } }: Route.ComponentProps) {
+export default function Workouts({ loaderData: { unfinished, workouts, firstTime, signedIn } }: Route.ComponentProps) {
   const { start, problem } = useStart()
   const [next, ...others] = workouts
 
@@ -39,9 +40,11 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
 
   if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
 
+  const top = !signedIn && <TextLink to="/sign-in">Sign in</TextLink>
+
   if (!next) {
     return (
-      <Screen problem={problem} action={<MainLink to="/plans">Pick a plan</MainLink>}>
+      <Screen top={top} problem={problem} action={<MainLink to="/plans">Pick a plan</MainLink>}>
         {firstTime ? (
           <h1 className="mb-4 font-display text-hero-long font-extrabold">How do you want to start?</h1>
         ) : (
@@ -56,6 +59,7 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
 
   return (
     <Screen
+      top={top}
       problem={problem}
       action={<MainButton onClick={() => start(next.workout)}>{startWords(next.workout.name)}</MainButton>}
     >

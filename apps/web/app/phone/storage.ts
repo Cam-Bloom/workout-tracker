@@ -1,6 +1,7 @@
 import type { Moment } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
 import { createStore, get, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
+import type { Account } from '../account/signIn'
 import { momentAfter } from './moment'
 
 // Everything you make or log is saved in the browser's database on your phone (IndexedDB).
@@ -99,6 +100,15 @@ export function readSessions(): Promise<Session[]> {
 
 export function readWorkouts(): Promise<Workout[]> {
   return withStore((store) => readAll<Workout>('workout:', store))
+}
+
+export function saveAccount(account: Account): Promise<void> {
+  return withStore((store) => set('account', account, store))
+}
+
+/** Who's signed in, if anyone. */
+export function readAccount(): Promise<Account | undefined> {
+  return withStore((store) => get<Account>('account', store))
 }
 
 /** Phones can clear a website's data when they're short of space. This asks yours not to. */
