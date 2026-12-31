@@ -4,6 +4,7 @@ import { data, redirect } from 'react-router'
 import { MainLink } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
 import { readSession } from '../phone/storage'
+import { useFinishedSession } from '../session/useSession'
 import { WhatYouDid } from '../session/WhatYouDid'
 import { count, weightInWords } from '../words'
 import type { Route } from './+types/session.$sessionId_.done'
@@ -19,15 +20,16 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   return { session }
 }
 
-export default function Done({ loaderData: { session } }: Route.ComponentProps) {
+export default function Done({ loaderData }: Route.ComponentProps) {
+  const { session, change, problem } = useFinishedSession(loaderData.session)
   return (
-    <Screen action={<MainLink to="/">Done</MainLink>}>
+    <Screen problem={problem} action={<MainLink to="/">Done</MainLink>}>
       <h1 className="big-number text-hero">That’s it</h1>
       <p className="mt-4 text-heading">
         {count(loggedSets(session).length, 'set')} in {count(sessionMinutes(session), 'minute')}
       </p>
       <GoingUp session={session} />
-      <WhatYouDid session={session} />
+      <WhatYouDid session={session} change={change} problem={problem} />
     </Screen>
   )
 }
