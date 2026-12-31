@@ -1,0 +1,59 @@
+import { getExercise, type Exercise, type Session, type SessionExercise, type WorkoutExercise } from '@workout/shared'
+import type { Moment } from './session.ts'
+
+type SetPlan = Pick<WorkoutExercise, 'sets' | 'min' | 'max' | 'restSeconds'>
+
+/** What to offer instead of an exercise. It leaves out any that are already in today's workout. */
+export function swapsFor(session: Session, { exerciseId }: SessionExercise): Exercise[] {
+  const today = new Set(session.exercises.map((exercise) => exercise.exerciseId))
+  return getExercise(exerciseId)
+    .swaps.filter((id) => !today.has(id))
+    .map(getExercise)
+}
+
+/**
+ * Does another exercise instead, for the sets you've got left. Any you've done are kept under the first one, so your
+ * history stays true.
+ */
+export function swapExercise(
+  session: Session,
+  sessionExerciseId: string,
+  newExerciseId: string,
+  { now, newId }: Moment,
+): Session {
+  const exercises = session.exercises.flatMap((exercise): SessionExercise[] => {
+    if (exercise.id !== sessionExerciseId) return [exercise]
+
+    const planned = exercise.swappedFrom ?? exercise.exerciseId
+    const swapped: SessionExercise = {
+      ...exercise,
+      ...plannedSetsFor(newExerciseId, exercise),
+      exerciseId: newExerciseId,
+      swappedFrom: planned === newExerciseId ? null : planned,
+    }
+    if (exercise.logged.length === 0) return [swapped]
+
+    const setsLeft = exercise.sets - exercise.logged.length
+    return [
+      { ...exercise, skipped: true },
+      { ...swapped, id: newId(), sets: setsLeft, logged: [] },
+    ]
+  })
+  return { ...session, exercises, updatedAt: now }
+}
+
+/** Keeps the sets, reps and rest you had. 30 to 45 seconds can't turn into 30 to 45 reps though, so those start again. */
+function plannedSetsFor(exerciseId: string, planned: WorkoutExercise): SetPlan {
+  const { sets, min, max, restSeconds } = planned
+  const sameMeasure = getExercise(exerciseId).measure === getExercise(planned.exerciseId).measure
+  return sameMeasure ? { sets, min, max, restSeconds } : { ...usualSets(exerciseId), sets }
+}
+
+/** What an exercise starts with when there's no plan for it. You can change it. */
+export function usualSets(exerciseId: string): SetPlan {
+  const { group, measure } = getExercise(exerciseId)
+  if (measure === 'seconds') return { sets: 2, min: 20, max: 30, restSeconds: 45 }
+  if (group === 'core') return { sets: 2, min: 10, max: 15, restSeconds: 45 }
+  if (group === 'fast') return { sets: 3, min: 5, max: 5, restSeconds: 60 }
+  return { sets: 3, min: 8, max: 12, restSeconds: 90 }
+}
