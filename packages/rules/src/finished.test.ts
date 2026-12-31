@@ -62,3 +62,14 @@ test('an extra set you took back doesn’t stop the weight going up', () => {
   const extra = withExtra.exercises[0]?.logged.at(-1)?.id ?? ''
   expect(goingUp(removeSet(withExtra, extra, moment('18:25').now))).toEqual([{ exerciseId: 'bench-press', kg: 62.5 }])
 })
+
+test('only says what goes up in the workout you’ll do next time', () => {
+  const session = finished([8, 8])
+  const [bench, plank] = upperBody.exercises
+  if (!bench || !plank) throw new Error('No exercises')
+  expect(goingUp(session, upperBody)).toEqual([{ exerciseId: 'bench-press', kg: 62.5 }])
+  // You only swapped bench press in for today, so next time it's still the press-ups.
+  expect(goingUp(session, { ...upperBody, exercises: [{ ...bench, exerciseId: 'press-up' }, plank] })).toEqual([])
+  // You've changed the workout to 3 sets since, and you haven't done 3 yet.
+  expect(goingUp(session, { ...upperBody, exercises: [{ ...bench, sets: 3 }, plank] })).toEqual([])
+})

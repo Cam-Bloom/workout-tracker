@@ -1,4 +1,4 @@
-import type { LoggedSet, Session } from '@workout/shared'
+import type { LoggedSet, Session, Workout } from '@workout/shared'
 import { targetFor } from './history.ts'
 
 export function loggedSets(session: Session): LoggedSet[] {
@@ -16,11 +16,16 @@ export function sessionMinutes(session: Session): number {
   return Math.max(1, Math.round(milliseconds / 60_000))
 }
 
-/** The exercises that get heavier next time, and what they go up to. */
-export function goingUp(session: Session): { exerciseId: string; kg: number }[] {
+/**
+ * The exercises that get heavier next time, and what they go up to. If you've still got the workout, it goes by what's
+ * in that, because you might have swapped something just for today.
+ */
+export function goingUp(session: Session, workout?: Workout): { exerciseId: string; kg: number }[] {
+  const nextTime = workout?.exercises ?? session.exercises
   return session.exercises.flatMap((exercise) => {
-    if (exercise.logged.length === 0) return []
-    const { kg } = targetFor(exercise, [session])
+    const line = nextTime.find(({ exerciseId }) => exerciseId === exercise.exerciseId)
+    if (exercise.logged.length === 0 || !line) return []
+    const { kg } = targetFor(line, [session])
     const heaviest = Math.max(...exercise.logged.map((set) => set.kg ?? 0))
     return kg !== null && kg > heaviest ? [{ exerciseId: exercise.exerciseId, kg }] : []
   })

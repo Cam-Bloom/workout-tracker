@@ -1,9 +1,9 @@
 import { goingUp, loggedSets, sessionMinutes } from '@workout/rules'
-import { getExercise, type Session } from '@workout/shared'
+import { getExercise, type Session, type Workout } from '@workout/shared'
 import { data, redirect } from 'react-router'
 import { MainLink } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
-import { readSession } from '../phone/storage'
+import { readItsWorkout, readSession } from '../phone/storage'
 import { useFinishedSession } from '../session/useSession'
 import { WhatYouDid } from '../session/WhatYouDid'
 import { count, weightInWords } from '../words'
@@ -17,7 +17,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   if (session.finishedAt === null) throw redirect(`/session/${session.id}`)
   // You skipped everything, so there's nothing to show.
   if (loggedSets(session).length === 0) throw redirect('/')
-  return { session }
+  return { session, workout: await readItsWorkout(session) }
 }
 
 export default function Done({ loaderData }: Route.ComponentProps) {
@@ -28,14 +28,14 @@ export default function Done({ loaderData }: Route.ComponentProps) {
       <p className="mt-4 text-heading">
         {count(loggedSets(session).length, 'set')} in {count(sessionMinutes(session), 'minute')}
       </p>
-      <GoingUp session={session} />
+      <GoingUp session={session} workout={loaderData.workout} />
       <WhatYouDid session={session} change={change} problem={problem} />
     </Screen>
   )
 }
 
-function GoingUp({ session }: { session: Session }) {
-  const heavier = goingUp(session)
+function GoingUp({ session, workout }: { session: Session; workout: Workout | undefined }) {
+  const heavier = goingUp(session, workout)
   if (heavier.length === 0) return null
 
   return (

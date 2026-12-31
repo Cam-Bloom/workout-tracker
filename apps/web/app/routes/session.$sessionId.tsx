@@ -26,7 +26,7 @@ import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
 import { TextButton } from '../parts/buttons'
-import { readSession, readSessions, readWorkout } from '../phone/storage'
+import { readItsWorkout, readSession, readSessions } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import type { FixableSet } from '../session/LastSet'
@@ -41,8 +41,7 @@ export async function clientLoader({ params }: Route.ClientLoaderArgs) {
   const [session, sessions] = await Promise.all([readSession(params.sessionId), readSessions()])
   if (!session) throw data(null, { status: 404 })
   if (isOver(session)) throw redirect(`/session/${session.id}/done`)
-  const workout = session.workoutId === null ? undefined : await readWorkout(session.workoutId)
-  return { session, sessions, workout: workout?.deletedAt === null ? workout : undefined }
+  return { session, sessions, workout: await readItsWorkout(session) }
 }
 
 // The key means going from one workout to another starts fresh, or it'd keep showing the first one.
