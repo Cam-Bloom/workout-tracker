@@ -10,6 +10,7 @@ import {
   nextSet,
   removeSet,
   restEnds,
+  skipExercise,
   type Moment,
   type NextSet,
   type SetNumbers,
@@ -90,6 +91,7 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
       restEndsAt={restEnds(session)}
       onChange={(numbers) => setChanged({ set, numbers })}
       onLog={() => change((latest, moment) => log(latest, next, numbers, moment))}
+      onSkip={() => change((latest, { now }) => skipExercise(latest, next.exercise.id, now))}
       problem={problem}
     />
   )

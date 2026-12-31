@@ -98,10 +98,12 @@ export function fixSet(session: Session, setId: string, done: SetNumbers, now: s
   }))
 }
 
+/** If you'd skipped the exercise, this brings it back. Otherwise you couldn't log the set again. */
 export function removeSet(session: Session, setId: string, now: string): Session {
   const exercise = exerciseWithSet(session, setId)
   return changeExercise(session, exercise.id, now, () => ({
     ...exercise,
+    skipped: false,
     logged: exercise.logged.filter((set) => set.id !== setId),
   }))
 }
