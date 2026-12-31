@@ -22,7 +22,12 @@ export default function WorkoutPage({ loaderData: { workout, sessions } }: Route
 
   return (
     <Screen
-      top={<TextLink to="/">Back</TextLink>}
+      top={
+        <>
+          <TextLink to="/">Back</TextLink>
+          <TextLink to={`/workouts/${workout.id}/edit`}>Edit</TextLink>
+        </>
+      }
       problem={problem}
       action={<MainButton onClick={() => start(workout)}>Start</MainButton>}
     >

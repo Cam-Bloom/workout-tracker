@@ -1,0 +1,37 @@
+import type { Session, Workout, WorkoutExercise } from '@workout/shared'
+import { finishedSessions } from './history.ts'
+import type { Moment } from './session.ts'
+import { usualSets, type SetPlan } from './swap.ts'
+
+/** An empty workout, to go after the ones you have. */
+export function newWorkout(workouts: Workout[], { now, newId }: Moment): Workout {
+  return {
+    id: newId(),
+    name: '',
+    position: positionAfter(workouts),
+    fromPlan: null,
+    updatedAt: now,
+    deletedAt: null,
+    exercises: [],
+  }
+}
+
+export function positionAfter(workouts: Workout[]): number {
+  return Math.max(-1, ...workouts.map((workout) => workout.position)) + 1
+}
+
+/** A line for a workout, for each exercise you picked. */
+export function newLines(exerciseIds: string[], sessions: Session[], { newId }: Moment): WorkoutExercise[] {
+  return exerciseIds.map((exerciseId) => ({ id: newId(), exerciseId, ...startingSets(exerciseId, sessions) }))
+}
+
+/** The sets, reps and rest you had last time. If it's new to you, or was only a swap, it's something sensible. */
+function startingSets(exerciseId: string, sessions: Session[]): SetPlan {
+  const last = finishedSessions(sessions)
+    .flatMap((session) => session.exercises)
+    .find((line) => line.exerciseId === exerciseId && line.logged.length > 0 && line.swappedFrom === null)
+  if (!last) return usualSets(exerciseId)
+
+  const { sets, min, max, restSeconds } = last
+  return { sets, min, max, restSeconds }
+}

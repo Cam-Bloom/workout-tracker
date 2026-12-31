@@ -60,7 +60,7 @@ export function ChangeSheet({ open, session, exercise, workout, onSwap, onSkip, 
         open={open && picking}
         title={`Instead of ${name}`}
         taken={session.exercises.map((exercise) => exercise.exerciseId)}
-        onPick={swap}
+        onPick={([id]) => id && swap(id)}
         onClose={close}
       />
     </>

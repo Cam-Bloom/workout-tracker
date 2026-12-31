@@ -27,6 +27,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | Browser tests | Tap through a workout with no signal, two tabs and double taps | `apps/web/browser-tests/workout.spec.ts` |
 | Version numbers | Worked out from pull request titles by release-please | `release-please-config.json`, then `docs/versions.md` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
+| Building a workout | Making your own, and changing one you've got | `apps/web/app/workouts/BuildWorkout.tsx` |
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
 | No signal | The build writes a service worker, which saves the app's files on the phone | `apps/web/react-router.config.ts` |
