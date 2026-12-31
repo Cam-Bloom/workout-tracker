@@ -1,7 +1,18 @@
 import 'fake-indexeddb/auto'
 import type { Session, Workout } from '@workout/shared'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { changeSession, readSession, readUnsent, readWorkout, saveSession, saveWorkouts, type Training } from '../phone/storage'
+import {
+  afterEverySave,
+  changeSession,
+  readSession,
+  readUnsent,
+  readWorkout,
+  saveAccount,
+  saveSession,
+  saveWorkouts,
+  type Training,
+} from '../phone/storage'
+import { sendWhatsNew } from './keepSending'
 import { getTraining, sendTraining } from './sync'
 
 const monday = '2027-01-04T18:00:00.000Z'
@@ -36,7 +47,7 @@ const session: Session = {
 function pretendAccount(training: Training = { workouts: [], sessions: [] }, refuse: Record<string, number> = {}) {
   const sent: string[] = []
   vi.stubGlobal('fetch', async (_address: string, options?: RequestInit) => {
-    if (!options) return Response.json(training)
+    if (options?.method !== 'PUT') return Response.json(training)
     const { id } = JSON.parse(String(options.body))
     sent.push(id)
     return Response.json({}, { status: refuse[id] ?? 200 })
@@ -52,6 +63,7 @@ beforeEach(async () => {
 })
 
 afterEach(() => {
+  afterEverySave(() => {})
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
@@ -110,4 +122,35 @@ test('keeps the newest of each, wherever it was', async () => {
   expect(await readSession('monday')).toEqual(newerThere)
   expect(await readSession('only-in-account')).toBeDefined()
   expect((await readUnsent()).map(({ record }) => record.id)).toEqual(['legs'])
+})
+
+test('sends by itself after every save, once you’re signed in', async () => {
+  const sent = pretendAccount()
+  afterEverySave(sendWhatsNew)
+  await saveWorkouts([workout])
+  await new Promise((resolve) => setTimeout(resolve, 50))
+  expect(sent).toEqual([])
+
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  await saveSession(session)
+  await vi.waitFor(() => expect(sent).toEqual(['legs', 'monday']))
+})
+
+test('something saved while it’s sending goes straight after', async () => {
+  await saveAccount({ id: 'me', email: 'me@example.com' })
+  const sent: string[] = []
+  let finishFirst = () => {}
+  vi.stubGlobal('fetch', async (_address: string, options: RequestInit) => {
+    sent.push(JSON.parse(String(options.body)).updatedAt)
+    if (sent.length === 1) await new Promise<void>((resolve) => (finishFirst = resolve))
+    return Response.json({})
+  })
+  afterEverySave(sendWhatsNew)
+  await saveSession(session)
+  await vi.waitFor(() => expect(sent).toEqual([monday]))
+
+  await changeSession('monday', (saved) => ({ ...saved, updatedAt: tuesday }))
+  finishFirst()
+  await vi.waitFor(() => expect(sent).toEqual([monday, tuesday]))
+  await vi.waitFor(async () => expect(await readUnsent()).toEqual([]))
 })

@@ -6,6 +6,7 @@ import { MainButton } from './parts/buttons'
 import { ignoreDoubleTaps } from './parts/doubleTaps'
 import { NotFound, ScreenState } from './parts/ScreenState'
 import { startServiceWorker } from './phone/serviceWorker'
+import { keepSending } from './sync/keepSending'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -31,6 +32,7 @@ export function Layout({ children }: { children: ReactNode }) {
 export default function App() {
   useEffect(() => void startServiceWorker(), [])
   useEffect(() => ignoreDoubleTaps(), [])
+  useEffect(() => keepSending(), [])
   return <Outlet />
 }
 
