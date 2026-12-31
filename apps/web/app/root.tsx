@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import type { Route } from './+types/root'
 import './app.css'
+import { MainButton } from './parts/buttons'
+import { NotFound, ScreenState } from './parts/ScreenState'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -27,4 +30,18 @@ export default function App() {
 // Shown while the app loads. It's the only part that's in the HTML file itself.
 export function HydrateFallback() {
   return null
+}
+
+/** Shows instead of the screen if there's an error we didn't expect. */
+export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
+  if (isRouteErrorResponse(error) && error.status === 404) return <NotFound />
+
+  return (
+    <ScreenState
+      title="Something went wrong"
+      action={<MainButton onClick={() => window.location.reload()}>Try again</MainButton>}
+    >
+      What you’ve logged is still saved on your phone.
+    </ScreenState>
+  )
 }

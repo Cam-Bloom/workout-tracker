@@ -1,19 +1,22 @@
 import type { ComponentProps } from 'react'
+import { Link } from 'react-router'
 
 type ButtonProps = Omit<ComponentProps<'button'>, 'className'>
+type LinkProps = Omit<ComponentProps<typeof Link>, 'className'>
 
 const pressed =
   'transition-transform duration-100 active:scale-98 disabled:opacity-40 motion-reduce:transition-none'
 
+const main = `flex min-h-main w-full items-center justify-center rounded-main bg-ink px-4 text-center font-display text-action font-extrabold text-ground ${pressed}`
+
 /** The one big button on a screen. Put it in Screen's `action`. */
 export function MainButton(props: ButtonProps) {
-  return (
-    <button
-      type="button"
-      className={`min-h-main w-full rounded-main bg-ink px-4 font-display text-action font-extrabold text-ground ${pressed}`}
-      {...props}
-    />
-  )
+  return <button type="button" className={main} {...props} />
+}
+
+/** Looks the same as MainButton, but goes to another screen. */
+export function MainLink(props: LinkProps) {
+  return <Link className={main} {...props} />
 }
 
 /** Any other button. */
