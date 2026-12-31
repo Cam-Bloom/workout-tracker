@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
 import { Button, MainButton, TextButton } from '../parts/buttons'
+import { Chip } from '../parts/Chip'
+import { Field } from '../parts/Field'
 import { NumberControl } from '../parts/NumberControl'
 import { NumberPad } from '../parts/NumberPad'
 import { Row } from '../parts/Row'
@@ -47,6 +49,10 @@ export default function Parts() {
         <ExampleWeight />
       </Section>
 
+      <Section title="Finding things">
+        <ExampleSearch />
+      </Section>
+
       <Section title="Rows">
         <ul>
           <Row title="Legs 1" detail="Last done Wednesday 23 December" to="/parts" />
@@ -84,6 +90,20 @@ function ExampleWeight() {
         onClose={() => setTyping(false)}
       />
     </>
+  )
+}
+
+function ExampleSearch() {
+  const [typed, setTyped] = useState('')
+  const [on, setOn] = useState(true)
+  return (
+    <div className="flex flex-col gap-2">
+      <Field type="search" label="Name, muscle or kit" value={typed} onChange={setTyped} />
+      <div className="flex gap-2">
+        <Chip on={on} onClick={() => setOn(!on)}>Legs</Chip>
+        <Chip on={!on} onClick={() => setOn(!on)}>Push</Chip>
+      </div>
+    </div>
   )
 }
 
