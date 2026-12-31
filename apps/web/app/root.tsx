@@ -15,7 +15,8 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
-        {children}
+        {/* Keeps every screen under a pad or sheet that's open, even if the screen changes while it is. */}
+        <div className="isolate">{children}</div>
         <ScrollRestoration />
         <Scripts />
       </body>

@@ -1,38 +1,60 @@
 import type { NextSet, SetNumbers } from '@workout/rules'
 import { getExercise } from '@workout/shared'
 import { useState, type ReactNode } from 'react'
+import type { FixableSet } from './LastSet'
 import { LogSet } from './LogSet'
+import { Resting } from './Resting'
 import { SetPads, type Typing } from './SetPads'
+import { useSecondsLeft } from './useSecondsLeft'
 
 type DoSetProps = {
   top: ReactNode
   next: NextSet
   numbers: SetNumbers
+  /** The set you did before this one, if there is one. */
+  last: FixableSet | undefined
+  restEndsAt: number | undefined
   onChange: (numbers: SetNumbers) => void
   onLog: () => void
   problem: string | undefined
 }
 
-/** The set to do now, and the number pads for it. Give it a key for each set, so the next one starts fresh. */
-export function DoSet({ next, numbers, onChange, ...props }: DoSetProps) {
+/**
+ * The set to do now: resting first, then logging it. Give it a key for each set, so the next one starts fresh.
+ * The number pads are here, not in those screens, so one stays open if your rest ends while you're typing.
+ */
+export function DoSet({ next, numbers, last, restEndsAt, onChange, ...props }: DoSetProps) {
   const exercise = getExercise(next.exercise.exerciseId)
+  // Never more than the whole rest, in case your phone's clock has gone back since you logged it.
+  const secondsLeft = Math.min(useSecondsLeft(restEndsAt), last?.exercise.restSeconds ?? 0)
+  const [movedOn, setMovedOn] = useState(false)
+  const resting = secondsLeft > 0 && !movedOn
+
+  const [opened, setOpened] = useState<Typing>()
+  // The first time you do an exercise it asks for a weight by itself, once you're not resting.
   const needsWeight = exercise.load === 'weight' && numbers.kg === null
-  const [typing, setTyping] = useState<Typing>(needsWeight ? 'weight' : null)
+  const typing = opened === undefined && needsWeight && !resting ? 'weight' : opened
 
   function change(changed: Partial<SetNumbers>) {
     onChange({ ...numbers, ...changed })
-    setTyping(null)
+    setOpened(null)
   }
+
+  const shared = { ...props, next, numbers, typing, onType: setOpened, onChange: change }
 
   return (
     <>
-      <LogSet {...props} next={next} numbers={numbers} typing={typing} onType={setTyping} onChange={change} />
+      {resting && last ? (
+        <Resting {...shared} last={last} secondsLeft={secondsLeft} onMoveOn={() => setMovedOn(true)} />
+      ) : (
+        <LogSet {...shared} last={last} rested={last !== undefined && secondsLeft === 0} />
+      )}
       <SetPads
         exercise={exercise}
         numbers={numbers}
         typing={typing}
         onChange={change}
-        onClose={() => setTyping(null)}
+        onClose={() => setOpened(null)}
       />
     </>
   )

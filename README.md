@@ -25,6 +25,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | Rules | What to aim for next, and what happens to a workout as you log it. There are no screens and no saving in it | `packages/rules/src/session.ts` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
+| Doing a workout | Logging, resting and finishing. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
 | Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
 | Data | The exercises and ready-made plans | `data/plans.json` |

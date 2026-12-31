@@ -18,10 +18,10 @@ export function NumberControl({ label, value, step, min, onChange, onType }: Num
   const size = text.length > 5 ? 'text-next' : 'text-number'
 
   return (
-    <div className="flex flex-1 items-stretch gap-3 py-3">
+    <div className="flex flex-1 items-stretch gap-3 py-2">
       <div className="flex flex-1 flex-col justify-center" aria-live="polite">
         <span className="text-heading font-bold">{label}</span>
-        <button type="button" onClick={onType} className={`big-number py-3 text-left ${size}`}>
+        <button type="button" onClick={onType} className={`big-number py-1.5 text-left ${size}`}>
           {text}
           <span className="sr-only"> {label}. Tap to type it</span>
         </button>

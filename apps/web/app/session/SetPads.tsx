@@ -3,8 +3,8 @@ import type { Exercise } from '@workout/shared'
 import { NumberPad } from '../parts/NumberPad'
 import { amountLabel, weightLabel } from '../words'
 
-/** Which number you're typing, if you are. */
-export type Typing = 'weight' | 'amount' | null
+/** Which number you're typing. Null means you've closed the pad, and undefined that you haven't opened it. */
+export type Typing = 'weight' | 'amount' | null | undefined
 
 type SetPadsProps = {
   exercise: Exercise

@@ -5,6 +5,7 @@ import { MainButton } from '../parts/buttons'
 import { NumberControl } from '../parts/NumberControl'
 import { Screen } from '../parts/Screen'
 import { amountLabel, lastTimeInWords, targetInWords, weightLabel } from '../words'
+import { LastSet, type FixableSet } from './LastSet'
 import type { Typing } from './SetPads'
 
 export type SetScreenProps = {
@@ -18,8 +19,11 @@ export type SetScreenProps = {
   problem: string | undefined
 }
 
+type LogSetProps = SetScreenProps & { last: FixableSet | undefined; rested: boolean }
+
 /** One set of one exercise. If you did what it says, you only tap once. */
-export function LogSet({ top, next, numbers, typing, onType, onChange, onLog, problem }: SetScreenProps) {
+export function LogSet({ last, rested, ...props }: LogSetProps) {
+  const { top, next, numbers, typing, onType, onChange, onLog, problem } = props
   const { exercise: line, place, target, lastTime } = next
   const exercise = getExercise(line.exerciseId)
   const needsWeight = exercise.load === 'weight' && numbers.kg === null
@@ -38,12 +42,12 @@ export function LogSet({ top, next, numbers, typing, onType, onChange, onLog, pr
     >
       <h1 className="font-display text-title font-extrabold">{exercise.name}</h1>
       <p className="mt-1 font-bold">
-        Set {place + 1} of {line.sets}
+        {rested && 'Rest’s over. '}Set {place + 1} of {line.sets}
       </p>
       <p>{targetInWords(exercise, line, target)}</p>
       <p className="text-dim">{lastTimeInWords(exercise, lastTime, target.kg)}</p>
 
-      <div className="mt-3 flex flex-1 flex-col divide-y-3 border-t-3">
+      <div className="mt-2 flex flex-1 flex-col divide-y-3 border-t-3">
         {exercise.load === 'weight' || exercise.load === 'added' ? (
           <NumberControl
             label={weightLabel(exercise)}
@@ -67,6 +71,7 @@ export function LogSet({ top, next, numbers, typing, onType, onChange, onLog, pr
           onType={() => onType('amount')}
         />
       </div>
+      {last && <LastSet {...last} />}
     </Screen>
   )
 }

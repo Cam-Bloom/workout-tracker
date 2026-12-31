@@ -1,10 +1,15 @@
 import {
+  amountOf,
   currentExercise,
   finishSession,
+  fixSet,
   isOver,
+  lastLogged,
   logSet,
   nextPlace,
   nextSet,
+  removeSet,
+  restEnds,
   type Moment,
   type NextSet,
   type SetNumbers,
@@ -13,9 +18,10 @@ import type { Session } from '@workout/shared'
 import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { MainButton } from '../parts/buttons'
-import { ScreenState } from '../parts/ScreenState'
+import { Screen } from '../parts/Screen'
 import { readSession, readSessions } from '../phone/storage'
 import { DoSet } from '../session/DoSet'
+import { FixLastSet, type FixableSet } from '../session/LastSet'
 import { useSession } from '../session/useSession'
 import type { Route } from './+types/session.$sessionId'
 
@@ -35,22 +41,39 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
 
 function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
-  const next = nextSet(session, sessions)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
+  const next = nextSet(session, sessions)
+  const last = fixable(lastLogged(session))
+
+  function fixable(logged: ReturnType<typeof lastLogged>): FixableSet | undefined {
+    if (!logged) return undefined
+    const { exercise, set } = logged
+    return {
+      exercise,
+      set,
+      onFix: (amount) => change((latest, { now }) => fixSet(latest, set.id, { kg: set.kg, amount }, now)),
+      onUndo: () => {
+        // You'll probably want the same numbers, with one of them changed.
+        setChanged({ set: setKey(exercise.id, set.position), numbers: { kg: set.kg, amount: amountOf(set) } })
+        void change((latest, { now }) => removeSet(latest, set.id, now))
+      },
+    }
+  }
 
   if (isOver(session)) return <Navigate to="/" replace />
 
   if (!next) {
     const finish = () => change((latest, { now }) => finishSession(latest, now))
     return (
-      <ScreenState title="That’s every set" action={<MainButton onClick={finish}>Finish</MainButton>}>
-        {problem ?? 'It’s all saved on your phone.'}
-      </ScreenState>
+      <Screen problem={problem} action={<MainButton onClick={finish}>Finish</MainButton>}>
+        <h1 className="flex-1 font-display text-hero-long font-extrabold">That’s every set</h1>
+        {last && <FixLastSet {...last} />}
+      </Screen>
     )
   }
 
   // Your changes are for one set, so they go once it's logged.
-  const set = `${next.exercise.id} ${next.place}`
+  const set = setKey(next.exercise.id, next.place)
   const numbers = changed?.set === set ? changed.numbers : next.start
 
   return (
@@ -63,12 +86,16 @@ function Doing({ session: saved, sessions }: Route.ComponentProps['loaderData'])
       }
       next={next}
       numbers={numbers}
+      last={last}
+      restEndsAt={restEnds(session)}
       onChange={(numbers) => setChanged({ set, numbers })}
       onLog={() => change((latest, moment) => log(latest, next, numbers, moment))}
       problem={problem}
     />
   )
 }
+
+const setKey = (exerciseId: string, place: number) => `${exerciseId} ${place}`
 
 /** If that set's already logged, in another tab, this changes nothing and the screen catches up. */
 function log(session: Session, { exercise, place, aim }: NextSet, done: SetNumbers, moment: Moment): Session {
