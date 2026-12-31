@@ -3,6 +3,7 @@ import type { Session, Workout } from '@workout/shared'
 import { afterEach, expect, test, vi } from 'vitest'
 import {
   changeSession,
+  changeSessionAndWorkout,
   changeWorkout,
   readSession,
   readSessions,
@@ -141,4 +142,30 @@ test('changing a saved workout keeps the rest of it, and gives it a new time', a
   const changed = await readWorkout('workout-1')
   expect(changed).toMatchObject({ id: 'workout-1', name: 'Upper body', position: 0 })
   expect(changed && changed.updatedAt > workout.updatedAt).toBe(true)
+})
+
+test('changes a workout you’re doing and the one it came from together', async () => {
+  await saveSession(session)
+  await saveWorkouts([workout])
+  const changed = await changeSessionAndWorkout(
+    ['session-1', (saved) => ({ ...saved, name: 'Today' })],
+    ['workout-1', (saved) => ({ ...saved, name: 'Every time' })],
+  )
+  expect(changed).toMatchObject({ session: { name: 'Today' }, workout: { name: 'Every time' } })
+  expect(await readSession('session-1')).toEqual(changed.session)
+  expect(await readWorkout('workout-1')).toEqual(changed.workout)
+})
+
+test('if one of the two can’t be saved, neither is', async () => {
+  await saveSession(session)
+  await saveWorkouts([workout])
+  // A function can't be saved, so this goes wrong after the first one's been put in.
+  const broken = { ...workout, name: () => 'Every time' } as unknown as Workout
+  const both = changeSessionAndWorkout(
+    ['session-1', (saved) => ({ ...saved, name: 'Today' })],
+    ['workout-1', () => broken],
+  )
+  await expect(both).rejects.toThrow()
+  expect(await readSession('session-1')).toEqual(session)
+  expect(await readWorkout('workout-1')).toEqual(workout)
 })

@@ -26,6 +26,33 @@ export function changeWorkout(id: string, change: Change<Workout>): Promise<Work
   return changeSaved(`workout:${id}`, change)
 }
 
+/** Changes a workout you're doing, and the one it came from. If something goes wrong, neither is saved. */
+export async function changeSessionAndWorkout(
+  [sessionId, changeSession]: [string, Change<Session>],
+  [workoutId, changeWorkout]: [string, Change<Workout>],
+): Promise<{ session: Session; workout: Workout }> {
+  return withStore((store) =>
+    store('readwrite', async (records) => {
+      const oldSession = await promisifyRequest<Session | undefined>(records.get(`session:${sessionId}`))
+      const oldWorkout = await promisifyRequest<Workout | undefined>(records.get(`workout:${workoutId}`))
+      if (!oldSession || !oldWorkout) throw new Error('One of them isn’t on this phone')
+
+      const session = changeSession(oldSession, momentAfter(oldSession.updatedAt))
+      const workout = changeWorkout(oldWorkout, momentAfter(oldWorkout.updatedAt))
+      try {
+        records.put(session, `session:${sessionId}`)
+        records.put(workout, `workout:${workoutId}`)
+      } catch (error) {
+        // The browser would still save the first one.
+        records.transaction.abort()
+        throw error
+      }
+      await promisifyRequest(records.transaction)
+      return { session, workout }
+    }),
+  )
+}
+
 /**
  * Starts from the copy on your phone. Reading and saving happen together, so an old copy in another tab can't replace a
  * newer one.

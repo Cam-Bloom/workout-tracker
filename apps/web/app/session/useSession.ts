@@ -1,10 +1,17 @@
 import { isOver, type Moment } from '@workout/rules'
-import type { Session } from '@workout/shared'
+import type { Session, Workout } from '@workout/shared'
 import { useEffect, useState } from 'react'
-import { changeSession, readSession } from '../phone/storage'
+import { changeSession, changeSessionAndWorkout, readSession } from '../phone/storage'
 import { useSave } from '../phone/useSave'
 
 type Change = (session: Session, moment: Moment) => Session
+
+/** A change to the saved workout, for when it isn't just for today. */
+type WorkoutChange = {
+  id: string
+  change: (workout: Workout, moment: Moment) => Workout
+  onSaved: (workout: Workout) => void
+}
 
 /**
  * A workout you're doing, or did. Every change is saved on the phone before it shows on screen.
@@ -15,13 +22,17 @@ export function useSession(saved: Session, leaveAlone: (session: Session) => boo
   const [session, setSession] = useState(saved)
   const { save, problem } = useSave()
 
-  /** `first` is anything else to save. If that goes wrong, nothing changes, so you can try again. */
-  const change = (make: Change, first?: () => Promise<unknown>) =>
+  const change = (make: Change, inWorkout?: WorkoutChange) =>
     save(async () => {
-      await first?.()
       // If you've finished it or thrown it away in another tab, it's left alone and the screen catches up.
-      const changed = await changeSession(id, (stored, moment) => (leaveAlone(stored) ? stored : make(stored, moment)))
-      setSession(changed)
+      const unlessOver: Change = (stored, moment) => (leaveAlone(stored) ? stored : make(stored, moment))
+      if (!inWorkout) {
+        setSession(await changeSession(id, unlessOver))
+        return
+      }
+      const saved = await changeSessionAndWorkout([id, unlessOver], [inWorkout.id, inWorkout.change])
+      setSession(saved.session)
+      inWorkout.onSaved(saved.workout)
     })
 
   // You might have carried on in another tab, so this looks again when you come back.

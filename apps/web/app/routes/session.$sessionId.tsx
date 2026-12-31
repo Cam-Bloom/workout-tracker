@@ -26,7 +26,7 @@ import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
 import { TextButton } from '../parts/buttons'
-import { changeWorkout, readSession, readSessions, readWorkout } from '../phone/storage'
+import { readSession, readSessions, readWorkout } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import type { FixableSet } from '../session/LastSet'
@@ -50,8 +50,9 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
   return <Doing key={loaderData.session.id} {...loaderData} />
 }
 
-function Doing({ session: saved, sessions, workout }: Route.ComponentProps['loaderData']) {
+function Doing({ session: saved, sessions, workout: savedWorkout }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
+  const [workout, setWorkout] = useState(savedWorkout)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
   const [open, setOpen] = useState<'see all' | 'change' | 'add'>()
   const [extra, setExtra] = useState<ExtraSet>()
@@ -136,11 +137,14 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
 
   const swap = (id: string, everyTime: boolean) => {
     const { exercise } = next
-    const alsoInWorkout =
-      everyTime && workout
-        ? () => changeWorkout(workout.id, (saved, { now }) => swapEveryTime(saved, exercise, id, now))
-        : undefined
-    closeAndChange((latest, moment) => swapExercise(latest, exercise.id, id, moment), alsoInWorkout)
+    const inToday = (latest: Session, moment: Moment) => swapExercise(latest, exercise.id, id, moment)
+    if (!everyTime || !workout) return closeAndChange(inToday)
+
+    closeAndChange(inToday, {
+      id: workout.id,
+      change: (latest, { now }) => swapEveryTime(latest, exercise, id, now),
+      onSaved: setWorkout,
+    })
   }
 
   // Your changes are for one set, so they go once it's logged.
