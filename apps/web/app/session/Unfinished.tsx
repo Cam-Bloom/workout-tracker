@@ -28,7 +28,7 @@ export function Unfinished({ session: saved }: { session: Session }) {
 
   return (
     <Screen problem={problem} action={<MainLink to={`/session/${session.id}`}>Carry on</MainLink>}>
-      <h1 className="flex-1 font-display text-hero-long font-extrabold">You didn’t finish {session.name}</h1>
+      <h1 className="flex-1 font-display text-hero-long font-extrabold">You didn’t finish {session.workoutId === null ? 'your workout' : session.name}</h1>
       <p className="mb-4 text-heading">
         You logged {done} of {count(plannedSets(session), 'set')} on {shortDay(session.startedAt)}.
       </p>
