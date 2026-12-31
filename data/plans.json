@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "full-body-2",
+  "name": "Full body, twice a week",
+  "days": 2,
+  "goals": [
+   "muscle",
+   "strength"
+  ],
+  "about": "Everything gets trained both days, so it still works if you miss one.",
+  "workouts": [
+   {
+    "id": "full-body-2-1",
+    "name": "Full body 1",
+    "minutes": 45,
+    "exercises": [
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "lateral-raise",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "plank",
+      "sets": 2,
+      "min": 30,
+      "max": 45,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "full-body-2-2",
+    "name": "Full body 2",
+    "minutes": 50,
+    "exercises": [
+     {
+      "exercise": "deadlift",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "seated-cable-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "bulgarian-split-squat",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "dumbbell-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "full-body-3",
+  "name": "Full body, three times a week",
+  "days": 3,
+  "goals": [
+   "muscle",
+   "strength"
+  ],
+  "about": "Each day has a leg lift, a push and a pull, with different exercises each time.",
+  "workouts": [
+   {
+    "id": "full-body-3-1",
+    "name": "Full body 1",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "barbell-row",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "lateral-raise",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "triceps-pushdown",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "full-body-3-2",
+    "name": "Full body 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "leg-extension",
+      "sets": 2,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "dumbbell-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "full-body-3-3",
+    "name": "Full body 3",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "leg-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "chest-supported-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "lying-leg-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "face-pull",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "hanging-knee-raise",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "upper-legs-4",
+  "name": "Upper and legs, four days",
+  "days": 4,
+  "goals": [
+   "muscle",
+   "strength"
+  ],
+  "about": "Each half of your body gets trained twice.",
+  "workouts": [
+   {
+    "id": "upper-legs-4-1",
+    "name": "Upper body 1",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "barbell-row",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 2,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "triceps-pushdown",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "dumbbell-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "upper-legs-4-2",
+    "name": "Legs 1",
+    "minutes": 35,
+    "exercises": [
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 3,
+      "min": 8,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "leg-extension",
+      "sets": 2,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "standing-calf-raise",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "plank",
+      "sets": 2,
+      "min": 30,
+      "max": 45,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "upper-legs-4-3",
+    "name": "Upper body 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "machine-chest-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "seated-cable-row",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "lateral-raise",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "face-pull",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "upper-legs-4-4",
+    "name": "Legs 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "deadlift",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "leg-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "lying-leg-curl",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "seated-calf-raise",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "hanging-knee-raise",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "five-days",
+  "name": "Push, pull, legs, upper, legs",
+  "days": 5,
+  "goals": [
+   "muscle"
+  ],
+  "about": "Three days on their own, then upper body and legs again.",
+  "workouts": [
+   {
+    "id": "five-days-1",
+    "name": "Push",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "lateral-raise",
+      "sets": 3,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "triceps-pushdown",
+      "sets": 3,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "five-days-2",
+    "name": "Pull",
+    "minutes": 35,
+    "exercises": [
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "barbell-row",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "seated-cable-row",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "face-pull",
+      "sets": 2,
+      "min": 12,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "ez-bar-curl",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "five-days-3",
+    "name": "Legs 1",
+    "minutes": 35,
+    "exercises": [
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 3,
+      "min": 8,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "leg-extension",
+      "sets": 2,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "lying-leg-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "standing-calf-raise",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "five-days-4",
+    "name": "Upper body",
+    "minutes": 35,
+    "exercises": [
+     {
+      "exercise": "dumbbell-bench-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "seated-dumbbell-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "chest-supported-row",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "hammer-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "overhead-cable-extension",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "five-days-5",
+    "name": "Legs 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "leg-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "hip-thrust",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "bulgarian-split-squat",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "seated-leg-curl",
+      "sets": 2,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "seated-calf-raise",
+      "sets": 3,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "cable-crunch",
+      "sets": 2,
+      "min": 10,
+      "max": 15,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strength-3",
+  "name": "Strength, three days",
+  "days": 3,
+  "goals": [
+   "strength"
+  ],
+  "about": "Fewer reps and longer rests on the big lifts.",
+  "workouts": [
+   {
+    "id": "strength-3-1",
+    "name": "Strength 1",
+    "minutes": 45,
+    "exercises": [
+     {
+      "exercise": "back-squat",
+      "sets": 4,
+      "min": 3,
+      "max": 5,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 4,
+      "min": 3,
+      "max": 5,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "barbell-row",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "plank",
+      "sets": 2,
+      "min": 30,
+      "max": 45,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strength-3-2",
+    "name": "Strength 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "deadlift",
+      "sets": 3,
+      "min": 3,
+      "max": 5,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 4,
+      "min": 3,
+      "max": 5,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "lying-leg-curl",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "strength-3-3",
+    "name": "Strength 3",
+    "minutes": 45,
+    "exercises": [
+     {
+      "exercise": "front-squat",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 180
+     },
+     {
+      "exercise": "close-grip-bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 2,
+      "min": 6,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "chest-supported-row",
+      "sets": 3,
+      "min": 6,
+      "max": 10,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "pallof-press",
+      "sets": 2,
+      "min": 10,
+      "max": 10,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strong-fast-2",
+  "name": "Strong and fast, twice a week",
+  "days": 2,
+  "goals": [
+   "speed",
+   "strength"
+  ],
+  "about": "A jump or a throw first, then one leg lift, a push and a pull. It suits people who box a few times a week.",
+  "workouts": [
+   {
+    "id": "strong-fast-2-1",
+    "name": "Strong and fast 1",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "squat-jump",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "landmine-press",
+      "sets": 3,
+      "min": 6,
+      "max": 8,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "side-plank",
+      "sets": 2,
+      "min": 20,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-2-2",
+    "name": "Strong and fast 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "medicine-ball-side-throw",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "trap-bar-deadlift",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "one-arm-dumbbell-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "suitcase-carry",
+      "sets": 2,
+      "min": 30,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strong-fast-3",
+  "name": "Strong and fast, three days",
+  "days": 3,
+  "goals": [
+   "speed",
+   "strength"
+  ],
+  "about": "Full body each day, with something fast at the start while you’re fresh.",
+  "workouts": [
+   {
+    "id": "strong-fast-3-1",
+    "name": "Strong and fast 1",
+    "minutes": 45,
+    "exercises": [
+     {
+      "exercise": "squat-jump",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "medicine-ball-side-throw",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "side-plank",
+      "sets": 2,
+      "min": 20,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-3-2",
+    "name": "Strong and fast 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "medicine-ball-side-throw",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "trap-bar-deadlift",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "overhead-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "one-arm-dumbbell-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "suitcase-carry",
+      "sets": 2,
+      "min": 30,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-3-3",
+    "name": "Strong and fast 3",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "landmine-punch",
+      "sets": 3,
+      "min": 5,
+      "max": 5,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "bulgarian-split-squat",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "dumbbell-romanian-deadlift",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "chest-supported-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "face-pull",
+      "sets": 2,
+      "min": 15,
+      "max": 15,
+      "restSeconds": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "strong-fast-4",
+  "name": "Strong and fast, four days",
+  "days": 4,
+  "goals": [
+   "speed",
+   "strength"
+  ],
+  "about": "Upper body and legs twice each, with jumps, throws and swings.",
+  "workouts": [
+   {
+    "id": "strong-fast-4-1",
+    "name": "Upper body 1",
+    "minutes": 45,
+    "exercises": [
+     {
+      "exercise": "landmine-punch",
+      "sets": 3,
+      "min": 5,
+      "max": 5,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "bench-press",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "pull-up",
+      "sets": 3,
+      "min": 5,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "standing-dumbbell-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "one-arm-dumbbell-row",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "face-pull",
+      "sets": 2,
+      "min": 15,
+      "max": 15,
+      "restSeconds": 60
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-4-2",
+    "name": "Legs 1",
+    "minutes": 35,
+    "exercises": [
+     {
+      "exercise": "squat-jump",
+      "sets": 3,
+      "min": 3,
+      "max": 3,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "back-squat",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "romanian-deadlift",
+      "sets": 3,
+      "min": 8,
+      "max": 8,
+      "restSeconds": 120
+     },
+     {
+      "exercise": "walking-lunge",
+      "sets": 2,
+      "min": 8,
+      "max": 8,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "pallof-press",
+      "sets": 2,
+      "min": 10,
+      "max": 10,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-4-3",
+    "name": "Upper body 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "medicine-ball-side-throw",
+      "sets": 3,
+      "min": 4,
+      "max": 4,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "incline-dumbbell-press",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "chest-supported-row",
+      "sets": 3,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "landmine-press",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 2,
+      "min": 8,
+      "max": 12,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "side-plank",
+      "sets": 2,
+      "min": 20,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "strong-fast-4-4",
+    "name": "Legs 2",
+    "minutes": 40,
+    "exercises": [
+     {
+      "exercise": "kettlebell-swing",
+      "sets": 4,
+      "min": 5,
+      "max": 5,
+      "restSeconds": 75
+     },
+     {
+      "exercise": "trap-bar-deadlift",
+      "sets": 3,
+      "min": 4,
+      "max": 6,
+      "restSeconds": 150
+     },
+     {
+      "exercise": "bulgarian-split-squat",
+      "sets": 3,
+      "min": 8,
+      "max": 8,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "seated-leg-curl",
+      "sets": 2,
+      "min": 12,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "suitcase-carry",
+      "sets": 2,
+      "min": 30,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "new-to-lifting",
+  "name": "New to lifting",
+  "days": 2,
+  "goals": [
+   "start"
+  ],
+  "about": "Two short workouts with exercises that are easy to learn. Take turns, two or three times a week. After a couple of weeks, do each one for two sets.",
+  "workouts": [
+   {
+    "id": "new-to-lifting-1",
+    "name": "Start 1",
+    "minutes": 15,
+    "exercises": [
+     {
+      "exercise": "goblet-squat",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "hands-up-press-up",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "seated-cable-row",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "kettlebell-deadlift",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "dead-bug",
+      "sets": 1,
+      "min": 8,
+      "max": 10,
+      "restSeconds": 45
+     }
+    ]
+   },
+   {
+    "id": "new-to-lifting-2",
+    "name": "Start 2",
+    "minutes": 15,
+    "exercises": [
+     {
+      "exercise": "kettlebell-deadlift",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 90
+     },
+     {
+      "exercise": "dumbbell-bench-press",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "lat-pulldown",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "bodyweight-split-squat",
+      "sets": 1,
+      "min": 10,
+      "max": 12,
+      "restSeconds": 60
+     },
+     {
+      "exercise": "side-plank",
+      "sets": 1,
+      "min": 20,
+      "max": 30,
+      "restSeconds": 45
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,4645 @@
+[
+ {
+  "id": "back-squat",
+  "name": "Back squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "front-squat",
+  "name": "Front squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Upper back",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "box-squat",
+  "name": "Box squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack",
+    "box"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "smith-machine-squat",
+  "name": "Smith machine squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "Smith machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "hack-squat",
+  "name": "Hack squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "hack squat machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "leg-press",
+  "name": "Leg press",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "leg press"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "hack-squat",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "goblet-squat",
+  "name": "Goblet squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "dumbbell"
+   ],
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "dumbbell-squat",
+  "name": "Dumbbell squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "landmine-squat",
+  "name": "Landmine squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "landmine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "band-squat",
+  "name": "Band squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "bodyweight-squat",
+  "name": "Bodyweight squat",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "wall-sit",
+  "name": "Wall sit",
+  "group": "legs",
+  "movement": "Squat",
+  "main": "Quads",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "goblet-squat",
+   "leg-press",
+   "bodyweight-squat"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "deadlift",
+  "name": "Deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Lower back",
+   "Quads",
+   "Upper back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "trap-bar-deadlift",
+  "name": "Trap bar deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Quads",
+   "Hamstrings",
+   "Lower back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "trap bar"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "sumo-deadlift",
+  "name": "Sumo deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Quads",
+   "Hamstrings",
+   "Lower back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "romanian-deadlift",
+  "name": "Romanian deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes",
+   "Lower back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-romanian-deadlift",
+  "name": "Dumbbell Romanian deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes",
+   "Lower back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "single-leg-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "single-leg-romanian-deadlift",
+  "name": "Single-leg Romanian deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "dumbbell"
+   ],
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "kettlebell-deadlift",
+  "name": "Kettlebell deadlift",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "good-morning",
+  "name": "Good morning",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "back-extension",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-good-morning",
+  "name": "Band good morning",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "back-extension",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hip-thrust",
+  "name": "Hip thrust",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-hip-thrust",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "dumbbell-hip-thrust",
+  "name": "Dumbbell hip thrust",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbell",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "cable-pull-through",
+  "name": "Cable pull-through",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-hip-thrust",
+   "back-extension",
+   "glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "back-extension",
+  "name": "Back extension",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Lower back",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "back extension bench"
+   ]
+  ],
+  "load": "added",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "superman"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "superman",
+  "name": "Superman",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Lower back",
+  "also": [
+   "Glutes",
+   "Upper back"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "back-extension"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "glute-bridge",
+  "name": "Glute bridge",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-hip-thrust",
+   "cable-pull-through",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "single-leg-glute-bridge",
+  "name": "Single-leg glute bridge",
+  "group": "legs",
+  "movement": "Hinge",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-hip-thrust",
+   "cable-pull-through",
+   "glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "barbell-reverse-lunge",
+  "name": "Barbell reverse lunge",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "reverse-lunge",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "name": "Bulgarian split squat",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "smith-machine-split-squat",
+   "bodyweight-split-squat"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "dumbbell-split-squat",
+  "name": "Dumbbell split squat",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "reverse-lunge",
+   "smith-machine-split-squat",
+   "bodyweight-split-squat"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "walking-lunge",
+  "name": "Walking lunge",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "reverse-lunge",
+  "name": "Reverse lunge",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "lateral-lunge",
+  "name": "Lateral lunge",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Inner thighs"
+  ],
+  "kit": [
+   [
+    "dumbbell"
+   ],
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "reverse-lunge",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "step-up",
+  "name": "Step-up",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "box"
+   ],
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "smith-machine-split-squat",
+  "name": "Smith machine split squat",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   [
+    "Smith machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "leg-press",
+   "bodyweight-split-squat"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "bodyweight-lunge",
+  "name": "Bodyweight lunge",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "reverse-lunge",
+   "smith-machine-split-squat",
+   "bodyweight-split-squat"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "bodyweight-split-squat",
+  "name": "Bodyweight split squat",
+  "group": "legs",
+  "movement": "Lunge",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-split-squat",
+   "smith-machine-split-squat",
+   "bodyweight-lunge"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "bench-press",
+  "name": "Bench press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "incline-bench-press",
+  "name": "Incline bench press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Front shoulders",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack",
+    "adjustable bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "incline-dumbbell-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-bench-press",
+  "name": "Dumbbell bench press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "incline-dumbbell-press",
+  "name": "Incline dumbbell press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Front shoulders",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "adjustable bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-floor-press",
+  "name": "Dumbbell floor press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "machine-chest-press",
+  "name": "Machine chest press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "chest press machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "cable-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "smith-machine-bench-press",
+  "name": "Smith machine bench press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "Smith machine",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-chest-press",
+  "name": "Cable chest press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dips",
+  "name": "Dips",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "dip bars"
+   ]
+  ],
+  "load": "added",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "press-up",
+  "name": "Press-up",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders",
+   "Abs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "added",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "machine-chest-press",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "feet-up-press-up",
+  "name": "Feet-up press-up",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Front shoulders",
+   "Triceps",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "bench"
+   ],
+   [
+    "box"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hands-up-press-up",
+  "name": "Hands-up press-up",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "bench"
+   ],
+   [
+    "box"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "machine-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-chest-press",
+  "name": "Band chest press",
+  "group": "push",
+  "movement": "Push",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "cable-chest-press",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-fly",
+  "name": "Cable fly",
+  "group": "push",
+  "movement": "Chest, small",
+  "main": "Chest",
+  "also": [
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-fly",
+   "machine-fly",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-fly",
+  "name": "Dumbbell fly",
+  "group": "push",
+  "movement": "Chest, small",
+  "main": "Chest",
+  "also": [
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-bench-press",
+   "cable-fly",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "machine-fly",
+  "name": "Machine fly",
+  "group": "push",
+  "movement": "Chest, small",
+  "main": "Chest",
+  "also": [
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "fly machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-fly",
+   "cable-fly",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "overhead-press",
+  "name": "Overhead press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "push-press",
+  "name": "Push press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders",
+   "Quads",
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "seated-dumbbell-press",
+  "name": "Seated dumbbell press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "standing-dumbbell-press",
+  "name": "Standing dumbbell press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "seated-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "arnold-press",
+  "name": "Arnold press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Side shoulders",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "seated-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "machine-shoulder-press",
+  "name": "Machine shoulder press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders"
+  ],
+  "kit": [
+   [
+    "shoulder press machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "seated-dumbbell-press",
+   "smith-machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "smith-machine-shoulder-press",
+  "name": "Smith machine shoulder press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders"
+  ],
+  "kit": [
+   [
+    "Smith machine",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "seated-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "landmine-press",
+  "name": "Landmine press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Chest",
+   "Triceps",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "landmine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "kettlebell-press",
+  "name": "Kettlebell press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-overhead-press",
+  "name": "Band overhead press",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press",
+   "pike-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "pike-press-up",
+  "name": "Pike press-up",
+  "group": "push",
+  "movement": "Overhead",
+  "main": "Front shoulders",
+  "also": [
+   "Triceps",
+   "Side shoulders"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-dumbbell-press",
+   "machine-shoulder-press"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "barbell-row",
+  "name": "Barbell row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "one-arm-dumbbell-row",
+  "name": "One-arm dumbbell row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbell",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "chest-supported-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "chest-supported-row",
+  "name": "Chest-supported row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "adjustable bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "machine-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "seated-cable-row",
+  "name": "Seated cable row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "machine-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "machine-row",
+  "name": "Machine row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "row machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "chest-supported-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "landmine-row",
+  "name": "Landmine row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders",
+   "Lower back"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "landmine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "inverted-row",
+  "name": "Inverted row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack"
+   ],
+   [
+    "Smith machine"
+   ],
+   [
+    "straps"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "kettlebell-row",
+  "name": "Kettlebell row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "one-arm-cable-row"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "one-arm-cable-row",
+  "name": "One-arm cable row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-row",
+  "name": "Band row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Rear shoulders"
+  ],
+  "kit": [
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "pull-up",
+  "name": "Pull-up",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "pull-up bar"
+   ]
+  ],
+  "load": "added",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "chin-up",
+  "name": "Chin-up",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "pull-up bar"
+   ]
+  ],
+  "load": "added",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "close-grip-pulldown"
+  ],
+  "later": {
+   "cutOrder": 1,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-assisted-pull-up",
+  "name": "Band-assisted pull-up",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "pull-up bar",
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "machine-assisted-pull-up",
+  "name": "Machine-assisted pull-up",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "assisted pull-up machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "lat-pulldown",
+  "name": "Lat pulldown",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "pulldown machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "one-arm-cable-pulldown"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "close-grip-pulldown",
+  "name": "Close-grip pulldown",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "pulldown machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "one-arm-cable-pulldown"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "one-arm-cable-pulldown",
+  "name": "One-arm cable pulldown",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-pulldown",
+  "name": "Band pulldown",
+  "group": "pull",
+  "movement": "Pull-down",
+  "main": "Lats",
+  "also": [
+   "Biceps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "straight-arm-pulldown",
+  "name": "Straight-arm pulldown",
+  "group": "pull",
+  "movement": "Back, small",
+  "main": "Lats",
+  "also": [
+   "Triceps",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-pullover",
+   "lat-pulldown"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-pullover",
+  "name": "Dumbbell pullover",
+  "group": "pull",
+  "movement": "Back, small",
+  "main": "Lats",
+  "also": [
+   "Chest",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "dumbbell",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "straight-arm-pulldown"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "lateral-raise",
+  "name": "Lateral raise",
+  "group": "push",
+  "movement": "Shoulders, small",
+  "main": "Side shoulders",
+  "also": [
+   "Traps"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-lateral-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-lateral-raise",
+  "name": "Cable lateral raise",
+  "group": "push",
+  "movement": "Shoulders, small",
+  "main": "Side shoulders",
+  "also": [
+   "Traps"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "lateral-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-lateral-raise",
+  "name": "Band lateral raise",
+  "group": "push",
+  "movement": "Shoulders, small",
+  "main": "Side shoulders",
+  "also": [
+   "Traps"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "lateral-raise",
+   "cable-lateral-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "rear-shoulder-raise",
+  "name": "Rear shoulder raise",
+  "group": "pull",
+  "movement": "Rear shoulders, small",
+  "main": "Rear shoulders",
+  "also": [
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "chest-supported-row",
+   "face-pull"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "face-pull",
+  "name": "Face pull",
+  "group": "pull",
+  "movement": "Rear shoulders, small",
+  "main": "Rear shoulders",
+  "also": [
+   "Upper back",
+   "Traps"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "rear-shoulder-raise",
+   "reverse-machine-fly"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "reverse-machine-fly",
+  "name": "Reverse machine fly",
+  "group": "pull",
+  "movement": "Rear shoulders, small",
+  "main": "Rear shoulders",
+  "also": [
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "fly machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "rear-shoulder-raise",
+   "face-pull"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-pull-apart",
+  "name": "Band pull-apart",
+  "group": "pull",
+  "movement": "Rear shoulders, small",
+  "main": "Rear shoulders",
+  "also": [
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "rear-shoulder-raise",
+   "face-pull"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-shrug",
+  "name": "Dumbbell shrug",
+  "group": "pull",
+  "movement": "Traps, small",
+  "main": "Traps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "farmers-carry"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "leg-extension",
+  "name": "Leg extension",
+  "group": "legs",
+  "movement": "Quads, small",
+  "main": "Quads",
+  "also": [],
+  "kit": [
+   [
+    "leg extension machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-split-squat",
+   "leg-press",
+   "wall-sit"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "lying-leg-curl",
+  "name": "Lying leg curl",
+  "group": "legs",
+  "movement": "Hamstrings, small",
+  "main": "Hamstrings",
+  "also": [
+   "Calves"
+  ],
+  "kit": [
+   [
+    "leg curl machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "seated-leg-curl",
+   "sliding-leg-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "seated-leg-curl",
+  "name": "Seated leg curl",
+  "group": "legs",
+  "movement": "Hamstrings, small",
+  "main": "Hamstrings",
+  "also": [
+   "Calves"
+  ],
+  "kit": [
+   [
+    "leg curl machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "lying-leg-curl",
+   "sliding-leg-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "swiss-ball-leg-curl",
+  "name": "Swiss ball leg curl",
+  "group": "legs",
+  "movement": "Hamstrings, small",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "Swiss ball"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "lying-leg-curl",
+   "sliding-leg-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "sliding-leg-curl",
+  "name": "Sliding leg curl",
+  "group": "legs",
+  "movement": "Hamstrings, small",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "lying-leg-curl",
+   "single-leg-glute-bridge"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "nordic-curl",
+  "name": "Nordic curl",
+  "group": "legs",
+  "movement": "Hamstrings, small",
+  "main": "Hamstrings",
+  "also": [
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "something to hold your feet"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-romanian-deadlift",
+   "lying-leg-curl",
+   "sliding-leg-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "barbell-curl",
+  "name": "Barbell curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "ez-bar-curl",
+  "name": "EZ-bar curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "EZ bar"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-curl",
+  "name": "Dumbbell curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "hammer-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hammer-curl",
+  "name": "Hammer curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "incline-dumbbell-curl",
+  "name": "Incline dumbbell curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "dumbbells",
+    "adjustable bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-curl",
+  "name": "Cable curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-curl",
+  "name": "Band curl",
+  "group": "pull",
+  "movement": "Biceps, small",
+  "main": "Biceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "bands"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-curl",
+   "cable-curl"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "close-grip-bench-press",
+  "name": "Close-grip bench press",
+  "group": "push",
+  "movement": "Triceps, big",
+  "main": "Triceps",
+  "also": [
+   "Chest",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "rack",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "close-grip-press-up",
+  "name": "Close-grip press-up",
+  "group": "push",
+  "movement": "Triceps, big",
+  "main": "Triceps",
+  "also": [
+   "Chest",
+   "Front shoulders",
+   "Abs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "triceps-pushdown",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "bench-dip",
+  "name": "Bench dip",
+  "group": "push",
+  "movement": "Triceps, big",
+  "main": "Triceps",
+  "also": [
+   "Chest",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "bench"
+   ],
+   [
+    "box"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "overhead-dumbbell-extension",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "triceps-pushdown",
+  "name": "Triceps pushdown",
+  "group": "push",
+  "movement": "Triceps, small",
+  "main": "Triceps",
+  "also": [],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "overhead-dumbbell-extension",
+   "overhead-cable-extension",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "overhead-cable-extension",
+  "name": "Overhead cable extension",
+  "group": "push",
+  "movement": "Triceps, small",
+  "main": "Triceps",
+  "also": [],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "overhead-dumbbell-extension",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "skull-crusher",
+  "name": "Skull crusher",
+  "group": "push",
+  "movement": "Triceps, small",
+  "main": "Triceps",
+  "also": [
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "EZ bar",
+    "bench"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "overhead-dumbbell-extension",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "overhead-dumbbell-extension",
+  "name": "Overhead dumbbell extension",
+  "group": "push",
+  "movement": "Triceps, small",
+  "main": "Triceps",
+  "also": [],
+  "kit": [
+   [
+    "dumbbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-floor-press",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-pushdown",
+  "name": "Band pushdown",
+  "group": "push",
+  "movement": "Triceps, small",
+  "main": "Triceps",
+  "also": [],
+  "kit": [
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "overhead-dumbbell-extension",
+   "triceps-pushdown",
+   "close-grip-press-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "standing-calf-raise",
+  "name": "Standing calf raise",
+  "group": "legs",
+  "movement": "Calves, small",
+  "main": "Calves",
+  "also": [],
+  "kit": [
+   [
+    "calf raise machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-calf-raise",
+   "leg-press-calf-raise",
+   "bodyweight-calf-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "seated-calf-raise",
+  "name": "Seated calf raise",
+  "group": "legs",
+  "movement": "Calves, small",
+  "main": "Calves",
+  "also": [],
+  "kit": [
+   [
+    "seated calf machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-calf-raise",
+   "standing-calf-raise",
+   "bodyweight-calf-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "leg-press-calf-raise",
+  "name": "Leg press calf raise",
+  "group": "legs",
+  "movement": "Calves, small",
+  "main": "Calves",
+  "also": [],
+  "kit": [
+   [
+    "leg press"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-calf-raise",
+   "standing-calf-raise",
+   "bodyweight-calf-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dumbbell-calf-raise",
+  "name": "Dumbbell calf raise",
+  "group": "legs",
+  "movement": "Calves, small",
+  "main": "Calves",
+  "also": [],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "standing-calf-raise",
+   "bodyweight-calf-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "bodyweight-calf-raise",
+  "name": "Bodyweight calf raise",
+  "group": "legs",
+  "movement": "Calves, small",
+  "main": "Calves",
+  "also": [],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-calf-raise",
+   "standing-calf-raise"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "plank",
+  "name": "Plank",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [
+   "Obliques"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "dead-bug"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "side-plank",
+  "name": "Side plank",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Obliques",
+  "also": [
+   "Abs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": true,
+  "swaps": [
+   "suitcase-carry",
+   "pallof-press",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hollow-hold",
+  "name": "Hollow hold",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "dead-bug"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "dead-bug",
+  "name": "Dead bug",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [
+   "Obliques"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "plank"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "ab-wheel-rollout",
+  "name": "Ab wheel rollout",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [
+   "Lats",
+   "Obliques"
+  ],
+  "kit": [
+   [
+    "ab wheel"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-crunch",
+   "plank"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "pallof-press",
+  "name": "Pallof press",
+  "group": "core",
+  "movement": "Core, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ],
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "suitcase-carry",
+   "cable-woodchop",
+   "side-plank"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-woodchop",
+  "name": "Cable woodchop",
+  "group": "core",
+  "movement": "Core, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "suitcase-carry",
+   "pallof-press",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "landmine-rotation",
+  "name": "Landmine rotation",
+  "group": "core",
+  "movement": "Core, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "landmine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "suitcase-carry",
+   "cable-woodchop",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "russian-twist",
+  "name": "Russian twist",
+  "group": "core",
+  "movement": "Core, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "suitcase-carry",
+   "cable-woodchop",
+   "side-plank"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hanging-knee-raise",
+  "name": "Hanging knee raise",
+  "group": "core",
+  "movement": "Core, bend",
+  "main": "Abs",
+  "also": [
+   "Obliques",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "pull-up bar"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-crunch",
+   "reverse-crunch"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "hanging-leg-raise",
+  "name": "Hanging leg raise",
+  "group": "core",
+  "movement": "Core, bend",
+  "main": "Abs",
+  "also": [
+   "Obliques",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "pull-up bar"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-crunch",
+   "reverse-crunch"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-crunch",
+  "name": "Cable crunch",
+  "group": "core",
+  "movement": "Core, bend",
+  "main": "Abs",
+  "also": [
+   "Obliques"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "reverse-crunch"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "reverse-crunch",
+  "name": "Reverse crunch",
+  "group": "core",
+  "movement": "Core, bend",
+  "main": "Abs",
+  "also": [
+   "Obliques"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-crunch",
+   "sit-up"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "sit-up",
+  "name": "Sit-up",
+  "group": "core",
+  "movement": "Core, bend",
+  "main": "Abs",
+  "also": [
+   "Obliques"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-crunch",
+   "reverse-crunch"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "farmers-carry",
+  "name": "Farmer's carry",
+  "group": "core",
+  "movement": "Carry",
+  "main": "Forearms",
+  "also": [
+   "Traps",
+   "Abs",
+   "Obliques",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ],
+   [
+    "kettlebells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "suitcase-carry"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "suitcase-carry",
+  "name": "Suitcase carry",
+  "group": "core",
+  "movement": "Carry",
+  "main": "Obliques",
+  "also": [
+   "Forearms",
+   "Traps"
+  ],
+  "kit": [
+   [
+    "dumbbell"
+   ],
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "seconds",
+  "eachSide": true,
+  "swaps": [
+   "farmers-carry",
+   "pallof-press",
+   "side-plank"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "kettlebell-swing",
+  "name": "Kettlebell swing",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Lower back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-snatch",
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "hang-power-clean",
+  "name": "Hang power clean",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Quads",
+   "Traps",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "barbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-snatch",
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 2,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "box-jump",
+  "name": "Box jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Calves"
+  ],
+  "kit": [
+   [
+    "box"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "squat-jump",
+  "name": "Squat jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Calves"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "split-squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "broad-jump",
+  "name": "Broad jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Quads",
+   "Hamstrings",
+   "Calves"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-snatch",
+   "skater-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "medicine-ball-chest-throw",
+  "name": "Medicine ball chest throw",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "medicine ball",
+    "wall"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 1,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-punch",
+   "explosive-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "medicine-ball-slam",
+  "name": "Medicine ball slam",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Abs",
+  "also": [
+   "Lats",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "medicine ball"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 1,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "medicine-ball-side-throw",
+  "name": "Medicine ball side throw",
+  "group": "fast",
+  "movement": "Power, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs",
+   "Front shoulders"
+  ],
+  "kit": [
+   [
+    "medicine ball",
+    "wall"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 1,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "cable-woodchop",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "kettlebell-clean",
+  "name": "Kettlebell clean",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Upper back",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-snatch",
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "kettlebell-snatch",
+  "name": "Kettlebell snatch",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Front shoulders",
+   "Upper back"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-snatch",
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "dumbbell-snatch",
+  "name": "Dumbbell snatch",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Hamstrings",
+   "Quads",
+   "Front shoulders",
+   "Traps"
+  ],
+  "kit": [
+   [
+    "dumbbell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "trap-bar-jump",
+  "name": "Trap bar jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Calves"
+  ],
+  "kit": [
+   [
+    "trap bar"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "dumbbell-squat-jump",
+  "name": "Dumbbell squat jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Calves"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "box-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "split-squat-jump",
+  "name": "Split squat jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Calves"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "skater-jump",
+  "name": "Skater jump",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Glutes",
+  "also": [
+   "Quads",
+   "Calves",
+   "Inner thighs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dumbbell-snatch",
+   "broad-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "sled-push",
+  "name": "Sled push",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Glutes",
+   "Hamstrings",
+   "Calves"
+  ],
+  "kit": [
+   [
+    "sled"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "burpee",
+  "name": "Burpee",
+  "group": "fast",
+  "movement": "Power, legs",
+  "main": "Quads",
+  "also": [
+   "Chest",
+   "Triceps",
+   "Abs"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "dumbbell-squat-jump",
+   "squat-jump"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "a lot"
+  }
+ },
+ {
+  "id": "explosive-press-up",
+  "name": "Explosive press-up",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Chest",
+  "also": [
+   "Triceps",
+   "Front shoulders"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [
+   "cable-punch",
+   "press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "landmine-punch",
+  "name": "Landmine punch",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Front shoulders",
+  "also": [
+   "Chest",
+   "Triceps",
+   "Obliques"
+  ],
+  "kit": [
+   [
+    "barbell",
+    "landmine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "cable-punch",
+   "explosive-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "cable-punch",
+  "name": "Cable punch",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Front shoulders",
+  "also": [
+   "Chest",
+   "Triceps",
+   "Obliques"
+  ],
+  "kit": [
+   [
+    "cable machine"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2.5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "explosive-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "band-punch",
+  "name": "Band punch",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Front shoulders",
+  "also": [
+   "Chest",
+   "Triceps",
+   "Obliques"
+  ],
+  "kit": [
+   [
+    "bands",
+    "anchor point"
+   ]
+  ],
+  "load": "band",
+  "stepKg": null,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "cable-punch",
+   "explosive-press-up"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Battle ropes",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Front shoulders",
+  "also": [
+   "Upper back",
+   "Abs",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "battle ropes"
+   ]
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "medicine-ball-overhead-throw",
+  "name": "Medicine ball overhead throw",
+  "group": "fast",
+  "movement": "Power, arms",
+  "main": "Lats",
+  "also": [
+   "Abs",
+   "Triceps"
+  ],
+  "kit": [
+   [
+    "medicine ball",
+    "wall"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 1,
+  "measure": "reps",
+  "eachSide": false,
+  "swaps": [],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "medicine-ball-scoop-throw",
+  "name": "Medicine ball scoop throw",
+  "group": "fast",
+  "movement": "Power, twist",
+  "main": "Obliques",
+  "also": [
+   "Glutes",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "medicine ball",
+    "wall"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 1,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "cable-woodchop",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "sledgehammer-on-a-tyre",
+  "name": "Sledgehammer on a tyre",
+  "group": "fast",
+  "movement": "Power, twist",
+  "main": "Obliques",
+  "also": [
+   "Abs",
+   "Lats",
+   "Forearms"
+  ],
+  "kit": [
+   [
+    "sledgehammer",
+    "tyre"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 5,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "cable-woodchop",
+   "russian-twist"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "renegade-row",
+  "name": "Renegade row",
+  "group": "pull",
+  "movement": "Row",
+  "main": "Upper back",
+  "also": [
+   "Lats",
+   "Biceps",
+   "Abs"
+  ],
+  "kit": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 2,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "one-arm-dumbbell-row",
+   "seated-cable-row"
+  ],
+  "later": {
+   "cutOrder": 3,
+   "kneeBend": "no"
+  }
+ },
+ {
+  "id": "turkish-get-up",
+  "name": "Turkish get-up",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [
+   "Front shoulders",
+   "Obliques",
+   "Glutes"
+  ],
+  "kit": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "load": "weight",
+  "stepKg": 4,
+  "measure": "reps",
+  "eachSide": true,
+  "swaps": [
+   "dead-bug"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ },
+ {
+  "id": "bear-crawl",
+  "name": "Bear crawl",
+  "group": "core",
+  "movement": "Core, hold still",
+  "main": "Abs",
+  "also": [
+   "Front shoulders",
+   "Quads"
+  ],
+  "kit": [
+   []
+  ],
+  "load": "bodyweight",
+  "stepKg": null,
+  "measure": "seconds",
+  "eachSide": false,
+  "swaps": [
+   "plank"
+  ],
+  "later": {
+   "cutOrder": 4,
+   "kneeBend": "a bit"
+  }
+ }
+]

@@ -1,0 +1,38 @@
+/* Taken from design/screens.html. Set once here, and used everywhere. */
+@theme {
+  --font-sans: "Figtree", system-ui, sans-serif;
+
+  --color-base: #0b0705;
+  --color-ink: #f6f5f4;
+  --color-dim: #aaa5a2;
+  --color-hairline: rgb(255 255 255 / 0.1);
+  --color-control: rgb(255 255 255 / 0.085);
+  --color-pane: rgb(60 34 24 / 0.72); /* when there's no WebGL */
+  --color-pane-solid: #1c1310; /* high contrast, or reduced transparency */
+
+  --color-ember: #ff6426;
+  --color-ember-light: #ff8d47;
+  --color-ember-deep: #ff5a1c;
+  --color-on-ember: #1a0702;
+
+  --radius-main: 36px;
+  --radius-pane: 34px;
+  --radius-button: 26px;
+  --radius-control: 20px;
+
+  --spacing-screen: 22px; /* the space at the sides */
+
+  --text-body: 17px;
+  --text-body--line-height: 23px;
+  --text-small: 15px;
+  --text-small--line-height: 20px;
+  --text-title: 30px;
+  --text-title--line-height: 36px;
+  --text-heading: 27px;
+  --text-heading--line-height: 32px;
+  --text-number: 92px;
+  --text-number--line-height: 88px;
+  --text-clock: 122px;
+  --text-clock--line-height: 112px;
+}
+/* On short screens (760 px high or less) numbers are 76 px and the clock is 92 px. */
