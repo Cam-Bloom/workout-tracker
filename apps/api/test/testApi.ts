@@ -1,0 +1,40 @@
+import { createApi } from '../src/api.ts'
+import { createAuth } from '../src/auth/auth.ts'
+import { openPglite } from '../src/db/pglite.ts'
+
+const app = 'http://localhost:5173'
+
+type Options = { method?: string; body?: unknown; cookie?: string; from?: string }
+
+/** The whole API with an empty database, and the codes it would have emailed. */
+export async function startApi() {
+  const codes = new Map<string, string>()
+  const db = await openPglite()
+  const auth = createAuth(db, {
+    hosts: ['localhost:5173'],
+    secret: 'only for tests, and at least 32 letters',
+    sendCode: async (email, code) => void codes.set(email, code),
+  })
+  const api = createApi(auth)
+
+  function request(path: string, { method = 'GET', body, cookie = '', from = app }: Options = {}) {
+    const headers = { host: 'localhost:5173', origin: from, cookie, 'content-type': 'application/json' }
+    return api.request(`${app}/api${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined })
+  }
+
+  async function askForCode(email: string): Promise<string> {
+    await request('/auth/email-otp/send-verification-otp', { method: 'POST', body: { email, type: 'sign-in' } })
+    return codes.get(email) ?? ''
+  }
+
+  const useCode = (email: string, otp: string) =>
+    request('/auth/sign-in/email-otp', { method: 'POST', body: { email, otp } })
+
+  /** Gives back the cookie that shows who you are. */
+  async function signIn(email: string): Promise<string> {
+    const response = await useCode(email, await askForCode(email))
+    return response.headers.getSetCookie().map((cookie) => cookie.split(';')[0]).join('; ')
+  }
+
+  return { db, request, askForCode, useCode, signIn }
+}

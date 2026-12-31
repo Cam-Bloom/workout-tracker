@@ -1,3 +1,6 @@
 packages:
   - apps/*
   - packages/*
+# Packages that want to run a script when they're installed. esbuild works without its one.
+allowBuilds:
+  esbuild: false
