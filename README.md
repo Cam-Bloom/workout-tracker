@@ -22,7 +22,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | Part | What it does | Open this first |
 | --- | --- | --- |
 | Web app | The screens. Each file in `app/routes` is a page | `apps/web/app/root.tsx` |
-| Rules | What to aim for next time. It's plain sums, with no screens or saving in it | `packages/rules/src/nextTarget.ts` |
+| Rules | What to aim for next, and what happens to a workout as you log it. There are no screens and no saving in it | `packages/rules/src/session.ts` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |

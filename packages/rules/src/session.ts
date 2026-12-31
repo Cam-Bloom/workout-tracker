@@ -1,0 +1,124 @@
+import { getExercise, type LoggedSet, type Session, type SessionExercise, type Workout } from '@workout/shared'
+
+// Every function here takes a session and gives back a changed copy. None of them save it.
+// The time and the IDs are passed in, so the tests can choose them.
+
+export type Moment = { now: string; newId: () => string }
+
+/** What you did in a set. The amount is reps, or seconds if that's how the exercise is measured. */
+export type SetNumbers = { kg: number | null; amount: number }
+
+export function startSession(workout: Workout, { now, newId }: Moment): Session {
+  return {
+    id: newId(),
+    workoutId: workout.id,
+    name: workout.name,
+    plannedFor: null,
+    startedAt: now,
+    finishedAt: null,
+    updatedAt: now,
+    deletedAt: null,
+    exercises: workout.exercises.map((exercise) => ({
+      ...exercise,
+      id: newId(),
+      skipped: false,
+      swappedFrom: null,
+      logged: [],
+    })),
+  }
+}
+
+/** The first exercise with sets left to do. There isn't one when the workout's done. */
+export function currentExercise(session: Session): SessionExercise | undefined {
+  return session.exercises.find((exercise) => !exercise.skipped && exercise.logged.length < exercise.sets)
+}
+
+/** The set you did most recently, and the exercise it was for. */
+export function lastLogged(session: Session): { exercise: SessionExercise; set: LoggedSet } | undefined {
+  const all = session.exercises.flatMap((exercise) => exercise.logged.map((set) => ({ exercise, set })))
+  return all.reduce<(typeof all)[number] | undefined>(
+    (latest, entry) => (!latest || entry.set.loggedAt >= latest.set.loggedAt ? entry : latest),
+    undefined,
+  )
+}
+
+export function logSet(
+  session: Session,
+  sessionExerciseId: string,
+  numbers: { target: SetNumbers; done: SetNumbers },
+  { now, newId }: Moment,
+): Session {
+  return changeExercise(session, sessionExerciseId, now, (exercise) => {
+    const { target, done } = numbers
+    const inSeconds = getExercise(exercise.exerciseId).measure === 'seconds'
+    const set: LoggedSet = {
+      id: newId(),
+      position: firstFreePlace(exercise.logged),
+      targetKg: target.kg,
+      targetReps: inSeconds ? null : target.amount,
+      targetSeconds: inSeconds ? target.amount : null,
+      kg: done.kg,
+      reps: inSeconds ? null : done.amount,
+      seconds: inSeconds ? done.amount : null,
+      loggedAt: now,
+    }
+    return { ...exercise, logged: [...exercise.logged, set] }
+  })
+}
+
+/** Usually the next one. If you took an earlier set out, it's that one's place. */
+function firstFreePlace(logged: LoggedSet[]): number {
+  const taken = new Set(logged.map((set) => set.position))
+  let place = 0
+  while (taken.has(place)) place += 1
+  return place
+}
+
+/** Changes what you did in a set, and leaves its target and time alone. */
+export function fixSet(session: Session, setId: string, done: SetNumbers, now: string): Session {
+  const exercise = exerciseWithSet(session, setId)
+  return changeExercise(session, exercise.id, now, () => ({
+    ...exercise,
+    logged: exercise.logged.map((set) => {
+      if (set.id !== setId) return set
+      const inSeconds = set.seconds !== null
+      return { ...set, kg: done.kg, reps: inSeconds ? null : done.amount, seconds: inSeconds ? done.amount : null }
+    }),
+  }))
+}
+
+export function removeSet(session: Session, setId: string, now: string): Session {
+  const exercise = exerciseWithSet(session, setId)
+  return changeExercise(session, exercise.id, now, () => ({
+    ...exercise,
+    logged: exercise.logged.filter((set) => set.id !== setId),
+  }))
+}
+
+export function skipExercise(session: Session, sessionExerciseId: string, now: string): Session {
+  return changeExercise(session, sessionExerciseId, now, (exercise) => ({ ...exercise, skipped: true }))
+}
+
+/** Ends at your last set, not now. Otherwise a workout you forgot to finish would last three days. */
+export function finishSession(session: Session, now: string): Session {
+  return { ...session, finishedAt: lastLogged(session)?.set.loggedAt ?? now, updatedAt: now }
+}
+
+function changeExercise(
+  session: Session,
+  sessionExerciseId: string,
+  now: string,
+  change: (exercise: SessionExercise) => SessionExercise,
+): Session {
+  return {
+    ...session,
+    updatedAt: now,
+    exercises: session.exercises.map((exercise) => (exercise.id === sessionExerciseId ? change(exercise) : exercise)),
+  }
+}
+
+function exerciseWithSet(session: Session, setId: string): SessionExercise {
+  const exercise = session.exercises.find(({ logged }) => logged.some((set) => set.id === setId))
+  if (!exercise) throw new Error(`There's no set "${setId}" in this workout`)
+  return exercise
+}
