@@ -61,6 +61,8 @@ export default function SignIn({ loaderData: { before } }: Route.ComponentProps)
       <form id="email" onSubmit={send} noValidate>
         <Field label="Your email" type="email" autoComplete="email" value={email} onChange={setEmail} />
       </form>
+      <p className="mt-6">Signing in means you’re happy with this:</p>
+      <TextLink to="/privacy">Your data, and the rules</TextLink>
     </Screen>
   )
 }
