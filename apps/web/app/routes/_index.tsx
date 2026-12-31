@@ -5,7 +5,6 @@ import { Link, redirect } from 'react-router'
 import { MainButton, MainLink, TextButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
-import { ScreenState } from '../parts/ScreenState'
 import { rightNow } from '../phone/moment'
 import { switchToNewVersion } from '../phone/serviceWorker'
 import { readSessions, readWorkouts } from '../phone/storage'
@@ -22,10 +21,14 @@ export async function clientLoader() {
   if (unfinished && stillTraining(unfinished, rightNow().now)) throw redirect(`/session/${unfinished.id}`)
 
   const inOrder = nextUpFirst(workouts, sessions)
-  return { unfinished, workouts: inOrder.map((workout) => ({ workout, last: lastDone(workout.id, sessions) })) }
+  return {
+    unfinished,
+    workouts: inOrder.map((workout) => ({ workout, last: lastDone(workout.id, sessions) })),
+    firstTime: workouts.length === 0 && sessions.length === 0,
+  }
 }
 
-export default function Workouts({ loaderData: { unfinished, workouts } }: Route.ComponentProps) {
+export default function Workouts({ loaderData: { unfinished, workouts, firstTime } }: Route.ComponentProps) {
   const { start, problem } = useStart()
   const [next, ...others] = workouts
 
@@ -36,9 +39,14 @@ export default function Workouts({ loaderData: { unfinished, workouts } }: Route
 
   if (!next) {
     return (
-      <ScreenState title="No workouts yet" action={<MainLink to="/plans">See the plans</MainLink>}>
-        Start with a ready-made plan.
-      </ScreenState>
+      <Screen problem={problem} action={<MainLink to="/plans">Pick a plan</MainLink>}>
+        <h1 className="font-display text-hero-long font-extrabold">
+          {firstTime ? 'How do you want to start?' : 'No workouts'}
+        </h1>
+        <p className="mt-4 flex-1 text-heading">A ready-made plan is the easiest. You can change anything in it.</p>
+        <TextLink to="/workouts/new">Build my own workout</TextLink>
+        <TextButton onClick={() => start(emptyWorkout)}>Just start lifting</TextButton>
+      </Screen>
     )
   }
 
