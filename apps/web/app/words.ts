@@ -1,5 +1,13 @@
-import { amountOf, weekOf, type LastTime, type Target } from '@workout/rules'
-import { getExercise, type Exercise, type LoggedSet, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
+import { amountOf, loggedSets, sessionMinutes, weekOf, type LastTime, type Target } from '@workout/rules'
+import {
+  getExercise,
+  type Exercise,
+  type LoggedSet,
+  type PlanExercise,
+  type PlanWorkout,
+  type Session,
+  type WorkoutExercise,
+} from '@workout/shared'
 
 // How things are written on screen, so they're the same everywhere.
 
@@ -64,6 +72,12 @@ function usesPair(exercise: Exercise): boolean {
 export function shortDay(time: string): string {
   const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
   return day.format(new Date(time)).replace(',', '')
+}
+
+/** Like "Mon 4 Jan, 14 sets in 42 minutes". */
+export function sessionInWords(session: Session): string {
+  const sets = count(loggedSets(session).length, 'set')
+  return `${shortDay(session.startedAt)}, ${sets} in ${count(sessionMinutes(session), 'minute')}`
 }
 
 /** Like "This week", or "Week of 14 December". It has the year too, if that's changed. */

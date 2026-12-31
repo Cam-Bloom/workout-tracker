@@ -41,6 +41,23 @@ export function addExercises(session: Session, lines: WorkoutExercise[], now: st
   return { ...session, exercises: [...session.exercises, ...lines.map(notStarted)], updatedAt: now }
 }
 
+/** The same exercises again, with new targets. It keeps your swaps, and leaves out anything you skipped. */
+export function sameAgain({ workoutId, name, exercises }: Session): Startable {
+  // If you swapped halfway, the new one only had the sets that were left. This adds the ones before it back on.
+  const setsBefore = ({ swappedFrom }: SessionExercise) =>
+    exercises
+      .filter((other) => other.skipped && (other.swappedFrom ?? other.exerciseId) === swappedFrom)
+      .reduce((total, other) => total + other.logged.length, 0)
+
+  const lines = exercises
+    .filter((exercise) => !exercise.skipped)
+    .map((exercise) => {
+      const { id, exerciseId, sets, min, max, restSeconds } = exercise
+      return { id, exerciseId, sets: sets + setsBefore(exercise), min, max, restSeconds }
+    })
+  return { id: workoutId, name, exercises: lines }
+}
+
 /** Finished, or thrown away. Either way there's nothing left to log in it. */
 export function isOver(session: Session): boolean {
   return session.finishedAt !== null || session.deletedAt !== null

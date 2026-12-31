@@ -11,12 +11,14 @@ import {
   logSet,
   oneMoreSet,
   removeSet,
+  sameAgain,
   skipExercise,
   startSession,
   type SetNumbers,
 } from './session.ts'
 import { moment, upperBody } from './testData.ts'
 import { newLines } from './workouts.ts'
+import { swapExercise } from './swap.ts'
 
 const sixtyForEight = { kg: 60, amount: 8 }
 const start = () => startSession(upperBody, moment('18:00'))
@@ -152,4 +154,20 @@ test('one more set goes back to an exercise you’d finished, for one set', () =
   const more = oneMoreSet(benchDone, idOf(benchDone, 'bench-press'), moment('18:09').now)
   expect(currentExercise(more)?.exerciseId).toBe('bench-press')
   expect(currentExercise(logCurrent(more, '18:11'))?.exerciseId).toBe('plank')
+})
+
+test('doing one again has the same exercises, but none of the sets you logged', () => {
+  const again = startSession(sameAgain(logCurrent(start(), '18:05')), moment('18:00', '2027-01-06'))
+  expect(again).toMatchObject({ workoutId: 'upper-body', name: 'Upper body', finishedAt: null })
+  expect(again.exercises.map(({ exerciseId, sets, logged }) => [exerciseId, sets, logged.length])).toEqual([
+    ['bench-press', 2, 0],
+    ['plank', 1, 0],
+  ])
+})
+
+test('doing one again keeps your swaps and leaves out what you skipped', () => {
+  const benchOnce = logCurrent(start(), '18:05')
+  const swapped = swapExercise(benchOnce, idOf(benchOnce, 'bench-press'), 'press-up', moment('18:06'))
+  const session = skipExercise(swapped, idOf(swapped, 'plank'), moment('18:07').now)
+  expect(sameAgain(session).exercises.map(({ exerciseId, sets }) => [exerciseId, sets])).toEqual([['press-up', 2]])
 })
