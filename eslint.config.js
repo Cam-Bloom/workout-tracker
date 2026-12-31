@@ -12,4 +12,12 @@ export default defineConfig([
     files: ['apps/web/**/*.tsx'],
     extends: [reactHooks.configs.flat.recommended],
   },
+  {
+    // The iPhone app will use these rules too, so they can't depend on anything in the web app.
+    files: ['packages/rules/**/*.ts'],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: ['react', 'react-*', 'hono', 'drizzle-orm', 'node:*'] }],
+      'no-restricted-globals': ['error', 'fetch', 'window', 'document', 'indexedDB', 'localStorage'],
+    },
+  },
 ])
