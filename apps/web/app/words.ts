@@ -50,7 +50,7 @@ export function amountLabel({ measure, eachSide }: Exercise): string {
 }
 
 /** Like "Dumbbells, bench", or "Bench or box" if either will do. */
-export function kitInWords({ kit }: Exercise): string {
+export function kitInWords({ kit }: Pick<Exercise, 'kit'>): string {
   const options = kit.map((option) => option.join(', ')).join(' or ')
   return options ? options.charAt(0).toUpperCase() + options.slice(1) : 'No kit'
 }
