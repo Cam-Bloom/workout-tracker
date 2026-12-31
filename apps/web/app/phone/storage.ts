@@ -59,6 +59,12 @@ export function readWorkouts(): Promise<Workout[]> {
   return withStore((store) => readAll<Workout>('workout:', store))
 }
 
+/** Phones can clear a website's data when they're short of space. This asks yours not to. */
+export async function askToKeepData(): Promise<void> {
+  // Older phones don't have it, and it's fine if yours says no.
+  await navigator.storage?.persist?.().catch(() => false)
+}
+
 function openStore(): UseStore {
   return createStore('workout-tracker', 'records')
 }

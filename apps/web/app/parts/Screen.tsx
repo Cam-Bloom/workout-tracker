@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { BarColour } from './BarColour'
 
 type ScreenProps = {
   /** Up to two small links or buttons along the top. */
@@ -19,6 +20,7 @@ export function Screen({ top, action, problem, rest, children }: ScreenProps) {
 
   return (
     <div className={`flex min-h-dvh flex-col text-ink ${colours}`}>
+      <BarColour resting={resting} />
       <div className="relative isolate flex flex-1 flex-col px-screen pt-top">
         {resting && <RestSpent left={rest} />}
         <header className="flex min-h-touch items-center justify-between">{top}</header>

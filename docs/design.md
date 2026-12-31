@@ -18,6 +18,10 @@ This is a rough version to build the MVP with. I'm designing it properly in Figm
 - **Bright lights wash out grey on black.** Dark text on a light screen is as easy to read or easier, except in a dark room. That's why it follows your phone's setting.
 - **Text over moving light is hard to read,** and drawing it all the time uses battery.
 
+## The icon
+
+The resting screen with an 8 on it: the two ambers and the ink from `app.css`, in the same letters as the big numbers. The 8 is well inside the edges, because Android cuts icons into circles. It's in `apps/web/public`, in the three sizes phones ask for.
+
 ## What to keep
 
 - Amber is for resting, and nothing else. The white doesn't show again until the rest is over, or a glance halfway through would say "lift".
