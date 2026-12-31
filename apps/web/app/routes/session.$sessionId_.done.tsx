@@ -45,7 +45,7 @@ function GoingUp({ session }: { session: Session }) {
 
   return (
     <section className="mt-6">
-      <h2 className="text-heading font-bold">Next time you do {session.name}</h2>
+      <h2 className="text-heading font-bold">Next time{session.workoutId !== null && ` you do ${session.name}`}</h2>
       <ul className="mt-2">
         {heavier.map(({ exerciseId, kg }) => {
           const exercise = getExercise(exerciseId)

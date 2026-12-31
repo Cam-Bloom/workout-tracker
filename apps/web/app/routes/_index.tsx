@@ -1,8 +1,8 @@
-import { lastDone, nextUpFirst, stillTraining, unfinishedSession, workoutMinutes } from '@workout/rules'
+import { emptyWorkout, lastDone, nextUpFirst, stillTraining, unfinishedSession, workoutMinutes } from '@workout/rules'
 import type { Workout } from '@workout/shared'
 import { useEffect } from 'react'
 import { Link, redirect } from 'react-router'
-import { MainButton, MainLink, TextLink } from '../parts/buttons'
+import { MainButton, MainLink, TextButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { ScreenState } from '../parts/ScreenState'
@@ -55,6 +55,7 @@ export default function Workouts({ loaderData: { unfinished, workouts } }: Route
         ))}
       </ul>
       <TextLink to="/workouts/new">New workout</TextLink>
+      <TextButton onClick={() => start(emptyWorkout)}>Empty workout</TextButton>
       <TextLink to="/plans">See the plans</TextLink>
     </Screen>
   )

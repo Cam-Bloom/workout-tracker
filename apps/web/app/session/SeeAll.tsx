@@ -11,17 +11,19 @@ type SeeAllProps = {
   /** The one you're on, if there are any sets left. */
   current: SessionExercise | undefined
   onJump: (sessionExerciseId: string) => void
+  onOneMore: (sessionExerciseId: string) => void
+  onAdd: () => void
   onFinish: () => void
   onClose: () => void
 }
 
 /** Every exercise in the workout, and how far you've got. Tap one to do it now. */
-export function SeeAll({ open, session, current, onJump, onFinish, onClose }: SeeAllProps) {
+export function SeeAll({ open, session, current, onJump, onOneMore, onAdd, onFinish, onClose }: SeeAllProps) {
   const finish = <Button onClick={onFinish}>Finish now</Button>
   return (
     <Sheet open={open} onClose={onClose} title={session.name} action={finish}>
       <p>
-        {loggedSets(session).length} of {plannedSets(session)} sets done
+        {loggedSets(session).length} of {plannedSets(session)} sets done. Tap one to do it now, or to do another set.
       </p>
       <ul className="border-t-2 border-ink">
         {session.exercises.map((exercise) => (
@@ -30,10 +32,11 @@ export function SeeAll({ open, session, current, onJump, onFinish, onClose }: Se
             title={getExercise(exercise.exerciseId).name}
             detail={whatYouDid(exercise)}
             right={exercise.id === current?.id ? 'Now' : howFar(exercise)}
-            onClick={canDo(exercise) ? () => onJump(exercise.id) : undefined}
+            onClick={() => (canDo(exercise) ? onJump(exercise.id) : onOneMore(exercise.id))}
           />
         ))}
       </ul>
+      <Button onClick={onAdd}>Add exercises</Button>
     </Sheet>
   )
 }

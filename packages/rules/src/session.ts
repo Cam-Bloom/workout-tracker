@@ -1,4 +1,11 @@
-import { getExercise, type LoggedSet, type Session, type SessionExercise, type Workout } from '@workout/shared'
+import {
+  getExercise,
+  type LoggedSet,
+  type Session,
+  type SessionExercise,
+  type Workout,
+  type WorkoutExercise,
+} from '@workout/shared'
 
 // Every function here takes a session and gives back a changed copy. None of them save it.
 // The time and the IDs are passed in, so the tests can choose them.
@@ -8,7 +15,12 @@ export type Moment = { now: string; newId: () => string }
 /** What you did in a set. The amount is reps, or seconds if that's how the exercise is measured. */
 export type SetNumbers = { kg: number | null; amount: number }
 
-export function startSession(workout: Workout, { now, newId }: Moment): Session {
+/** What a session copies. There's no `id` if you're picking exercises as you go. */
+export type Startable = Pick<Workout, 'name' | 'exercises'> & { id: string | null }
+
+export const emptyWorkout: Startable = { id: null, name: 'Workout', exercises: [] }
+
+export function startSession(workout: Startable, { now, newId }: Moment): Session {
   return {
     id: newId(),
     workoutId: workout.id,
@@ -18,14 +30,15 @@ export function startSession(workout: Workout, { now, newId }: Moment): Session 
     finishedAt: null,
     updatedAt: now,
     deletedAt: null,
-    exercises: workout.exercises.map((exercise) => ({
-      ...exercise,
-      id: newId(),
-      skipped: false,
-      swappedFrom: null,
-      logged: [],
-    })),
+    exercises: workout.exercises.map((line) => notStarted({ ...line, id: newId() })),
   }
+}
+
+const notStarted = (line: WorkoutExercise): SessionExercise => ({ ...line, skipped: false, swappedFrom: null, logged: [] })
+
+/** Puts more exercises at the end. */
+export function addExercises(session: Session, lines: WorkoutExercise[], now: string): Session {
+  return { ...session, exercises: [...session.exercises, ...lines.map(notStarted)], updatedAt: now }
 }
 
 /** Finished, or thrown away. Either way there's nothing left to log in it. */
@@ -129,6 +142,15 @@ export function doNow(session: Session, sessionExerciseId: string, now: string):
   const place = next === -1 ? others.length : next
   const exercises = others.toSpliced(place, 0, { ...chosen, skipped: false })
   return { ...session, exercises, updatedAt: now }
+}
+
+/** For one you've finished. You do it now, the same as when you jump to one. */
+export function oneMoreSet(session: Session, sessionExerciseId: string, now: string): Session {
+  const longer = changeExercise(session, sessionExerciseId, now, (exercise) => ({
+    ...exercise,
+    sets: exercise.logged.length + 1,
+  }))
+  return doNow(longer, sessionExerciseId, now)
 }
 
 /** Ends at your last set, not now. Otherwise a workout you forgot to finish would last three days. */

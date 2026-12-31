@@ -1,4 +1,5 @@
 import {
+  addExercises,
   amountOf,
   currentExercise,
   doNow,
@@ -7,8 +8,10 @@ import {
   isOver,
   lastLogged,
   logSet,
+  newLines,
   nextPlace,
   nextSet,
+  oneMoreSet,
   removeSet,
   restEnds,
   skipExercise,
@@ -21,12 +24,13 @@ import {
 import type { Session, SessionExercise } from '@workout/shared'
 import { useState } from 'react'
 import { data, Navigate, redirect } from 'react-router'
-import { MainButton, TextButton } from '../parts/buttons'
-import { Screen } from '../parts/Screen'
+import { PickExercise } from '../exercises/PickExercise'
+import { TextButton } from '../parts/buttons'
 import { changeWorkout, readSession, readSessions, readWorkout } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
-import { FixLastSet, type FixableSet } from '../session/LastSet'
+import type { FixableSet } from '../session/LastSet'
+import { NothingLeft } from '../session/NothingLeft'
 import { SeeAll } from '../session/SeeAll'
 import { useSession } from '../session/useSession'
 import type { Route } from './+types/session.$sessionId'
@@ -49,7 +53,7 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
 function Doing({ session: saved, sessions, workout }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
   const [changed, setChanged] = useState<{ set: string; numbers: SetNumbers }>()
-  const [open, setOpen] = useState<'see all' | 'change'>()
+  const [open, setOpen] = useState<'see all' | 'change' | 'add'>()
   const next = nextSet(session, sessions)
   const last = fixable(lastLogged(session))
 
@@ -78,28 +82,47 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
   }
 
   const finish = () => closeAndChange((latest, { now }) => finishSession(latest, now))
-  const seeAll = (
-    <SeeAll
-      open={open === 'see all'}
-      session={session}
-      current={next?.exercise}
-      onJump={(id) => closeAndChange((latest, { now }) => doNow(latest, id, now))}
-      onFinish={finish}
-      onClose={() => setOpen(undefined)}
-    />
+  const oneMore = (id: string) => closeAndChange((latest, { now }) => oneMoreSet(latest, id, now))
+  const add = (ids: string[]) =>
+    closeAndChange((latest, moment) => addExercises(latest, newLines(ids, sessions, moment), moment.now))
+
+  const sheets = (
+    <>
+      <SeeAll
+        open={open === 'see all'}
+        session={session}
+        current={next?.exercise}
+        onJump={(id) => closeAndChange((latest, { now }) => doNow(latest, id, now))}
+        onOneMore={oneMore}
+        onAdd={() => setOpen('add')}
+        onFinish={finish}
+        onClose={() => setOpen(undefined)}
+      />
+      <PickExercise
+        many
+        open={open === 'add'}
+        title="Add exercises"
+        taken={session.exercises.map((exercise) => exercise.exerciseId)}
+        onPick={add}
+        onClose={() => setOpen(undefined)}
+      />
+    </>
   )
 
   if (!next) {
     return (
-      <Screen
-        top={<TextButton onClick={() => setOpen('see all')}>See all</TextButton>}
-        problem={problem}
-        action={<MainButton onClick={finish}>Finish</MainButton>}
-      >
-        <h1 className="flex-1 font-display text-hero-long font-extrabold">That’s every set</h1>
-        {last && <FixLastSet {...last} />}
-        {seeAll}
-      </Screen>
+      <>
+        <NothingLeft
+          session={session}
+          last={last}
+          problem={problem}
+          onSeeAll={() => setOpen('see all')}
+          onAdd={() => setOpen('add')}
+          onOneMore={oneMore}
+          onFinish={finish}
+        />
+        {sheets}
+      </>
     )
   }
 
@@ -136,7 +159,7 @@ function Doing({ session: saved, sessions, workout }: Route.ComponentProps['load
         onLog={() => change((latest, moment) => log(latest, next, numbers, moment))}
         problem={problem}
       />
-      {seeAll}
+      {sheets}
       <ChangeSheet
         open={open === 'change'}
         session={session}

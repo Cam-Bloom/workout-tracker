@@ -1,18 +1,22 @@
 import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
 import {
+  addExercises,
   currentExercise,
   doNow,
+  emptyWorkout,
   finishSession,
   fixSet,
   lastLogged,
   logSet,
+  oneMoreSet,
   removeSet,
   skipExercise,
   startSession,
   type SetNumbers,
 } from './session.ts'
 import { moment, upperBody } from './testData.ts'
+import { newLines } from './workouts.ts'
 
 const sixtyForEight = { kg: 60, amount: 8 }
 const start = () => startSession(upperBody, moment('18:00'))
@@ -131,4 +135,21 @@ test('jumping to an exercise you skipped brings it back', () => {
   const back = doNow(skipped, idOf(session, 'bench-press'), moment('18:06').now)
   expect(currentExercise(back)?.exerciseId).toBe('bench-press')
   expect(back.exercises[0]?.skipped).toBe(false)
+})
+
+test('an empty workout takes exercises as you go', () => {
+  const empty = startSession(emptyWorkout, moment('18:00'))
+  expect(empty).toMatchObject({ workoutId: null, name: 'Workout', exercises: [] })
+  expect(currentExercise(empty)).toBeUndefined()
+
+  const session = addExercises(empty, newLines(['back-squat', 'plank'], [], moment('18:01')), moment('18:01').now)
+  expect(currentExercise(session)).toMatchObject({ exerciseId: 'back-squat', sets: 3, skipped: false, logged: [] })
+  expect(namesOf(session)).toEqual(['back-squat', 'plank'])
+})
+
+test('one more set goes back to an exercise you’d finished, for one set', () => {
+  const benchDone = logCurrent(logCurrent(start(), '18:05'), '18:08')
+  const more = oneMoreSet(benchDone, idOf(benchDone, 'bench-press'), moment('18:09').now)
+  expect(currentExercise(more)?.exerciseId).toBe('bench-press')
+  expect(currentExercise(logCurrent(more, '18:11'))?.exerciseId).toBe('plank')
 })

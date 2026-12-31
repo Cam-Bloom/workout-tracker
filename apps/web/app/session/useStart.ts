@@ -1,5 +1,4 @@
-import { startSession, unfinishedSession } from '@workout/rules'
-import type { Workout } from '@workout/shared'
+import { startSession, unfinishedSession, type Startable } from '@workout/rules'
 import { useNavigate } from 'react-router'
 import { rightNow } from '../phone/moment'
 import { readSessions, saveSession } from '../phone/storage'
@@ -10,7 +9,7 @@ export function useStart() {
   const navigate = useNavigate()
   const { save, problem } = useSave()
 
-  const start = (workout: Workout) =>
+  const start = (workout: Startable) =>
     save(async () => {
       // The first screen knows what to do with it.
       if (unfinishedSession(await readSessions())) return navigate('/')
