@@ -14,7 +14,7 @@ type RestingProps = SetScreenProps & {
 
 /** The clock, the next set big enough to read from the floor, and a quick way to fix the last one. */
 export function Resting({ last, secondsLeft, onMoveOn, ...props }: RestingProps) {
-  const { top, next, numbers, typing, onType, onLog, problem } = props
+  const { top, next, numbers, onType, onLog, problem } = props
   const exercise = getExercise(next.exercise.exerciseId)
   const hasWeight = exercise.load === 'weight' || exercise.load === 'added'
   const sameExercise = next.exercise.id === last.exercise.id
@@ -25,8 +25,7 @@ export function Resting({ last, secondsLeft, onMoveOn, ...props }: RestingProps)
       rest={secondsLeft / last.exercise.restSeconds}
       problem={problem}
       action={
-        // A new button each time the pad opens or closes, so a double tap on Done can't press it. See useOneTap.
-        <MainButton key={typing} onClick={sameExercise ? onLog : onMoveOn}>
+        <MainButton onClick={sameExercise ? onLog : onMoveOn}>
           {sameExercise ? `I’ve done set ${next.place + 1}` : 'Next exercise'}
         </MainButton>
       }

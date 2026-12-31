@@ -28,6 +28,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | Version numbers | Worked out from pull request titles by release-please | `release-please-config.json`, then `docs/versions.md` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Building a workout | Making your own, and changing one you've got | `apps/web/app/workouts/BuildWorkout.tsx` |
+| Double taps | Stops the second half of one pressing whatever comes up next. It covers the whole app | `apps/web/app/parts/doubleTaps.ts` |
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Looking back | Finished workouts, by week | `apps/web/app/routes/history._index.tsx` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
