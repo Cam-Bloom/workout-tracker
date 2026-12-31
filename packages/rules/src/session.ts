@@ -28,6 +28,11 @@ export function startSession(workout: Workout, { now, newId }: Moment): Session 
   }
 }
 
+/** Finished, or thrown away. Either way there's nothing left to log in it. */
+export function isOver(session: Session): boolean {
+  return session.finishedAt !== null || session.deletedAt !== null
+}
+
 /** The first exercise with sets left to do. There isn't one when the workout's done. */
 export function currentExercise(session: Session): SessionExercise | undefined {
   return session.exercises.find((exercise) => !exercise.skipped && exercise.logged.length < exercise.sets)

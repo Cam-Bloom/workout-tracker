@@ -1,7 +1,15 @@
 import 'fake-indexeddb/auto'
 import type { Session, Workout } from '@workout/shared'
 import { afterEach, expect, test, vi } from 'vitest'
-import { readSession, readSessions, readWorkout, readWorkouts, saveSession, saveWorkouts } from './storage'
+import {
+  changeSession,
+  readSession,
+  readSessions,
+  readWorkout,
+  readWorkouts,
+  saveSession,
+  saveWorkouts,
+} from './storage'
 
 const session: Session = {
   id: 'session-1',
@@ -87,6 +95,26 @@ test('a save that took too long doesn’t go through later', async () => {
   await saving
   letGo()
   expect(await readSession('too-late')).toBeUndefined()
+})
+
+test('a change starts from the copy on the phone, not the one on screen', async () => {
+  await saveSession(session)
+  await Promise.all([
+    changeSession('session-1', (saved) => ({ ...saved, name: `${saved.name}, then one` })),
+    changeSession('session-1', (saved) => ({ ...saved, name: `${saved.name}, then two` })),
+  ])
+  expect(await readSession('session-1')).toMatchObject({ name: 'Upper body 1, then one, then two' })
+})
+
+test('times go forwards, even if the phone’s clock goes back', async () => {
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.parse('2027-01-04T17:50:00.000Z') })
+  await saveSession({ ...session, updatedAt: '2027-01-04T18:00:00.000Z' })
+  const changed = await changeSession('session-1', (saved, { now }) => ({ ...saved, updatedAt: now }))
+  expect(changed.updatedAt).toBe('2027-01-04T18:00:00.001Z')
+})
+
+test('can’t change a workout that isn’t there', async () => {
+  await expect(changeSession('nope', (saved) => saved)).rejects.toThrow('nope')
 })
 
 /** Holds the database, so nothing else can use it until you let go. */
