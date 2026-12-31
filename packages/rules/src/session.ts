@@ -42,6 +42,12 @@ export function lastLogged(session: Session): { exercise: SessionExercise; set: 
   )
 }
 
+/** When your rest is over, in milliseconds. It's worked out from your last set, so closing the app doesn't lose it. */
+export function restEnds(session: Session): number | undefined {
+  const last = lastLogged(session)
+  return last && Date.parse(last.set.loggedAt) + last.exercise.restSeconds * 1000
+}
+
 export function logSet(
   session: Session,
   sessionExerciseId: string,
@@ -53,7 +59,7 @@ export function logSet(
     const inSeconds = getExercise(exercise.exerciseId).measure === 'seconds'
     const set: LoggedSet = {
       id: newId(),
-      position: firstFreePlace(exercise.logged),
+      position: nextPlace(exercise),
       targetKg: target.kg,
       targetReps: inSeconds ? null : target.amount,
       targetSeconds: inSeconds ? target.amount : null,
@@ -66,9 +72,9 @@ export function logSet(
   })
 }
 
-/** Usually the next one. If you took an earlier set out, it's that one's place. */
-function firstFreePlace(logged: LoggedSet[]): number {
-  const taken = new Set(logged.map((set) => set.position))
+/** Where the next set goes: 0 for the first. If you took an earlier set out, it's that one's place. */
+export function nextPlace(exercise: SessionExercise): number {
+  const taken = new Set(exercise.logged.map((set) => set.position))
   let place = 0
   while (taken.has(place)) place += 1
   return place
