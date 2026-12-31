@@ -19,6 +19,13 @@ export function RestSettings({ saved }: { saved: Settings }) {
         on={settings.restStartsItself}
         onChange={(restStartsItself) => change({ restStartsItself })}
       />
+      {settings.restStartsItself && (
+        <SwitchRow
+          label="Beep when it’s over"
+          on={settings.restSound}
+          onChange={(restSound) => change({ restSound })}
+        />
+      )}
       <p role="alert" className="font-bold text-error">
         {problem}
       </p>

@@ -28,6 +28,7 @@ import { PickExercise } from '../exercises/PickExercise'
 import { useLeaving } from '../exercises/useLeaving'
 import { TextButton } from '../parts/buttons'
 import { readItsWorkout, readSession, readSessions, readSettings } from '../phone/storage'
+import { getReadyToBeep } from '../session/beep'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import type { FixableSet } from '../session/LastSet'
@@ -179,7 +180,11 @@ function Doing({ session: saved, sessions, settings, workout: savedWorkout }: Ro
         last={last}
         restEndsAt={settings.restStartsItself ? restEnds(session) : undefined}
         onChange={(numbers) => setChanged({ set, numbers })}
-        onLog={() => change((latest, moment) => log(latest, next, extra, numbers, moment))}
+        restSound={settings.restSound}
+        onLog={() => {
+          if (settings.restSound) getReadyToBeep()
+          void change((latest, moment) => log(latest, next, extra, numbers, moment))
+        }}
         problem={problem}
       />
       {sheets}
