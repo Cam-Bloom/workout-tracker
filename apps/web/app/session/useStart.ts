@@ -1,7 +1,7 @@
 import { startSession, unfinishedSession, type Startable } from '@workout/rules'
 import { useNavigate } from 'react-router'
 import { rightNow } from '../phone/moment'
-import { readSessions, saveSession } from '../phone/storage'
+import { askToKeepData, readSessions, saveSession } from '../phone/storage'
 import { useSave } from '../phone/useSave'
 
 /** For a Start button. If you're already in the middle of a workout, it goes back to that one. */
@@ -16,6 +16,7 @@ export function useStart() {
 
       const session = startSession(workout, rightNow())
       await saveSession(session)
+      void askToKeepData()
       await navigate(`/session/${session.id}`)
     })
 
