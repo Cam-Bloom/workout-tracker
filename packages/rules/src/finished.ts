@@ -1,8 +1,19 @@
 import type { LoggedSet, Session, Workout } from '@workout/shared'
 import { targetFor } from './history.ts'
+import { removeSet } from './session.ts'
 
 export function loggedSets(session: Session): LoggedSet[] {
   return session.exercises.flatMap((exercise) => exercise.logged)
+}
+
+/**
+ * Leaves the last set, because a workout with nothing in it isn't in your history. It also does nothing if the set's
+ * gone already, so a second tap is fine.
+ */
+export function removeFinishedSet(session: Session, setId: string, now: string): Session {
+  const sets = loggedSets(session)
+  const canRemove = sets.length > 1 && sets.some(({ id }) => id === setId)
+  return canRemove ? removeSet(session, setId, now) : session
 }
 
 /** Longer than this between two sets means you left, and came back to it later. */

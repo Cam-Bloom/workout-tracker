@@ -72,7 +72,7 @@ function Doing({ session: saved, sessions, settings, workout: savedWorkout }: Ro
     return {
       exercise,
       set,
-      onFix: (amount) => change((latest, { now }) => fixSet(latest, set.id, { kg: set.kg, amount }, now)),
+      onFix: (amount) => change((latest, { now }) => fixSet(latest, set.id, { amount }, now)),
       onUndo: () => {
         // You'll probably want the same numbers, with one of them changed.
         setChanged({ set: setKey(exercise, set.position), numbers: { kg: set.kg, amount: amountOf(set) } })

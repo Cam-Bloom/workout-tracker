@@ -17,12 +17,12 @@ type WorkoutChange = {
  * A workout you're doing, or did. Every change is saved on the phone before it shows on screen.
  * `leaveAlone` says when not to change it. Normally that's once it's over, but you can still fix a finished one.
  */
-export function useSession(saved: Session, leaveAlone: (session: Session) => boolean = isOver) {
+export function useSession(saved: Session, { leaveAlone = isOver, inTurn = false } = {}) {
   const { id } = saved
   const [session, setSession] = useState(saved)
   // A newer one's come from your account.
   if (saved.updatedAt > session.updatedAt) setSession(saved)
-  const { save, problem } = useSave()
+  const { save, problem } = useSave({ inTurn })
 
   const change = (make: Change, inWorkout?: WorkoutChange) =>
     save(async () => {
@@ -51,7 +51,7 @@ export function useSession(saved: Session, leaveAlone: (session: Session) => boo
   return { session, change, problem }
 }
 
-/** One you've finished, so you can fix the numbers in it. */
+/** One you've finished, so you can fix the numbers in it. You can fix a second one while the first's still saving. */
 export function useFinishedSession(saved: Session) {
-  return useSession(saved, (session) => session.deletedAt !== null)
+  return useSession(saved, { leaveAlone: (session) => session.deletedAt !== null, inTurn: true })
 }

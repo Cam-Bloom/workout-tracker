@@ -1,6 +1,6 @@
 import type { Session } from '@workout/shared'
 import { expect, test } from 'vitest'
-import { goingUp, loggedSets, sessionMinutes } from './finished.ts'
+import { goingUp, loggedSets, removeFinishedSet, sessionMinutes } from './finished.ts'
 import { nextSet } from './nextSet.ts'
 import { finishSession, fixSet, logSet, removeSet, startSession } from './session.ts'
 import { moment, upperBody } from './testData.ts'
@@ -21,6 +21,18 @@ test('counts the sets, and the minutes to your last one', () => {
   const session = finished([8, 8])
   expect(loggedSets(session)).toHaveLength(3)
   expect(sessionMinutes(session)).toBe(7)
+})
+
+test('keeps the last set, and removing one twice is fine', () => {
+  const session = finished([])
+  const [plank] = loggedSets(session)
+  expect(removeFinishedSet(session, plank?.id ?? '', moment('22:00').now)).toEqual(session)
+
+  const two = finished([8])
+  const [bench] = loggedSets(two)
+  const one = removeFinishedSet(two, bench?.id ?? '', moment('22:00').now)
+  expect(loggedSets(one)).toHaveLength(1)
+  expect(removeFinishedSet(one, bench?.id ?? '', moment('22:01').now)).toEqual(one)
 })
 
 test('leaves out the gap if you carried on the next day', () => {

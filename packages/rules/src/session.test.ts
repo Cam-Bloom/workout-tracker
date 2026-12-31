@@ -69,6 +69,14 @@ test('fixing a set changes what you did, not the target or the time', () => {
   expect(fixed.updatedAt).toBe(moment('18:06').now)
 })
 
+test('fixing one number leaves the other as it is now', () => {
+  const session = logCurrent(start(), '18:05')
+  const id = lastLogged(session)?.set.id ?? ''
+  const heavier = fixSet(session, id, { kg: 65 }, moment('18:06').now)
+  expect(lastLogged(heavier)?.set).toMatchObject({ kg: 65, reps: 8 })
+  expect(lastLogged(fixSet(heavier, id, { amount: 7 }, moment('18:07').now))?.set).toMatchObject({ kg: 65, reps: 7 })
+})
+
 test('taking a set back puts you on that set again', () => {
   const session = logCurrent(logCurrent(start(), '18:05'), '18:08')
   const undone = removeSet(session, lastLogged(session)?.set.id ?? '', moment('18:09').now)
