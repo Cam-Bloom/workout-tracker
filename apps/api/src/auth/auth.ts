@@ -27,7 +27,15 @@ export function createAuth(db: Database, { hosts, secret, sendCode, online = fal
   const notSent = new WeakSet<Request>()
 
   return betterAuth({
-    rateLimit: { ...tableOptions.rateLimit, enabled: online },
+    rateLimit: {
+      ...tableOptions.rateLimit,
+      enabled: online,
+      // For each internet address. Better Auth's own limit is 3 a minute, which is enough to send a whole day's emails.
+      // The hour starts again with each code.
+      customRules: { '/email-otp/send-verification-otp': { window: 60 * MINUTE, max: 10 } },
+    },
+    // These send codes too, for apps with passwords. Leaving them on would be a way round the limit.
+    disabledPaths: ['/email-otp/request-password-reset', '/forget-password/email-otp'],
     secret,
     database: drizzleAdapter(db, { provider: 'pg', schema, transaction: true }),
     baseURL: { allowedHosts: hosts, protocol: online ? 'https' : 'http' },

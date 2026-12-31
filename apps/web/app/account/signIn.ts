@@ -56,7 +56,7 @@ async function post(address: string, body: object): Promise<Response> {
   }).catch(() => {
     throw new Problem('You need signal for that. You can still train without it.')
   })
-  if (response.status === 429) throw new Problem('That’s too many tries. Wait a minute, then try again.')
+  if (response.status === 429) throw new Problem('That’s too many tries. Wait a while, then try again.')
   if (response.status >= 500) throw new Problem('That isn’t working right now. Try again later.')
   return response
 }

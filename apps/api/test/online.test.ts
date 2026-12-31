@@ -3,7 +3,12 @@ import { emailCode } from '../src/auth/emailCode.ts'
 import { readSettings } from '../src/settings.ts'
 import { startApi } from './testApi.ts'
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
+
+const MINUTE = 60 * 1000
 
 const vercel = {
   DATABASE_URL: 'postgres://somewhere',
@@ -44,13 +49,35 @@ test('says so if the email couldn’t be sent, so you don’t wait for one', asy
   expect((await api.request('/auth/email-otp/send-verification-otp', { method: 'POST', body })).status).toBe(503)
 })
 
-test('online, you can only ask for three codes a minute, and cookies need https', async () => {
+test('only one address sends codes, so the limit can’t be got round', async () => {
+  const api = await startApi({ online: true })
+  const body = { email: 'sam@example.com', type: 'sign-in' }
+  await api.request('/auth/email-otp/send-verification-otp', { method: 'POST', body })
+  await api.useCode('sam@example.com', api.codes.get('sam@example.com') ?? '')
+  api.codes.clear()
+
+  // Better Auth adds these for apps with passwords.
+  for (const address of ['/auth/email-otp/request-password-reset', '/auth/forget-password/email-otp']) {
+    const response = await api.request(address, { method: 'POST', body: { email: 'sam@example.com' } })
+    expect(response.status).toBe(404)
+  }
+  expect(api.codes.size).toBe(0)
+})
+
+test('online, you can only ask for ten codes an hour, and cookies need https', async () => {
   const api = await startApi({ online: true })
   const ask = () =>
     api.request('/auth/email-otp/send-verification-otp', { method: 'POST', body: { email: 'sam@example.com', type: 'sign-in' } })
   const statuses = []
-  for (let i = 0; i < 4; i++) statuses.push((await ask()).status)
-  expect(statuses).toEqual([200, 200, 200, 429])
+  for (let i = 0; i < 11; i++) statuses.push((await ask()).status)
+  expect(statuses).toEqual([...Array(10).fill(200), 429])
+
+  // Any faster, and one person could use up the day's 100 emails, so nobody else could sign in.
+  const start = Date.now()
+  vi.useFakeTimers({ now: start + 50 * MINUTE, toFake: ['Date'] })
+  expect((await ask()).status).toBe(429)
+  vi.setSystemTime(start + 61 * MINUTE)
+  expect((await ask()).status).toBe(200)
 
   const response = await api.useCode('sam@example.com', api.codes.get('sam@example.com') ?? '')
   expect(response.headers.getSetCookie()[0]).toMatch(/^__Secure-.*; Secure/)
