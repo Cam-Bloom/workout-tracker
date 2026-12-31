@@ -38,6 +38,10 @@ export async function whoIsSignedIn(): Promise<Account | undefined> {
   return answer ? { id: answer.user.id, email: answer.user.email } : undefined
 }
 
+export async function signOut(): Promise<void> {
+  await post('/api/auth/sign-out', {})
+}
+
 async function post(address: string, body: object): Promise<Response> {
   const response = await fetch(address, {
     method: 'POST',

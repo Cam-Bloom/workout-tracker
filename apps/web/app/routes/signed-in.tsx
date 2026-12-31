@@ -6,7 +6,9 @@ import { startUsing } from '../sync/sync'
 export async function clientLoader() {
   const account = await whoIsSignedIn().catch(() => undefined)
   if (!account) throw redirect('/sign-in?error=google')
-  await startUsing(account)
+  await startUsing(account).catch(() => {
+    throw redirect('/sign-in?error=other')
+  })
   throw redirect('/')
 }
 

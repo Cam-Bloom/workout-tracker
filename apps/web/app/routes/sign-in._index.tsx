@@ -6,19 +6,28 @@ import { Field } from '../parts/Field'
 import { Screen } from '../parts/Screen'
 import { readAccount } from '../phone/storage'
 import { useSave } from '../phone/useSave'
+import { accountState } from '../sync/state'
+import type { Route } from './+types/sign-in._index'
 
 export const meta = () => [{ title: 'Sign in' }]
 
-export async function clientLoader() {
-  if (await readAccount()) throw redirect('/')
+const googleProblems: Record<string, string | undefined> = {
+  google: 'Google didn’t sign you in. Try again, or use your email.',
+  other: 'That Google account isn’t the one this phone’s been using.',
 }
 
-export default function SignIn() {
+export async function clientLoader() {
+  const before = await readAccount()
+  if (before && accountState() !== 'signed out') throw redirect('/')
+  return { before: before?.email }
+}
+
+export default function SignIn({ loaderData: { before } }: Route.ComponentProps) {
   const navigate = useNavigate()
   const { save, problem } = useSave()
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(before ?? '')
   const [address] = useSearchParams()
-  const googleProblem = address.has('error') ? 'Google didn’t sign you in. Try again, or use your email.' : undefined
+  const googleProblem = googleProblems[address.get('error') ?? '']
 
   function send(event: SyntheticEvent) {
     event.preventDefault()
@@ -39,9 +48,11 @@ export default function SignIn() {
         </MainButton>
       }
     >
-      <h1 className="font-display text-hero-long font-extrabold">Keep your training</h1>
+      <h1 className="font-display text-hero-long font-extrabold">{before ? 'Sign in again' : 'Keep your training'}</h1>
       <p className="mt-4 mb-6 text-heading">
-        Sign in and it’s safe if you lose your phone.
+        {before
+          ? `This phone has ${before}’s training on it, so use the same account.`
+          : 'Sign in and it’s safe if you lose your phone.'}
       </p>
       <Button onClick={() => save(signInWithGoogle)}>Continue with Google</Button>
       <p className="mt-6 mb-2">Or use your email. There’s no password. We send you six numbers.</p>
