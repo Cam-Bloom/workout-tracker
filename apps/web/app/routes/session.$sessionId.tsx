@@ -27,7 +27,7 @@ import { data, Navigate, redirect } from 'react-router'
 import { PickExercise } from '../exercises/PickExercise'
 import { useLeaving } from '../exercises/useLeaving'
 import { TextButton } from '../parts/buttons'
-import { readItsWorkout, readSession, readSessions } from '../phone/storage'
+import { readItsWorkout, readSession, readSessions, readSettings } from '../phone/storage'
 import { ChangeSheet } from '../session/ChangeSheet'
 import { DoSet } from '../session/DoSet'
 import type { FixableSet } from '../session/LastSet'
@@ -39,10 +39,14 @@ import type { Route } from './+types/session.$sessionId'
 export const meta = ({ loaderData }: Route.MetaArgs) => [{ title: loaderData?.session.name }]
 
 export async function clientLoader({ params }: Route.ClientLoaderArgs) {
-  const [session, sessions] = await Promise.all([readSession(params.sessionId), readSessions()])
+  const [session, sessions, settings] = await Promise.all([
+    readSession(params.sessionId),
+    readSessions(),
+    readSettings(),
+  ])
   if (!session) throw data(null, { status: 404 })
   if (isOver(session)) throw redirect(`/session/${session.id}/done`)
-  return { session, sessions, workout: await readItsWorkout(session) }
+  return { session, sessions, settings, workout: await readItsWorkout(session) }
 }
 
 // The key means going from one workout to another starts fresh, or it'd keep showing the first one.
@@ -50,7 +54,7 @@ export default function SessionPage({ loaderData }: Route.ComponentProps) {
   return <Doing key={loaderData.session.id} {...loaderData} />
 }
 
-function Doing({ session: saved, sessions, workout: savedWorkout }: Route.ComponentProps['loaderData']) {
+function Doing({ session: saved, sessions, settings, workout: savedWorkout }: Route.ComponentProps['loaderData']) {
   const { session, change, problem } = useSession(saved)
   // Swapping every time changes this one, and savedWorkout stays as it was when you opened the page.
   const [workout, setWorkout] = useState(savedWorkout)
@@ -173,7 +177,7 @@ function Doing({ session: saved, sessions, workout: savedWorkout }: Route.Compon
         next={next}
         numbers={numbers}
         last={last}
-        restEndsAt={restEnds(session)}
+        restEndsAt={settings.restStartsItself ? restEnds(session) : undefined}
         onChange={(numbers) => setChanged({ set, numbers })}
         onLog={() => change((latest, moment) => log(latest, next, extra, numbers, moment))}
         problem={problem}

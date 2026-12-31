@@ -4,9 +4,11 @@ import { afterEach, expect, test, vi } from 'vitest'
 import {
   changeSession,
   changeSessionAndWorkout,
+  changeSettings,
   changeWorkout,
   readSession,
   readSessions,
+  readSettings,
   readWorkout,
   readWorkouts,
   saveSession,
@@ -168,4 +170,11 @@ test('if one of the two can’t be saved, neither is', async () => {
   await expect(both).rejects.toThrow()
   expect(await readSession('session-1')).toEqual(session)
   expect(await readWorkout('workout-1')).toEqual(workout)
+})
+
+test('keeps your settings, and starts with the rest timer on', async () => {
+  expect((await readSettings()).restStartsItself).toBe(true)
+  const changed = await changeSettings({ restStartsItself: false })
+  expect(await readSettings()).toEqual(changed)
+  expect(changed.restStartsItself).toBe(false)
 })

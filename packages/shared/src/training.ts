@@ -64,3 +64,10 @@ export type LoggedSet = {
   seconds: number | null
   loggedAt: string
 }
+
+/** How you like the app to work. */
+export type Settings = {
+  /** Off means it goes straight to the next set. */
+  restStartsItself: boolean
+  updatedAt: string
+}
