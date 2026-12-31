@@ -1,5 +1,5 @@
-import type { LoggedSet, Session, Workout } from '@workout/shared'
-import type { DoneSet, LastTime } from './nextTarget.ts'
+import { getExercise, type LoggedSet, type Session, type Workout, type WorkoutExercise } from '@workout/shared'
+import { nextTarget, type DoneSet, type LastTime, type Target } from './nextTarget.ts'
 
 /** Reps, or seconds if that's how the exercise is measured. */
 export function amountOf(set: LoggedSet): number {
@@ -21,6 +21,11 @@ export function lastTimeFor(exerciseId: string, sessions: Session[]): LastTime {
     if (exercise) return setsInPlace(exercise.logged, exercise.sets)
   }
   return []
+}
+
+/** What to aim for today in one exercise of a workout. */
+export function targetFor(line: WorkoutExercise, sessions: Session[]): Target {
+  return nextTarget(getExercise(line.exerciseId), line, lastTimeFor(line.exerciseId, sessions))
 }
 
 function setsInPlace(logged: LoggedSet[], planned: number): LastTime {
