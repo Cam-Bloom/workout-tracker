@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { CodeField } from '../account/CodeField'
-import { askForCode, signInWith } from '../account/signIn'
+import { askForCode, signInWith, type Account } from '../account/signIn'
 import { TextButton, TextLink } from '../parts/buttons'
 import { Screen } from '../parts/Screen'
 import { useSave } from '../phone/useSave'
@@ -20,14 +20,33 @@ function TypeCode({ email }: { email: string }) {
   const navigate = useNavigate()
   const { save, problem } = useSave()
   const [code, setCode] = useState('')
+  // A ref, so a check that's already running can see what's in the box now.
+  const newest = useRef('')
   const [status, setStatus] = useState<string>()
+
+  function change(numbers: string) {
+    newest.current = numbers
+    setCode(numbers)
+  }
+
+  /** If it's wrong but you've fixed it since, this checks the new one. */
+  async function checkNewest(): Promise<Account> {
+    const checking = newest.current
+    try {
+      return await signInWith(email, checking)
+    } catch (error) {
+      const fixed = newest.current.length === 6 && newest.current !== checking
+      if (fixed) return checkNewest()
+      throw error
+    }
+  }
 
   /** There's no button. It signs you in when the last number's in. */
   function type(numbers: string) {
-    setCode(numbers)
+    change(numbers)
     if (numbers.length < 6) return
     void save(async () => {
-      const account = await signInWith(email, numbers)
+      const account = await checkNewest()
       setStatus('You’re in. Getting your training.')
       await startUsing(account)
       await navigate('/', { replace: true })
@@ -35,7 +54,7 @@ function TypeCode({ email }: { email: string }) {
   }
 
   function sendAgain() {
-    setCode('')
+    change('')
     setStatus(undefined)
     void save(async () => {
       await askForCode(email)
