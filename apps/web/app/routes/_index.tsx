@@ -5,6 +5,7 @@ import { Link, redirect } from 'react-router'
 import { MainButton, MainLink, TextButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
+import { Tabs } from '../parts/Tabs'
 import { rightNow } from '../phone/moment'
 import { switchToNewVersion } from '../phone/serviceWorker'
 import { readSessions, readWorkouts } from '../phone/storage'
@@ -40,10 +41,12 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
   if (!next) {
     return (
       <Screen problem={problem} action={<MainLink to="/plans">Pick a plan</MainLink>}>
-        <h1 className="font-display text-hero-long font-extrabold">
-          {firstTime ? 'How do you want to start?' : 'No workouts'}
-        </h1>
-        <p className="mt-4 flex-1 text-heading">A ready-made plan is the easiest. You can change anything in it.</p>
+        {firstTime ? (
+          <h1 className="mb-4 font-display text-hero-long font-extrabold">How do you want to start?</h1>
+        ) : (
+          <Tabs />
+        )}
+        <p className="flex-1 text-heading">A ready-made plan is the easiest. You can change anything in it.</p>
         <TextLink to="/workouts/new">Build my own workout</TextLink>
         <TextButton onClick={() => start(emptyWorkout)}>Just start lifting</TextButton>
       </Screen>
@@ -55,7 +58,7 @@ export default function Workouts({ loaderData: { unfinished, workouts, firstTime
       problem={problem}
       action={<MainButton onClick={() => start(next.workout)}>{startWords(next.workout.name)}</MainButton>}
     >
-      <h1 className="font-display text-title font-extrabold">Workouts</h1>
+      <Tabs />
       <NextUp {...next} />
       <ul className="border-t-3">
         {others.map(({ workout, last }) => (
@@ -80,7 +83,7 @@ function NextUp({ workout, last }: { workout: Workout; last: string | null }) {
   const size = workout.name.length > 24 ? 'text-hero-long' : 'text-hero'
 
   return (
-    <Link to={`/workouts/${workout.id}`} className="mt-4 block border-t-3 py-4">
+    <Link to={`/workouts/${workout.id}`} className="block border-t-3 py-4">
       <span className="font-bold">Next up</span>
       <h2 className={`big-number mt-2 ${size}`}>{workout.name}</h2>
       <p className="mt-4">

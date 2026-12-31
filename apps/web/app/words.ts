@@ -1,4 +1,4 @@
-import { amountOf, type LastTime, type Target } from '@workout/rules'
+import { amountOf, weekOf, type LastTime, type Target } from '@workout/rules'
 import { getExercise, type Exercise, type LoggedSet, type PlanExercise, type PlanWorkout, type WorkoutExercise } from '@workout/shared'
 
 // How things are written on screen, so they're the same everywhere.
@@ -64,6 +64,19 @@ function usesPair(exercise: Exercise): boolean {
 export function shortDay(time: string): string {
   const day = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
   return day.format(new Date(time)).replace(',', '')
+}
+
+/** Like "This week", or "Week of 14 December". It has the year too, if that's changed. */
+export function weekInWords(week: string, now: string): string {
+  const weekAgo = new Date(now)
+  weekAgo.setDate(weekAgo.getDate() - 7)
+  if (week === weekOf(now)) return 'This week'
+  if (week === weekOf(weekAgo.toISOString())) return 'Last week'
+
+  const monday = new Date(week)
+  const sameYear = monday.getFullYear() === new Date(now).getFullYear()
+  const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: sameYear ? undefined : 'numeric' })
+  return `Week of ${day.format(monday)}`
 }
 
 export function lastDoneInWords(time: string | null): string {

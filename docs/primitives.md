@@ -18,7 +18,7 @@ The shared pieces. Use these instead of making your own. Fill in the file when e
 | A box to type in | `Field` | `apps/web/app/parts/Field.tsx` |
 | Picking an exercise from the whole list | `PickExercise` | `apps/web/app/exercises/PickExercise.tsx` |
 | Something that slides up from the bottom | `Sheet` | `apps/web/app/parts/Sheet.tsx` |
-| Workouts and History | `Tabs` | |
+| Workouts and History | `Tabs` | `apps/web/app/parts/Tabs.tsx` |
 | Loading, empty or gone wrong | `ScreenState` | `apps/web/app/parts/ScreenState.tsx` |
 | Writing something on screen, like "3 sets of 5 to 8" | The functions in `words.ts` | `apps/web/app/words.ts` |
 | A button that saves something | `useSave`. It stops a double tap, and says if it didn't save | `apps/web/app/phone/useSave.ts` |
