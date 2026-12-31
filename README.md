@@ -15,7 +15,7 @@ pnpm dev
 
 Then open the address it prints. To see it on your phone, run `pnpm dev --host` and open the "Network" address while you're on the same Wi-Fi.
 
-`pnpm check` runs the types, the linter, the tests and the build. GitHub runs the same command on every pull request.
+`pnpm check` runs the types, the linter, the tests and the build. GitHub runs the same command on every pull request. `pnpm test:browser` taps through the app in Chrome and Safari's engine. The first time, run `pnpm --filter web exec playwright install chromium webkit` to get them.
 
 ## How it fits together
 
@@ -24,6 +24,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | Web app | The screens. Each file in `app/routes` is a page | `apps/web/app/root.tsx` |
 | Rules | What to aim for next, and what happens to a workout as you log it. There are no screens and no saving in it | `packages/rules/src/session.ts` |
 | Checks | Runs `pnpm check` on every pull request | `.github/workflows/check.yml` |
+| Browser tests | Tap through a workout with no signal, two tabs and double taps | `apps/web/browser-tests/workout.spec.ts` |
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Doing a workout | Logging, resting and finishing. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |

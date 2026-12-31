@@ -6,7 +6,9 @@
     "dev": "react-router dev",
     "typecheck": "react-router typegen && tsc",
     "test": "vitest run",
-    "build": "react-router build"
+    "build": "react-router build",
+    "preview": "vite preview",
+    "test:browser": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -24,6 +26,7 @@
     "uuid": "^14.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@react-router/dev": "^8.5.5",
     "@react-router/fs-routes": "^8.5.5",
     "@types/node": "^24.19.5",
