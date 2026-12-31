@@ -12,16 +12,18 @@ export type AuthSettings = {
   secret: string
   /** Emails the code. Tests pass in one that only remembers it. */
   sendCode: (email: string, code: string) => Promise<void>
+  /** Turns on the limit on tries, and only sends cookies over https. */
+  online?: boolean
 }
 
 const DAY = 24 * 60 * 60
 
-export function createAuth(db: Database, { hosts, secret, sendCode }: AuthSettings) {
+export function createAuth(db: Database, { hosts, secret, sendCode, online = false }: AuthSettings) {
   return betterAuth({
-    ...tableOptions,
+    rateLimit: { ...tableOptions.rateLimit, enabled: online },
     secret,
     database: drizzleAdapter(db, { provider: 'pg', schema, transaction: true }),
-    baseURL: { allowedHosts: hosts },
+    baseURL: { allowedHosts: hosts, protocol: online ? 'https' : 'http' },
     // Long enough that a few weeks off doesn't sign you out. It starts again each time you use the app.
     session: { expiresIn: 90 * DAY },
     // Better Auth turns this check off in tests unless you ask for it.

@@ -2,23 +2,29 @@ import { createApi } from '../src/api.ts'
 import { createAuth } from '../src/auth/auth.ts'
 import { openPglite } from '../src/db/pglite.ts'
 
-const app = 'http://localhost:5173'
-
 type Options = { method?: string; body?: unknown; cookie?: string; from?: string }
 
 /** The whole API with an empty database, and the codes it would have emailed. */
-export async function startApi() {
+export async function startApi({ online = false } = {}) {
+  const app = `${online ? 'https' : 'http'}://localhost:5173`
   const codes = new Map<string, string>()
   const db = await openPglite()
   const auth = createAuth(db, {
     hosts: ['localhost:5173'],
     secret: 'only for tests, and at least 32 letters',
     sendCode: async (email, code) => void codes.set(email, code),
+    online,
   })
   const api = createApi(db, auth)
 
   function request(path: string, { method = 'GET', body, cookie = '', from = app }: Options = {}) {
-    const headers = { host: 'localhost:5173', origin: from, cookie, 'content-type': 'application/json' }
+    const headers = {
+      host: 'localhost:5173',
+      origin: from,
+      cookie,
+      'content-type': 'application/json',
+      'x-forwarded-for': '203.0.113.1',
+    }
     return api.request(`${app}/api${path}`, { method, headers, body: body ? JSON.stringify(body) : undefined })
   }
 
@@ -36,5 +42,5 @@ export async function startApi() {
     return response.headers.getSetCookie().map((cookie) => cookie.split(';')[0]).join('; ')
   }
 
-  return { db, request, askForCode, useCode, signIn }
+  return { db, codes, request, askForCode, useCode, signIn }
 }

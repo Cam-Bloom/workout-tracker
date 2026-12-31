@@ -10,14 +10,17 @@
     "typecheck": "tsc",
     "test": "vitest run",
     "db:sign-in-tables": "auth generate --config ./src/auth/tables.ts --adapter drizzle --dialect pg --output ./src/db/auth-schema.ts --yes",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "^1.7.32",
+    "@vercel/functions": "^4.0.9",
     "@workout/shared": "workspace:*",
     "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",
     "hono": "^5.0.7",
+    "postgres": "^4.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
