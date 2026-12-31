@@ -1,0 +1,26 @@
+import type { Session } from '@workout/shared'
+import { loggedSets, LONGEST_BREAK } from './finished.ts'
+import { isOver, lastLogged } from './session.ts'
+
+/** The workout you started and didn't finish. One with nothing logged doesn't count, there's nothing to lose. */
+export function unfinishedSession(sessions: Session[]): Session | undefined {
+  return sessions
+    .filter((session) => !isOver(session) && loggedSets(session).length > 0)
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt))[0]
+}
+
+/** Your last set wasn't long ago, so you're probably still at the gym. */
+export function stillTraining(session: Session, now: string): boolean {
+  const last = lastLogged(session)
+  return last !== undefined && Date.parse(now) - Date.parse(last.set.loggedAt) < LONGEST_BREAK
+}
+
+/** How many sets it had when you started, leaving out exercises you skipped. */
+export function plannedSets(session: Session): number {
+  return session.exercises.reduce((total, { sets, skipped, logged }) => total + (skipped ? logged.length : sets), 0)
+}
+
+/** Nothing's really deleted, so a mistake can be put right, and other phones can be told about it later. */
+export function throwAway(session: Session, now: string): Session {
+  return { ...session, deletedAt: now, updatedAt: now }
+}

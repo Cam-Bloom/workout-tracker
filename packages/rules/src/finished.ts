@@ -5,9 +5,14 @@ export function loggedSets(session: Session): LoggedSet[] {
   return session.exercises.flatMap((exercise) => exercise.logged)
 }
 
-/** How long a finished workout took, from when you pressed Start to your last set. */
-export function sessionMinutes({ startedAt, finishedAt }: Session): number {
-  const milliseconds = Date.parse(finishedAt ?? startedAt) - Date.parse(startedAt)
+/** Longer than this between two sets means you left, and came back to it later. */
+export const LONGEST_BREAK = 2 * 60 * 60 * 1000
+
+/** How long a workout took, from when you pressed Start to your last set. Leaves out any time you were away. */
+export function sessionMinutes(session: Session): number {
+  const times = [session.startedAt, ...loggedSets(session).map((set) => set.loggedAt)].map(Date.parse).sort((a, b) => a - b)
+  const gaps = times.slice(1).map((time, index) => time - (times[index] ?? time))
+  const milliseconds = gaps.filter((gap) => gap < LONGEST_BREAK).reduce((total, gap) => total + gap, 0)
   return Math.max(1, Math.round(milliseconds / 60_000))
 }
 

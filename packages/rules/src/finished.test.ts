@@ -23,6 +23,15 @@ test('counts the sets, and the minutes to your last one', () => {
   expect(sessionMinutes(session)).toBe(7)
 })
 
+test('leaves out the gap if you carried on the next day', () => {
+  let session = startSession(upperBody, moment('18:00'))
+  for (const time of [moment('18:05'), moment('18:00', '2027-01-05'), moment('18:10', '2027-01-05')]) {
+    const next = nextSet(session, [])
+    if (next) session = logSet(session, next.exercise.id, { target: next.aim, done: { kg: 60, amount: 8 } }, time)
+  }
+  expect(sessionMinutes(finishSession(session, moment('18:11', '2027-01-05').now))).toBe(15)
+})
+
 test('says what goes up next time', () => {
   expect(goingUp(finished([8, 8]))).toEqual([{ exerciseId: 'bench-press', kg: 62.5 }])
   expect(goingUp(finished([8, 7]))).toEqual([])
