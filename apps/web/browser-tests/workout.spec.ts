@@ -90,6 +90,24 @@ test('the number pad stays open if your rest ends while you’re typing', async 
   await expect(page.getByRole('button', { name: 'Log set 2' })).toBeVisible()
 })
 
+test('going back closes the exercise list, and keeps what you’ve built', async ({ page }) => {
+  await tap(page.getByRole('link', { name: 'New workout' }))
+  await tap(page.getByRole('button', { name: 'Add exercises' }))
+  const list = page.getByRole('dialog', { name: 'Add exercises' })
+  await tap(list.getByRole('button', { name: /^Back squat/ }))
+  await tap(list.getByRole('button', { name: 'Add 1 exercise' }))
+  await expect(list).toBeHidden()
+
+  await tap(page.getByRole('button', { name: 'Add exercises' }))
+  await expect(list).toBeVisible()
+  await page.goBack()
+  await expect(list).toBeHidden()
+  await expect(page.getByRole('button', { name: /^Back squat/ })).toBeVisible()
+
+  await page.goBack()
+  await expect(page.getByRole('dialog', { name: 'Leave without saving?' })).toBeVisible()
+})
+
 /** Starts the first workout, with 60 kg for the first exercise. */
 async function start(page: Page) {
   await tap(page.getByRole('button', { name: 'Start Upper body 1' }))
