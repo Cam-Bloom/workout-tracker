@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
+import { barColours } from './parts/BarColour'
 
 // Reads the real colours out of app.css, so changing one there is checked here.
 const css = readFileSync(new URL('./app.css', import.meta.url), 'utf8')
@@ -48,4 +49,11 @@ describe.each<Theme>(['light', 'dark'])('in %s', (theme) => {
 // The resting screen uses the light colours, even when your phone's in dark mode.
 test.each(['rest', 'rest-spent'])('ink text on %s is easy enough to read', (background) => {
   expectReadable('light', 'ink', background)
+})
+
+test('the colours written out for the phone match ours', () => {
+  const manifest: unknown = JSON.parse(readFileSync(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'))
+  const ground = colour('light', 'ground')
+  expect(manifest).toMatchObject({ background_color: ground, theme_color: ground })
+  expect(barColours).toEqual({ light: ground, dark: colour('dark', 'ground'), rest: colour('light', 'rest') })
 })

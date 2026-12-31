@@ -5,7 +5,7 @@ import { MainButton, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { rightNow } from '../phone/moment'
-import { readWorkouts, saveWorkouts } from '../phone/storage'
+import { askToKeepData, readWorkouts, saveWorkouts } from '../phone/storage'
 import { useSave } from '../phone/useSave'
 import { planSetsAndReps } from '../words'
 import type { Route } from './+types/plans.$planId'
@@ -28,6 +28,7 @@ export default function PlanPage({ loaderData: { plan, workouts } }: Route.Compo
       // Looks again first, in case you've added it in another tab.
       const latest = await readWorkouts()
       if (!hasPlan(plan, latest)) await saveWorkouts(copyPlan(plan, latest, rightNow()))
+      void askToKeepData()
       await navigate('/')
     })
 
