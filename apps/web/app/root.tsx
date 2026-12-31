@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 import type { Route } from './+types/root'
 import './app.css'
 import { MainButton } from './parts/buttons'
 import { NotFound, ScreenState } from './parts/ScreenState'
+import { startServiceWorker } from './phone/serviceWorker'
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -27,6 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useEffect(() => void startServiceWorker(), [])
   return <Outlet />
 }
 

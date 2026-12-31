@@ -1,11 +1,13 @@
 import { lastDone, nextUpFirst, stillTraining, unfinishedSession, workoutMinutes } from '@workout/rules'
 import type { Workout } from '@workout/shared'
+import { useEffect } from 'react'
 import { Link, redirect } from 'react-router'
 import { MainButton, MainLink, TextLink } from '../parts/buttons'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { ScreenState } from '../parts/ScreenState'
 import { rightNow } from '../phone/moment'
+import { switchToNewVersion } from '../phone/serviceWorker'
 import { readSessions, readWorkouts } from '../phone/storage'
 import { Unfinished } from '../session/Unfinished'
 import { useStart } from '../session/useStart'
@@ -26,6 +28,9 @@ export async function clientLoader() {
 export default function Workouts({ loaderData: { unfinished, workouts } }: Route.ComponentProps) {
   const { start, problem } = useStart()
   const [next, ...others] = workouts
+
+  // You're not halfway through anything here, so it's a good time for a new version.
+  useEffect(() => void switchToNewVersion(), [])
 
   if (unfinished) return <Unfinished key={unfinished.id} session={unfinished} />
 
