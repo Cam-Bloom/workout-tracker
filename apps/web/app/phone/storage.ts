@@ -1,5 +1,7 @@
+import type { Moment } from '@workout/rules'
 import type { Session, Workout } from '@workout/shared'
-import { createStore, get, promisifyRequest, set, setMany, type UseStore } from 'idb-keyval'
+import { createStore, get, promisifyRequest, set, setMany, update, type UseStore } from 'idb-keyval'
+import { momentAfter } from './moment'
 
 // Everything you make or log is saved in the browser's database on your phone (IndexedDB).
 // Each function finishes once it's really saved. So wait for it before you show a set as logged.
@@ -10,6 +12,30 @@ let store = openStore()
 
 export function saveSession(session: Session): Promise<void> {
   return withStore((store) => set(`session:${session.id}`, session, store))
+}
+
+/**
+ * Changes a workout, starting from the copy on your phone, and gives back the new one.
+ * Reading and saving happen together, so an old copy in another tab can't replace a newer one.
+ */
+export async function changeSession(
+  id: string,
+  change: (session: Session, moment: Moment) => Session,
+): Promise<Session> {
+  let changed: Session | undefined
+  await withStore((store) =>
+    update<Session>(
+      `session:${id}`,
+      (saved) => {
+        if (!saved) throw new Error(`There's no workout "${id}" on this phone`)
+        changed = change(saved, momentAfter(saved.updatedAt))
+        return changed
+      },
+      store,
+    ),
+  )
+  if (!changed) throw new Error('It saved without making the change')
+  return changed
 }
 
 /** Saves all of them, or none if something goes wrong. */
