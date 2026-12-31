@@ -29,6 +29,7 @@ Then open the address it prints. To see it on your phone, run `pnpm dev --host` 
 | The look | Colours, type and spacing. `/parts` in the app shows all of it | `apps/web/app/app.css` |
 | Building a workout | Making your own, and changing one you've got | `apps/web/app/workouts/BuildWorkout.tsx` |
 | Doing a workout | Logging, resting, finishing, and doing things in a different order. The rules decide what's next, and these screens show it | `apps/web/app/routes/session.$sessionId.tsx` |
+| Looking back | Finished workouts, by week | `apps/web/app/routes/history._index.tsx` |
 | Saving | Keeps your workouts on the phone, so it works with no signal | `apps/web/app/phone/storage.ts` |
 | No signal | The build writes a service worker, which saves the app's files on the phone | `apps/web/react-router.config.ts` |
 | Hosting | Vercel builds the web app and sends every address to its one HTML file | `vercel.json` |
