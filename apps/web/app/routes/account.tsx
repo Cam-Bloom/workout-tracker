@@ -31,6 +31,7 @@ export default function AccountPage({ loaderData: { account } }: Route.Component
       </ul>
       <Download />
       {account && <SignOut />}
+      {account && <TextLink to="/delete-account">Delete my account</TextLink>}
     </Screen>
   )
 }
