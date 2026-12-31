@@ -1,11 +1,10 @@
-import { byWeek, loggedSets, sessionMinutes } from '@workout/rules'
-import type { Session } from '@workout/shared'
+import { byWeek } from '@workout/rules'
 import { Row } from '../parts/Row'
 import { Screen } from '../parts/Screen'
 import { Tabs } from '../parts/Tabs'
 import { rightNow } from '../phone/moment'
 import { readSessions } from '../phone/storage'
-import { count, shortDay, weekInWords } from '../words'
+import { sessionInWords, weekInWords } from '../words'
 import type { Route } from './+types/history._index'
 
 export const meta = () => [{ title: 'History' }]
@@ -24,16 +23,16 @@ export default function History({ loaderData: { weeks, now } }: Route.ComponentP
           <h2 className="mb-2 text-heading font-bold">{weekInWords(week, now)}</h2>
           <ul className="border-t-3">
             {sessions.map((session) => (
-              <Row key={session.id} title={session.name} detail={whatYouDid(session)} />
+              <Row
+                key={session.id}
+                title={session.name}
+                detail={sessionInWords(session)}
+                to={`/history/${session.id}`}
+              />
             ))}
           </ul>
         </section>
       ))}
     </Screen>
   )
-}
-
-function whatYouDid(session: Session): string {
-  const sets = count(loggedSets(session).length, 'set')
-  return `${shortDay(session.startedAt)}, ${sets} in ${count(sessionMinutes(session), 'minute')}`
 }
